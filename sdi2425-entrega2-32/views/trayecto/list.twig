@@ -1,0 +1,59 @@
+{# views/trayecto/list.twig #}
+{% extends 'layout.twig' %}
+
+{% block title %}Mis Trayectos{% endblock %}
+
+{% block main_container %}
+    <h2>Mis Trayectos</h2>
+    <p>Listado de trayectos realizados por el usuario:</p>
+
+    {# Mensaje flash si existe #}
+    {% if messagePassword %}
+        <div class="alert alert-info text-center" role="alert">
+            <strong>Contraseña cambiada correctamente.</strong>
+        </div>
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table table-hover" id="trayectosTable">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Matrícula</th>
+                <th>Conductor</th>
+                <th>Fecha/Hora Inicio</th>
+                <th>Distancia (km)</th>
+                <th>Odómetro (inicio)</th>
+                <th>Activo</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for trayecto in trayectosList %}
+                <tr>
+                    <td>{{ trayecto._id }}</td>
+                    <td>{{ trayecto.vehicle.plate }}</td>
+                    <td>{{ trayecto.user.name }} {{ trayecto.user.lastName }}</td>
+                    <td>{{ trayecto.dateTime|date("d/m/Y H:i") }}</td>
+                    <td>{{ trayecto.kilometerCount }}</td>
+                    <td>{{ trayecto.odometer }}</td>
+                    <td>{{ trayecto.activo ? 'Sí' : 'No' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="row text-center">
+        <ul class="pagination">
+            {% for page in pages %}
+                <li class="page-item" id="pi-{{ page }}">
+                    <a class="page-link" href="/shop/?page={{ page }}">{{ page }}</a>
+                </li>
+            {% endfor %}
+            <script>
+                $("#pi-" + "{{ currentPage }}").addClass('active');
+            </script>
+        </ul>
+    </div>
+
+{% endblock %}

@@ -22,10 +22,18 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 
+const { MongoClient } = require("mongodb");
+const connectionStrings = "mongodb+srv://admin:sdi@cluster0.g1is0.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0y";
+const dbClient = new MongoClient(connectionStrings);
+
+let trayectosRepository = require("./repositories/trayectosRepository.js");
+trayectosRepository.init(app, dbClient);
+require("./routes/trayectos.js")(app, trayectosRepository);
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));
 });
+
 
 // error handler
 app.use(function(err, req, res, next) {

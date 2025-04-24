@@ -1,0 +1,40 @@
+{# views/trayecto/add.twig #}
+{% extends "layout.twig" %}
+
+{% block title %}Registrar inicio de trayecto{% endblock %}
+
+{% block main_container %}
+    <h2>Registrar inicio de trayecto</h2>
+
+    {# Mostrar errores generales #}
+    {% if errors is defined and errors|length %}
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                {% for err in errors %}
+                    <li>{{ err }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form action="/trayectos/add" method="post">
+        <!-- Campo Vehículo -->
+        <div class="form-group">
+            <label for="vehicle">Vehículo</label>
+            <select name="vehicle" id="vehicle" class="form-control">
+                {% for v in vehiclesList %}
+                    <option value="{{ v.id }}"
+                            {% if trayecto.vehicle is defined and trayecto.vehicle == v.id %}selected{% endif %}>
+                        {{ v.plate }} – {{ v.brand }} {{ v.model }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Guardar fecha y estado en campos ocultos -->
+        <input type="hidden" name="dateTime" value="{{ trayecto.dateTime|default('') }}">
+        <input type="hidden" name="activo" value="{{ trayecto.activo|default(true) }}">
+
+        <button type="submit" class="btn btn-primary">Iniciar</button>
+    </form>
+{% endblock %}

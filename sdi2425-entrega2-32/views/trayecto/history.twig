@@ -1,0 +1,52 @@
+{# views/trayecto/history.twig #}
+{% extends "layout.twig" %}
+
+{% block title %}Historial de Trayectos{% endblock %}
+
+{% block main_container %}
+    <h2>Historial de Trayectos</h2>
+    <p>
+        Vehículo:
+        <strong>{{ vehicle.plate }}</strong>
+    </p>
+
+    <table class="table table-hover">
+        <thead>
+        <tr>
+            <th>Fecha/Hora Inicio</th>
+            <th>Conductor</th>
+            <th>Distancia (km)</th>
+            <th>Kilómetros Recorridos</th>
+            <th>Activo</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for trayecto in trayectosList %}
+            <tr>
+                <td>{{ trayecto.dateTime|date("d/m/Y H:i") }}</td>
+                <td>{{ trayecto.user.name }} {{ trayecto.user.lastName }}</td>
+                <td>{{ trayecto.kilometerCount }}</td>
+                <td>{{ trayecto.odometer }}</td>
+                <td>{{ trayecto.activo ? 'Sí' : 'No' }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {# Paginación básica #}
+    <nav aria-label="Paginación">
+        <ul class="pagination">
+            {% if page.current > 1 %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page.current - 1 }}">Anterior</a>
+                </li>
+            {% endif %}
+            <li class="page-item active">
+                <span class="page-link">{{ page.current }}</span>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page.current + 1 }}">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
+{% endblock %}

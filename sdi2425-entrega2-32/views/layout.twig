@@ -1,10 +1,145 @@
+{# views/layout.twig #}
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>{{ title }}</title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    {% block body %}{% endblock %}
-  </body>
+<html lang="en">
+<head>
+  <title>{% block title %}Uniovi's carpooling{% endblock %}</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <!-- Bootstrap CSS -->
+  <link
+          rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+  />
+  <!-- Font Awesome CSS -->
+  <link
+          rel="stylesheet"
+          href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
+          integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
+          crossorigin="anonymous"
+  />
+  <!-- JS files: jQuery then Bootstrap JS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <!-- Custom CSS & JS -->
+  <link rel="stylesheet" href="/css/custom.css" />
+  <script src="/script/languages.js"></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <a class="navbar-brand" href="/">
+    <img src="/images/icon.png" alt="logo"/>
+  </a>
+  <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#mynavbar"
+          aria-controls="mynavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="mynavbar">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item dropdown">
+        <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="userDropDown"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+        >
+          Gestión de Usuarios
+        </a>
+        <div class="dropdown-menu" aria-labelledby="userDropDown">
+          <a class="dropdown-item" href="/user/add">Agregar usuario</a>
+          <a class="dropdown-item" href="/user/list">Ver usuarios</a>
+        </div>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="vehicleDropDown"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+        >
+          Gestión de Vehículos
+        </a>
+        <div class="dropdown-menu" aria-labelledby="vehicleDropDown">
+          <a class="dropdown-item" href="/vehicle/add">Agregar vehículo</a>
+          <a class="dropdown-item" href="/vehicle/list">Ver vehículos</a>
+        </div>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="refuelingDropDown"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+        >
+          Gestión de Repostajes
+        </a>
+        <div class="dropdown-menu" aria-labelledby="refuelingDropDown">
+          <a class="dropdown-item" href="/refueling/add">Añadir repostaje al vehículo activo</a>
+          <a class="dropdown-item" href="/refueling/list">Ver repostajes</a>
+        </div>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="tripDropDown"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+        >
+          Gestión de Trayectos
+        </a>
+        <div class="dropdown-menu" aria-labelledby="tripDropDown">
+          <a class="dropdown-item" href="/trayectos/user/list">Listado de Trayectos</a>
+          <a class="dropdown-item" href="/trayectos/add">Añadir Trayecto</a>
+          <a class="dropdown-item" href="/trayectos/end">Finalizar Trayecto</a>
+          <a class="dropdown-item" href="/trayectos/vehicle/list">Listado de Vehículos</a>
+        </div>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="logDropDown"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+        >
+          Gestión de Logs
+        </a>
+        <div class="dropdown-menu" aria-labelledby="logDropDown">
+          <a class="dropdown-item" href="/logs/get">Ver los Logs</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  {% block main_container %}{% endblock %}
+</div>
+</body>
 </html>

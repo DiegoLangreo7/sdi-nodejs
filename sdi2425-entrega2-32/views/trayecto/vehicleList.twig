@@ -1,0 +1,28 @@
+{# views/trayecto/vehicleList.twig #}
+{% extends 'layout.twig' %}
+
+{% block title %}Listado de Vehículos{% endblock %}
+
+{% block main_container %}
+    <h2 class="mb-4">Listado de Vehículos</h2>
+    <p>Selecciona una matrícula para consultar su historial de trayectos:</p>
+
+    {# Si no hay vehículos disponibles #}
+    {% if vehicles is empty %}
+        <div class="alert alert-info">
+            No hay vehículos disponibles en el sistema.
+        </div>
+    {% else %}
+        <div class="list-group">
+            <div class="list-group-item list-group-item-secondary">
+                <strong>Vehículos Disponibles</strong>
+                <a
+                        class="list-group-item list-group-item-action"
+                        href="/trayectos/history/{{ vehicle._id }}"
+                >
+                    {{ vehicle.plate }}
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}
