@@ -11,60 +11,64 @@ const indexRouter = require('./routes/index');
 const trayectosRepository = require("./repositories/trayectosRepository.js");
 const usersRepository = require("./repositories/usersRepository.js");
 
-const userSessionRouter = require('./routes/userSessionRouter');
-const adminSessionRouter = require('./routes/adminSessionRouter');
+const userSessionRouter = require('./routes/userSessionRouter');   // Protege sesión activa
+const adminSessionRouter = require('./routes/adminSessionRouter'); // Protege rol admin
 
 const app = express();
 
-// view engine setup
+// View engine
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'twig');
 
-// middlewares básicos
+// Middleware base
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// configuración global de seguridad
+// Seguridad y sesiones
 app.set('crypto', crypto);
-app.set('clave', 'abcdefg'); // misma clave que en los repos
+app.set('clave', 'abcdefg');
 
-// gestión de sesiones
 app.use(session({
-  secret: 'clave_firmada_super_segura_1234',
+  secret: 'clave_super_segura_123',
   resave: true,
   saveUninitialized: true
 }));
 
-// Conexión a MongoDB local
+// Middleware global: pasar user a las vistas
+app.use(function (req, res, next) {
+  res.locals.sessionUser = req.session.user;
+  next();
+});
+
+// MongoDB
 const connectionString = "mongodb://localhost:27017";
 const dbClient = new MongoClient(connectionString);
 
-// Inicializar repositorios
 trayectosRepository.init(app, dbClient);
 usersRepository.init(app, dbClient);
 
-// PROTEGER rutas (usuarios logueados)
+// Rutas para usuarios logueados
 app.use("/user", userSessionRouter);
 app.use("/vehicle", userSessionRouter);
 app.use("/trayectos", userSessionRouter);
 app.use("/refueling", userSessionRouter);
-app.use("/logs", userSessionRouter);
 
-// PROTEGER rutas admin
+// Rutas solo para admin
 app.use("/employees", adminSessionRouter);
+app.use("/logs", adminSessionRouter);
 
 // Rutas públicas
 app.use('/', indexRouter);
 
-// Rutas funcionales
+// Rutas funcionales (requieren haber hecho init antes)
 require("./routes/trayectos.js")(app, trayectosRepository);
 require("./routes/users.js")(app, usersRepository);
 require("./routes/employees.js")(app, usersRepository);
 
-// catch 404 and forward to error handler
+// catch 404
 app.use(function(req, res, next) {
   next(createError(404));
 });

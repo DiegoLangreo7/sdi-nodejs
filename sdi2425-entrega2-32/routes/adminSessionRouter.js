@@ -1,14 +1,18 @@
 const express = require('express');
-const router = express.Router();
+const adminSessionRouter = express.Router();
 
-router.use(function (req, res, next) {
-    if (req.session.user && req.session.user.role === 'admin') {
+adminSessionRouter.use(function(req, res, next) {
+    if (!req.session.user) {
+        console.log("No autenticado. Redirigiendo a login.");
+        return res.redirect("/users/login");
+    }
+
+    if (req.session.user.role === 'admin') {
         next();
     } else {
-        res.status(403).render("error", {
-            message: "Acceso denegado: solo disponible para administradores."
-        });
+        console.log("Acceso denegado: no es admin. Redirigiendo a la vista del usuario.");
+        return res.redirect("/trayectos/user/list");
     }
 });
 
-module.exports = router;
+module.exports = adminSessionRouter;

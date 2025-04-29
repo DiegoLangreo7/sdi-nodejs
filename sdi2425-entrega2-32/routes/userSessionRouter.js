@@ -1,14 +1,13 @@
-// intercepta todas las peticiones que llegan para decidir si se responde o no
 const express = require('express');
 const userSessionRouter = express.Router();
+
 userSessionRouter.use(function(req, res, next) {
-    console.log("routerUsuarioSession");
-    if ( req.session.user ) {
-        // dejamos correr la petición
+    if (req.session.user) {
         next();
     } else {
-        console.log("va a: " + req.originalUrl);
+        console.log("Acceso no autorizado. Redirigiendo a login.");
         res.redirect("/users/login");
     }
 });
+
 module.exports = userSessionRouter;
