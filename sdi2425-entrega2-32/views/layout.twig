@@ -5,11 +5,13 @@
   <title>{% block title %}Uniovi's carpooling{% endblock %}</title>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
   <!-- Bootstrap CSS -->
   <link
           rel="stylesheet"
           href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
   />
+
   <!-- Font Awesome CSS -->
   <link
           rel="stylesheet"
@@ -17,14 +19,17 @@
           integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
           crossorigin="anonymous"
   />
+
   <!-- JS files: jQuery then Bootstrap JS -->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
   <!-- Custom CSS & JS -->
-  <link rel="stylesheet" href="/css/custom.css" />
-  <script src="/script/languages.js"></script>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+
   {% block scripts %}{% endblock %}
 </head>
+
 <body>
 <nav class="navbar navbar-expand-lg">
   <a class="navbar-brand" href="/">
@@ -45,15 +50,8 @@
   <div class="collapse navbar-collapse" id="mynavbar">
     <ul class="navbar-nav mr-auto">
       <li class="nav-item dropdown">
-        <a
-                class="nav-link dropdown-toggle"
-                href="#"
-                id="userDropDown"
-                role="button"
-                data-toggle="dropdown"
-                aria-haspopup="true"
-                aria-expanded="false"
-        >
+        <a class="nav-link dropdown-toggle" href="#" id="userDropDown" role="button"
+           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
           Gestión de Usuarios
         </a>
         <div class="dropdown-menu" aria-labelledby="userDropDown">
@@ -63,15 +61,8 @@
       </li>
 
       <li class="nav-item dropdown">
-        <a
-                class="nav-link dropdown-toggle"
-                href="#"
-                id="vehicleDropDown"
-                role="button"
-                data-toggle="dropdown"
-                aria-haspopup="true"
-                aria-expanded="false"
-        >
+        <a class="nav-link dropdown-toggle" href="#" id="vehicleDropDown" role="button"
+           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
           Gestión de Vehículos
         </a>
         <div class="dropdown-menu" aria-labelledby="vehicleDropDown">
@@ -81,15 +72,8 @@
       </li>
 
       <li class="nav-item dropdown">
-        <a
-                class="nav-link dropdown-toggle"
-                href="#"
-                id="refuelingDropDown"
-                role="button"
-                data-toggle="dropdown"
-                aria-haspopup="true"
-                aria-expanded="false"
-        >
+        <a class="nav-link dropdown-toggle" href="#" id="refuelingDropDown" role="button"
+           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
           Gestión de Repostajes
         </a>
         <div class="dropdown-menu" aria-labelledby="refuelingDropDown">
@@ -99,15 +83,8 @@
       </li>
 
       <li class="nav-item dropdown">
-        <a
-                class="nav-link dropdown-toggle"
-                href="#"
-                id="tripDropDown"
-                role="button"
-                data-toggle="dropdown"
-                aria-haspopup="true"
-                aria-expanded="false"
-        >
+        <a class="nav-link dropdown-toggle" href="#" id="tripDropDown" role="button"
+           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
           Gestión de Trayectos
         </a>
         <div class="dropdown-menu" aria-labelledby="tripDropDown">
@@ -119,15 +96,8 @@
       </li>
 
       <li class="nav-item dropdown">
-        <a
-                class="nav-link dropdown-toggle"
-                href="#"
-                id="logDropDown"
-                role="button"
-                data-toggle="dropdown"
-                aria-haspopup="true"
-                aria-expanded="false"
-        >
+        <a class="nav-link dropdown-toggle" href="#" id="logDropDown" role="button"
+           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
           Gestión de Logs
         </a>
         <div class="dropdown-menu" aria-labelledby="logDropDown">
