@@ -1,87 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>{% block title %}Uniovi's carpooling{% endblock %}</title>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-
-  <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
-
-  <!-- Font Awesome CSS -->
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
-        integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
-        crossorigin="anonymous" />
-
-  <!-- JS files: jQuery then Bootstrap JS -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="/stylesheets/style.css" />
-
-  {% block scripts %}{% endblock %}
+    <title>{% block title %}Uniovi's carpooling{% endblock %}</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
+          integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
+          crossorigin="anonymous" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    {% block scripts %}{% endblock %}
 </head>
 
 <body>
 <nav class="navbar navbar-expand-lg">
-  <a class="navbar-brand" href="/">
-    <img src="/images/icon.png" alt="logo"/>
-  </a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mynavbar"
-          aria-controls="mynavbar" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
+    <a class="navbar-brand" href="/">
+        <img src="/images/icon.png" alt="logo"/>
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mynavbar"
+            aria-controls="mynavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
 
-  <div class="collapse navbar-collapse" id="mynavbar">
+    <div class="collapse navbar-collapse" id="mynavbar">
 
-    {# MENÚ IZQUIERDA: solo visible si logueado #}
-    <ul class="navbar-nav mr-auto">
-      {% if sessionUser and sessionUser.role == 'admin' %}
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="userDropDown" role="button"
-             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            Gestión de Empleados
-          </a>
-          <div class="dropdown-menu" aria-labelledby="userDropDown">
-            <a class="dropdown-item" href="/employees/add">Agregar empleado</a>
-            <a class="dropdown-item" href="/employees/list">Ver empleados</a>
-          </div>
-        </li>
-      {% elseif sessionUser and sessionUser.role == 'standard' %}
-        <li class="nav-item">
-          <a class="nav-link" href="/trayectos/user/list">Mis trayectos</a>
-        </li>
-      {% endif %}
-    </ul>
+        <!-- MENÚ IZQUIERDA: por rol -->
+        <ul class="navbar-nav mr-auto">
+            {% if sessionUser and sessionUser.role == 'admin' %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropDown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Gestión de Usuarios
+                    </a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="/employees/add">Agregar empleado</a>
+                        <a class="dropdown-item" href="/employees/list">Ver empleados</a>
+                    </div>
+                </li>
+            {% endif %}
 
-    {# MENÚ DERECHA: sesión y saludo #}
-    <ul class="navbar-nav ml-auto">
-      {% if not sessionUser %}
-        <li class="nav-item">
-          <a class="nav-link" href="/users/login">Iniciar sesión</a>
-        </li>
-      {% else %}
-        <li class="nav-item d-flex align-items-center text-white px-2">
-          Hola, {{ sessionUser.dni }}
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/users/logout">Cerrar sesión</a>
-        </li>
-      {% endif %}
-    </ul>
+            {% if sessionUser %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="vehicleDropDown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Gestión de Vehículos
+                    </a>
+                    <div class="dropdown-menu">
+                        {% if sessionUser.role == 'admin' %}
+                            <a class="dropdown-item" href="/vehicle/add">Agregar vehículo</a>
+                        {% endif %}
+                        <a class="dropdown-item" href="/vehicle/list">Ver vehículos</a>
+                    </div>
+                </li>
+            {% endif %}
 
-  </div>
+            {% if sessionUser and sessionUser.role == 'standard' %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="refuelingDropDown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Gestión de Repostajes
+                    </a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="/refueling/add">Añadir repostaje al vehículo activo</a>
+                        <a class="dropdown-item" href="/refueling/list">Ver repostajes</a>
+                    </div>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="tripDropDown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Gestión de Trayectos
+                    </a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="/trayectos/user/list">Listado de Trayectos</a>
+                        <a class="dropdown-item" href="/trayectos/add">Añadir Trayecto</a>
+                        <a class="dropdown-item" href="/trayectos/end">Finalizar Trayecto</a>
+                        <a class="dropdown-item" href="/trayectos/vehicle/list">Listado de Vehículos</a>
+                    </div>
+                </li>
+            {% endif %}
+
+            {% if sessionUser and sessionUser.role == 'admin' %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="logDropDown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Gestión de Logs
+                    </a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="/logs/get">Ver los Logs</a>
+                    </div>
+                </li>
+            {% endif %}
+        </ul>
+
+        <!-- MENÚ DERECHA: sesión -->
+        <ul class="navbar-nav ml-auto">
+            {% if not sessionUser %}
+                <li class="nav-item">
+                    <a class="nav-link" href="/users/login">Iniciar sesión</a>
+                </li>
+            {% else %}
+                <li class="nav-item d-flex align-items-center text-white px-2">
+                    Hola, {{ sessionUser.dni }}
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/users/logout">Cerrar sesión</a>
+                </li>
+            {% endif %}
+        </ul>
+    </div>
 </nav>
 
 <div class="container mt-4">
-  {% block main_container %}{% endblock %}
+    {% block main_container %}{% endblock %}
 </div>
 
 <footer class="footer mt-5 bg-success py-3">
-  <div class="container text-center">
-    <span class="text-white">&copy; SDI - EQ32</span>
-  </div>
+    <div class="container text-center">
+        <span class="text-white">&copy; SDI - EQ32</span>
+    </div>
 </footer>
 
 </body>

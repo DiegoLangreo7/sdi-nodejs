@@ -7,35 +7,53 @@ module.exports = {
     init: async function (app, dbClient) {
         this.dbClient = dbClient;
         this.app = app;
-        await this.dbClient.connect(); // Conectamos aquí UNA VEZ
+        await this.dbClient.connect();
         console.log("Conectado a MongoDB (flotas)");
 
         const database = this.dbClient.db(this.database);
         const usersCollection = database.collection(this.collectionName);
 
         try {
-            // Verificar si ya existe el admin
+            // Insertar administrador si no existe
             const adminUser = await usersCollection.findOne({ dni: "12345678Z" });
-
             if (!adminUser) {
-                const securePassword = this.app.get("crypto").createHmac('sha256', this.app.get('clave'))
+                const securePassword = app.get("crypto").createHmac('sha256', app.get('clave'))
                     .update("@Dm1n1str@D0r").digest("hex");
-
-                const user = {
+                await usersCollection.insertOne({
                     dni: "12345678Z",
-                    name: "Administrador",
-                    lastName: "Sistema",
+                    name: "John",
+                    lastName: "Conway",
                     password: securePassword,
                     role: "admin"
-                };
-
-                await usersCollection.insertOne(user);
+                });
                 console.log("✅ Usuario administrador creado correctamente");
             } else {
                 console.log("ℹ️ Usuario administrador ya existente");
             }
+
+            // Insertar empleados de prueba si no existen
+            for (let i = 1; i <= 15; i++) {
+                const dni = "100000" + (i < 10 ? "0" + i : i) + "S";
+                const passwordPlain = `Us3r@${i}-PASSW`;
+                const exists = await usersCollection.findOne({ dni });
+                if (!exists) {
+                    const hashed = app.get("crypto").createHmac('sha256', app.get('clave'))
+                        .update(passwordPlain).digest("hex");
+                    await usersCollection.insertOne({
+                        dni: dni,
+                        name: `Empleado${i}`,
+                        lastName: `Apellido${i}`,
+                        password: hashed,
+                        role: "standard"
+                    });
+                    console.log(`👤 Empleado ${dni} insertado`);
+                } else {
+                    console.log(`ℹ️ Empleado ${dni} ya existe`);
+                }
+            }
+
         } catch (error) {
-            console.error("❌ Error comprobando/creando admin:", error);
+            console.error("❌ Error inicializando usuarios:", error);
         }
     },
 

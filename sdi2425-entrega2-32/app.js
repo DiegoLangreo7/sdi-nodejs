@@ -11,8 +11,8 @@ const indexRouter = require('./routes/index');
 const trayectosRepository = require("./repositories/trayectosRepository.js");
 const usersRepository = require("./repositories/usersRepository.js");
 
-const userSessionRouter = require('./routes/userSessionRouter');
-const adminSessionRouter = require('./routes/adminSessionRouter');
+const userSessionRouter = require('./routes/userSessionRouter');   // Protege sesión activa
+const adminSessionRouter = require('./routes/adminSessionRouter'); // Protege rol admin
 
 const app = express();
 
@@ -37,7 +37,7 @@ app.use(session({
   saveUninitialized: true
 }));
 
-// Middleware para verificar la sesión en los twigs (para el navBar mas que na)
+// Middleware global: pasar user a las vistas
 app.use(function (req, res, next) {
   res.locals.sessionUser = req.session.user;
   next();
@@ -50,18 +50,20 @@ const dbClient = new MongoClient(connectionString);
 trayectosRepository.init(app, dbClient);
 usersRepository.init(app, dbClient);
 
-// Rutas protegidas
+// Rutas para usuarios logueados
 app.use("/user", userSessionRouter);
 app.use("/vehicle", userSessionRouter);
 app.use("/trayectos", userSessionRouter);
 app.use("/refueling", userSessionRouter);
-app.use("/logs", userSessionRouter);
+
+// Rutas solo para admin
 app.use("/employees", adminSessionRouter);
+app.use("/logs", adminSessionRouter);
 
 // Rutas públicas
 app.use('/', indexRouter);
 
-// Rutas funcionales
+// Rutas funcionales (requieren haber hecho init antes)
 require("./routes/trayectos.js")(app, trayectosRepository);
 require("./routes/users.js")(app, usersRepository);
 require("./routes/employees.js")(app, usersRepository);
