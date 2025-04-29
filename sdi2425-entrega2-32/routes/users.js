@@ -1,11 +1,23 @@
 module.exports = function (app, usersRepository) {
 
   app.get('/users/login', function (req, res) {
+    if (req.session.user) {
+
+      // Ya está logueado: redirigirlo a su zona
+      if (req.session.user.role === 'admin') {
+        return res.redirect('/employees/list');
+      } else {
+        return res.redirect('/trayectos/user/list');
+      }
+    }
+
     res.render('users/login.twig', {
       message: req.query.message,
-      messageType: req.query.messageType
+      messageType: req.query.messageType,
+      logoutSuccess: req.query.logout
     });
   });
+
 
   app.post('/users/login', function (req, res) {
     const securePassword = app.get('crypto').createHmac('sha256', app.get('clave'))

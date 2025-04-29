@@ -1,4 +1,21 @@
-const crypto = require('crypto');
+function generateStrongPassword() {
+    const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lower = "abcdefghijklmnopqrstuvwxyz";
+    const numbers = "0123456789";
+    const specials = "@#$%&*+!?";
+    const all = upper + lower + numbers + specials;
+
+    let password = '';
+    password += upper[Math.floor(Math.random() * upper.length)];
+    password += lower[Math.floor(Math.random() * lower.length)];
+    password += numbers[Math.floor(Math.random() * numbers.length)];
+    password += specials[Math.floor(Math.random() * specials.length)];
+
+    for (let i = 4; i < 12; i++) {
+        password += all[Math.floor(Math.random() * all.length)];
+    }
+    return password.split('').sort(() => 0.5 - Math.random()).join('');
+}
 
 module.exports = function (app, usersRepository) {
 
@@ -15,7 +32,9 @@ module.exports = function (app, usersRepository) {
         if (!dni || !name || !lastName || dni.trim() === '' || name.trim() === '' || lastName.trim() === '') {
             errors.push("Todos los campos son obligatorios.");
         }
-
+        if (dni.trim() !== dni || name.trim() !== name || lastName.trim() !== lastName) {
+            errors.push("Los campos no deben empezar ni terminar con espacios.");
+        }
         if (!/^\d{8}[A-Z]$/i.test(dni)) {
             errors.push("Formato de DNI incorrecto.");
         }
@@ -34,8 +53,10 @@ module.exports = function (app, usersRepository) {
             return res.render("employees/add.twig", { errors, dni, name, lastName });
         }
 
-        const passwordRaw = crypto.randomBytes(6).toString('base64') + "@Aa1!";
-        const securePassword = app.get("crypto").createHmac('sha256', app.get('clave')).update(passwordRaw).digest("hex");
+        const passwordRaw = generateStrongPassword();
+        const securePassword = app.get("crypto").createHmac('sha256', app.get('clave'))
+            .update(passwordRaw)
+            .digest("hex");
 
         const user = {
             dni,
@@ -48,7 +69,8 @@ module.exports = function (app, usersRepository) {
         try {
             await usersRepository.insertUser(user);
             res.render("employees/add.twig", {
-                successMessage: `Empleado creado con contraseña: ${passwordRaw}`,
+                successMessage: "Empleado creado correctamente.",
+                passwordGenerated: passwordRaw,
                 errors: []
             });
         } catch (error) {
@@ -76,11 +98,16 @@ module.exports = function (app, usersRepository) {
             });
         } catch (error) {
             console.error("Error listando empleados:", error);
-            res.render("employees/list.twig", { employees: [], currentPage: 1, totalPages: 1, errors: ["No se pudo cargar la lista."] });
+            res.render("employees/list.twig", {
+                employees: [],
+                currentPage: 1,
+                totalPages: 1,
+                errors: ["No se pudo cargar la lista."]
+            });
         }
     });
 
-    // Editar empleado
+    // Mostrar formulario de edición
     app.get("/employees/edit/:dni", async function (req, res) {
         try {
             const employee = await usersRepository.findUser({ dni: req.params.dni });
@@ -92,28 +119,58 @@ module.exports = function (app, usersRepository) {
         }
     });
 
+    // Procesar edición
     app.post("/employees/edit/:dni", async function (req, res) {
-        const { name, lastName, role } = req.body;
-        const dni = req.params.dni;
+        const { dni, name, lastName, role } = req.body;
+        const dniOriginal = req.params.dni;
         const errors = [];
 
-        if (!name || !lastName || name.trim() === '' || lastName.trim() === '') {
-            errors.push("Nombre y apellidos no pueden estar vacíos.");
+        if (!dni || !name || !lastName || dni.trim() === '' || name.trim() === '' || lastName.trim() === '') {
+            errors.push("Todos los campos son obligatorios.");
+        }
+        if (dni.trim() !== dni || name.trim() !== name || lastName.trim() !== lastName) {
+            errors.push("Los campos no deben empezar ni terminar con espacios.");
+        }
+        if (!/^\d{8}[A-Z]$/i.test(dni)) {
+            errors.push("Formato de DNI incorrecto.");
+        }
+
+        try {
+            if (dni !== dniOriginal) {
+                const existingUser = await usersRepository.findUser({ dni });
+                if (existingUser) {
+                    errors.push("El DNI ya está registrado por otro empleado.");
+                }
+            }
+        } catch (err) {
+            console.error("Error comprobando DNI:", err);
+            errors.push("Error interno comprobando DNI.");
         }
 
         if (errors.length > 0) {
             return res.render("employees/edit.twig", { employee: { dni, name, lastName, role }, errors });
         }
 
+        const updateFields = { dni, name, lastName };
+        if (req.session.user && req.session.user.role === 'admin') {
+            updateFields.role = role;
+        }
+
+        await usersRepository.update({ dni: dniOriginal }, updateFields);
+
+        res.redirect("/employees/list");
+    });
+
+    // Eliminar empleado
+    app.get("/employees/delete/:dni", async function (req, res) {
+        const dni = req.params.dni;
+
         try {
-            await usersRepository.update({ dni }, { name, lastName, role });
+            await usersRepository.delete({ dni });
             res.redirect("/employees/list");
         } catch (err) {
-            console.error("Error actualizando empleado:", err);
-            res.render("employees/edit.twig", {
-                employee: { dni, name, lastName, role },
-                errors: ["Error al actualizar el empleado."]
-            });
+            console.error("Error eliminando empleado:", err);
+            res.redirect("/employees/list");
         }
     });
 };
