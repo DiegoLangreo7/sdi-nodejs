@@ -1,0 +1,57 @@
+{% extends "layout.twig" %}
+
+{% block title %}Listado de usuarios{% endblock %}
+
+{% block main_container %}
+    <div class="container">
+        <h2>Listado de Usuarios</h2>
+        <p>Los usuarios que actualmente figuran en el sistema son los siguientes:</p>
+
+        {% if message is defined %}
+            <div class="alert alert-info text-center">
+                <strong>La contraseña generada es:</strong> {{ message }}
+            </div>
+        {% endif %}
+
+        {% if messagePassword is defined %}
+            <div class="alert alert-info text-center">
+                <strong>Contraseña modificada correctamente.</strong>
+            </div>
+        {% endif %}
+
+        <div class="table-responsive">
+            <table class="table table-hover" id="usersTable">
+                <thead>
+                <tr>
+                    <th>DNI</th>
+                    <th>Nombre</th>
+                    <th>Apellidos</th>
+                    <th></th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for user in employees %}
+                    <tr>
+                        <td>{{ user.dni }}</td>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.lastName }}</td>
+                        <td><a class="btn btn-warning btn-sm" href="/employees/edit/{{ user.dni }}">Modificar</a></td>
+                        <td><a class="btn btn-danger btn-sm" href="/employees/delete/{{ user.dni }}">Eliminar</a></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <nav aria-label="Paginación">
+            <ul class="pagination justify-content-center">
+                {% for i in 1..totalPages %}
+                    <li class="page-item {% if i == currentPage %}active{% endif %}">
+                        <a class="page-link" href="/employees/list?page={{ i }}">{{ i }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </div>
+{% endblock %}
