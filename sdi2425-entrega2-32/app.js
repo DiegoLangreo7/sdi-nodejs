@@ -5,6 +5,7 @@ const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const { MongoClient } = require("mongodb");
 const crypto = require('crypto');
+const session = require('express-session');
 
 const indexRouter = require('./routes/index');
 const trayectosRepository = require("./repositories/trayectosRepository.js");
@@ -19,32 +20,40 @@ const app = express();
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'twig');
 
+// middlewares básicos
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Configuración de seguridad
+// configuración global de seguridad
 app.set('crypto', crypto);
-app.set('clave', 'abcdefg');
+app.set('clave', 'abcdefg'); // misma clave que en los repos
 
-// Conexión a MongoDB
+// gestión de sesiones
+app.use(session({
+  secret: 'clave_firmada_super_segura_1234',
+  resave: true,
+  saveUninitialized: true
+}));
+
+// Conexión a MongoDB local
 const connectionString = "mongodb://localhost:27017";
 const dbClient = new MongoClient(connectionString);
 
-// Inicializar Repositorios
+// Inicializar repositorios
 trayectosRepository.init(app, dbClient);
 usersRepository.init(app, dbClient);
 
-// PROTEGER rutas a partir de aquí (usuarios logueados only)
+// PROTEGER rutas (usuarios logueados)
 app.use("/user", userSessionRouter);
 app.use("/vehicle", userSessionRouter);
 app.use("/trayectos", userSessionRouter);
 app.use("/refueling", userSessionRouter);
 app.use("/logs", userSessionRouter);
 
-// PROTEGER rutas de administración (usuarios admin only)
+// PROTEGER rutas admin
 app.use("/employees", adminSessionRouter);
 
 // Rutas públicas
