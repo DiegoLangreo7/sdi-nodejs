@@ -3,7 +3,8 @@ module.exports = function (app, usersRepository) {
   app.get('/users/login', function (req, res) {
     res.render('users/login.twig', {
       message: req.query.message,
-      messageType: req.query.messageType
+      messageType: req.query.messageType,
+      logoutSuccess: req.query.logout
     });
   });
 
