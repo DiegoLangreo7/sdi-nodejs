@@ -139,7 +139,13 @@ module.exports = function (app, usersRepository) {
         }
 
         try {
-            await usersRepository.update({ dni }, { name, lastName, role });
+
+            const updateFields = { name, lastName };
+            if (req.session.user && req.session.user.role === 'admin') {
+                updateFields.role = role;
+            }
+            await usersRepository.update({ dni }, updateFields);
+
             res.redirect("/employees/list");
         } catch (err) {
             console.error("Error actualizando empleado:", err);
