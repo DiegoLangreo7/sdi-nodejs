@@ -13,17 +13,19 @@
         </div>
     {% endif %}
 
-    {# Mostrar errores de login #}
-    {% if loginError is defined and loginError %}
-        <p class="text-danger">Credenciales incorrectas. Inténtalo de nuevo.</p>
+    {# Mostrar errores de login u otros mensajes #}
+    {% if message is defined %}
+        <div class="alert {{ messageType|default('alert-danger') }}">
+            {{ message }}
+        </div>
     {% endif %}
 
-    <form class="form-horizontal" method="post" action="/login">
+    <form class="form-horizontal" method="post" action="/users/login">
         <div class="form-group">
-            <label class="control-label col-sm-2" for="username">Usuario:</label>
+            <label class="control-label col-sm-2" for="dni">DNI:</label>
             <div class="col-sm-10">
-                <input id="username" type="text" class="form-control" name="username"
-                       placeholder="Introduce tu usuario" required>
+                <input id="dni" type="text" class="form-control" name="dni"
+                       placeholder="Introduce tu DNI" required>
             </div>
         </div>
 
@@ -34,11 +36,6 @@
                        placeholder="Introduce tu contraseña" required>
             </div>
         </div>
-
-        {# Campo oculto para CSRF (si lo necesitas) #}
-        {% if csrf is defined %}
-            <input type="hidden" name="{{ csrf.parameterName }}" value="{{ csrf.token }}">
-        {% endif %}
 
         <div class="form-group">
             <div class="col-sm-offset-2 col-sm-10">

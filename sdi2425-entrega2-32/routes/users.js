@@ -13,7 +13,7 @@ module.exports = function (app, usersRepository) {
         .digest('hex');
 
     const filter = {
-      email: req.body.email,
+      dni: req.body.dni,
       password: securePassword
     };
 
@@ -22,8 +22,16 @@ module.exports = function (app, usersRepository) {
         req.session.user = null;
         return res.redirect("/users/login?message=Credenciales incorrectas&messageType=alert-danger");
       } else {
-        req.session.user = user.email;
-        return res.redirect("/publications");
+        req.session.user = {
+          dni: user.dni,
+          role: user.role
+        };
+
+        if (user.role === "admin") {
+          return res.redirect("/employees/list");
+        } else {
+          return res.redirect("/trayectos/user/list");
+        }
       }
     }).catch(error => {
       console.error('Error al buscar usuario:', error);
@@ -37,27 +45,4 @@ module.exports = function (app, usersRepository) {
       res.redirect('/users/login?logout=true');
     });
   });
-
-  app.get('/users/signup', function (req, res) {
-    res.render('users/signup.twig');
-  });
-
-  app.post('/users/signup', function (req, res) {
-    const securePassword = app.get('crypto').createHmac('sha256', app.get('clave'))
-        .update(req.body.password || '')
-        .digest('hex');
-
-    const user = {
-      email: req.body.email,
-      password: securePassword
-    };
-
-    usersRepository.insertUser(user).then(userId => {
-      res.redirect("/users/login?message=Usuario registrado correctamente&messageType=alert-info");
-    }).catch(error => {
-      console.error('Error al insertar usuario:', error);
-      res.redirect("/users/signup?message=Error al registrar usuario&messageType=alert-danger");
-    });
-  });
-
 };
