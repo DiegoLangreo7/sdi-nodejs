@@ -18,9 +18,13 @@
 
         {% if successMessage is defined %}
             <div class="alert alert-success text-center">
-                <strong>La contraseña generada es:</strong> {{ successMessage }}
+                <strong>{{ successMessage }}</strong><br/>
+                {% if passwordGenerated is defined %}
+                    La contraseña generada es: <strong>{{ passwordGenerated }}</strong>
+                {% endif %}
             </div>
         {% endif %}
+
 
         <form class="form-horizontal" method="post" action="/employees/add">
             <div class="form-group">
