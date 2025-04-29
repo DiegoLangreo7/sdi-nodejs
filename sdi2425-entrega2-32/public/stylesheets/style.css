@@ -1,8 +1,220 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body > .container {
+  flex: 1;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Variables globales */
+:root {
+  --primary-color: #0ea33f;
+  --primary-hover: #0c8e33;
+  --secondary-color: #ffffff;
+  --text-color: #333333;
+  --background-color: #ffffff;
+  --link-color: var(--primary-color);
+  --link-hover-color: var(--primary-hover);
+}
+
+/* Estilos globales */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  line-height: 1.6;
+}
+
+/* Contenedores y espaciados */
+.container {
+  padding: 1.25rem;
+}
+
+/* Tipografías y encabezados */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+p {
+  margin-bottom: 1rem;
+}
+
+/* Enlaces */
 a {
-  color: #00B7FF;
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: var(--link-hover-color);
+}
+
+/* Botones (personalizando el btn-primary de Bootstrap) */
+.btn-primary {
+  background-color: var(--primary-color);
+  border: none;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--primary-hover);
+  transform: translateY(-0.125rem);
+}
+
+/* Controles de formularios */
+.form-control {
+  border-radius: 0.25rem;
+  border: 0.0625rem solid #ced4da;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0.3125rem rgba(14, 163, 63, 0.5);
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--primary-color);
+  padding: 0.625rem 1.25rem;
+}
+.navbar .navbar-brand,
+.navbar .nav-link {
+  color: var(--secondary-color) !important;
+  transition: color 0.3s ease;
+}
+.navbar .nav-link:hover {
+  color: var(--primary-hover) !important;
+}
+
+/* Dropdown del menú */
+.dropdown-menu {
+  border: none;
+  box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.15);
+}
+.dropdown-item:hover {
+  background-color: rgba(14, 163, 63, 0.1);
+}
+
+/* Footer:*/
+.footer {
+  background-color: var(--primary-color);
+  padding: 1.25rem 0;
+  text-align: center;
+  color: var(--secondary-color);
+  margin-top: auto;
+}
+
+/* Tablas */
+.table th,
+.table td {
+  vertical-align: middle;
+}
+.table-hover tbody tr:hover {
+  background-color: rgba(14, 163, 63, 0.1);
+}
+
+/* Tarjetas (cards) */
+.card {
+  margin-bottom: 1.25rem;
+  border: 0.0625rem solid #e3e6f0;
+  border-radius: 0.3125rem;
+}
+.card-header {
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  font-weight: bold;
+  border-bottom: 0.0625rem solid #e3e6f0;
+}
+.card-body {
+  padding: 0.9375rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .navbar .navbar-nav {
+    text-align: center;
+  }
+  .container {
+    padding: 0.9375rem;
+  }
+}
+
+.btn-primary:focus,
+.btn-primary.focus,
+.btn-primary:active,
+.btn-primary.active,
+.btn-primary:focus-visible {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+.btn-primary::-moz-focus-inner {
+  border: 0;
+}
+
+.logout-message {
+  color: green;
+  font-weight: bold;
+}
+
+.pagination {
+  display: flex;
+  padding: 0.5rem;
+  list-style: none;
+  border-radius: 0.375rem;
+  box-shadow: 0px 0.125rem 0.3125rem rgba(0, 0, 0, 0.1);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pagination .page-item {
+  margin: 0 0.25rem;
+}
+
+.pagination .page-link {
+  color: var(--primary-color);
+  background-color: var(--secondary-color);
+  border: 0.0625rem solid var(--primary-color);
+  border-radius: 0.375rem;
+  padding: 0.5em 0.75em;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+  background-color: var(--primary-hover);
+  color: var(--secondary-color);
+  border-color: var(--primary-hover);
+}
+
+.pagination .active .page-link {
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  border-color: var(--primary-color);
+  font-weight: bold;
+  cursor: default;
+}
+
+.pagination .page-item:first-child .page-link,
+.pagination .page-item:last-child .page-link {
+  border-radius: 0.375rem;
+  font-weight: bold;
 }
