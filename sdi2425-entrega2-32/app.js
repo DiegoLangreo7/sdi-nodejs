@@ -10,6 +10,7 @@ const session = require('express-session');
 const indexRouter = require('./routes/index');
 const trayectosRepository = require("./repositories/trayectosRepository.js");
 const usersRepository = require("./repositories/usersRepository.js");
+const refuelingRepository = require("./repositories/refuelingRepository.js")
 
 const userSessionRouter = require('./routes/userSessionRouter');   // Protege sesión activa
 const adminSessionRouter = require('./routes/adminSessionRouter'); // Protege rol admin
@@ -49,6 +50,7 @@ const dbClient = new MongoClient(connectionString);
 
 trayectosRepository.init(app, dbClient);
 usersRepository.init(app, dbClient);
+refuelingRepository.init(app, dbClient);
 
 // Rutas para usuarios logueados
 app.use("/user", userSessionRouter);
@@ -67,6 +69,7 @@ app.use('/', indexRouter);
 require("./routes/trayectos.js")(app, trayectosRepository);
 require("./routes/users.js")(app, usersRepository);
 require("./routes/employees.js")(app, usersRepository);
+require("./routes/refueling.js")(app, refuelingRepository);
 
 // catch 404
 app.use(function(req, res, next) {
