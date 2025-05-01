@@ -1,0 +1,55 @@
+{% extends "layout.twig" %}
+
+{% block title %}Listado de Logs{% endblock %}
+
+{% block main_container %}
+    <div class="container">
+        <h2>Logs del sistema</h2>
+
+        {# Filtrado por tipo de log #}
+        <form method="get" action="/logs/get" class="form-inline mb-3">
+            <label class="mr-2" for="type">Filtrar por tipo:</label>
+            <select name="type" id="type" class="form-control mr-2">
+                <option value="">-- Todos --</option>
+                <option value="PET" {% if filterType == 'PET' %}selected{% endif %}>PET</option>
+                <option value="ALTA" {% if filterType == 'ALTA' %}selected{% endif %}>ALTA</option>
+                <option value="LOGIN-EX" {% if filterType == 'LOGIN-EX' %}selected{% endif %}>LOGIN-EX</option>
+                <option value="LOGIN-ERR" {% if filterType == 'LOGIN-ERR' %}selected{% endif %}>LOGIN-ERR</option>
+                <option value="LOGOUT" {% if filterType == 'LOGOUT' %}selected{% endif %}>LOGOUT</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </form>
+
+        {# Botón borrar solo si hay filtro #}
+        {% if filterType %}
+            <form method="post" action="/logs/delete" class="mb-3">
+                <input type="hidden" name="type" value="{{ filterType }}">
+                <button type="submit" class="btn btn-danger">🗑 Borrar logs de tipo {{ filterType }}</button>
+            </form>
+        {% endif %}
+
+        {# Tabla de logs #}
+        {% if logs and logs|length %}
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Fecha-Hora</th>
+                    <th>Mensaje</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for log in logs %}
+                    <tr>
+                        <td>{{ log.type }}</td>
+                        <td>{{ log.timestamp|date("Y-m-d H:i:s") }}</td>
+                        <td>{{ log.message }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="alert alert-info">No hay logs para mostrar.</p>
+        {% endif %}
+    </div>
+{% endblock %}

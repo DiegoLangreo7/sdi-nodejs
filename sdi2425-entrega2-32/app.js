@@ -10,6 +10,7 @@ const session = require('express-session');
 const indexRouter = require('./routes/index');
 const trayectosRepository = require("./repositories/trayectosRepository.js");
 const usersRepository = require("./repositories/usersRepository.js");
+const logsRepository = require("./repositories/logsRepository.js");
 
 const userSessionRouter = require('./routes/userSessionRouter');   // Protege sesión activa
 const adminSessionRouter = require('./routes/adminSessionRouter'); // Protege rol admin
@@ -49,6 +50,11 @@ const dbClient = new MongoClient(connectionString);
 
 trayectosRepository.init(app, dbClient);
 usersRepository.init(app, dbClient);
+logsRepository.init(app, dbClient);
+
+// Middleware para registrar todas las peticiones
+const logPetMiddleware = require("./routes/logPetRouter");
+app.use(logPetMiddleware(logsRepository));
 
 // Rutas para usuarios logueados
 app.use("/user", userSessionRouter);
@@ -65,8 +71,9 @@ app.use('/', indexRouter);
 
 // Rutas funcionales (requieren haber hecho init antes)
 require("./routes/trayectos.js")(app, trayectosRepository);
-require("./routes/users.js")(app, usersRepository);
-require("./routes/employees.js")(app, usersRepository);
+require("./routes/users.js")(app, usersRepository, logsRepository);
+require("./routes/employees.js")(app, usersRepository, logsRepository);
+require("./routes/logs.js")(app, logsRepository);
 
 // catch 404
 app.use(function(req, res, next) {
