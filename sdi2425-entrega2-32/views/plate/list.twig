@@ -1,0 +1,31 @@
+{# views/plate/list.twig #}
+{% extends 'layout.twig' %}
+
+{% block title %}Matrículas{% endblock %}
+
+{% block main_container %}
+    <h2>Matrículas</h2>
+    <p>Seleccione una matrícula para ver su historial de repostajes:</p>
+
+    <div class="table-responsive">
+        <table class="table table-hover" id="plateTable">
+            <thead>
+            <tr>
+                <th scope="col">Matrícula</th>
+                <th scope="col"></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for vehicle in vehiclesList %}
+                <tr>
+                    <td>{{ vehicle.plate }}</td>
+                    <td>
+                        <a class="btn btn-info btn-sm" href="/refueling/list/{{ vehicle.id }}">Historial</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock %}

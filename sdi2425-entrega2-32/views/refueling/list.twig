@@ -1,0 +1,51 @@
+{% extends "layout.twig" %}
+
+{% block title %}Listado de repostajes{% endblock %}
+
+{% block main_container %}
+    <div class="container">
+        <h2>Listado de repostajes</h2>
+        <p>Los repostajes para esa matrícula son:</p>
+
+        <div class="table-responsive">
+            <table class="table table-hover" id="refuelingTable">
+                <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Odómetro</th>
+                    <th>Tipo de combustible</th>
+                    <th>Nombre de la estación de servicio</th>
+                    <th>Precio por unidad</th>
+                    <th>Cantidad</th>
+                    <th>Precio total</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for refueling in refuelings %}
+                    <tr>
+                        <td>{{ refueling.date }}</td>
+                        <td>{{ refueling.hour }}</td>
+                        <td>{{ refueling.odometer }}</td>
+                        <td>{{ fuel }}</td>
+                        <td>{{ refueling.stationName }}</td>
+                        <td>{{ refueling.price }}</td>
+                        <td>{{ refueling.amount }}</td>
+                        <td>{{ (refueling.price * 1) * (refueling.amount * 1) }}</td>       // forzamos conversion de string a numero con * 1
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <nav aria-label="Paginación">
+            <ul class="pagination justify-content-center">
+                {% for i in 1..totalPages %}
+                    <li class="page-item {% if i == currentPage %}active{% endif %}">
+                        <a class="page-link" href="/refueling/list/?page={{ i }}">{{ i }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </div>
+{% endblock %}

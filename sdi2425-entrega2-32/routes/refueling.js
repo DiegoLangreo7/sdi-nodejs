@@ -1,9 +1,7 @@
 const crypto = require("crypto");
-module.exports = function (app, refuelingRepository) {
+module.exports = function (app, refuelingRepository, vehicleRepository) {
 
     /*
-        /refueling/add get
-        /refueling/add post
         /refueling/list get (paginado)
         /refueling/list/:id get (paginado)
      */
@@ -71,10 +69,10 @@ module.exports = function (app, refuelingRepository) {
         };
 
         try {
-            await refuelingRepository.insertRefueling(refueling);
+            let idRepostaje = await refuelingRepository.insertRefueling(refueling);
             // TODO: mostrar listado de repostajes de un vehiculo
             res.render("refueling/list.twig", {
-                successMessage: `Repostaje registrado correctamente.`,
+                successMessage: `Repostaje registrado correctamente: ` + idRepostaje,
                 errors: []
             });
         } catch (error) {
@@ -88,6 +86,38 @@ module.exports = function (app, refuelingRepository) {
                 odometer,
                 observation
             });
+        }
+    });
+
+    app.get('/refueling/list', async (req, res) => {
+        try {
+            // TODO: listar todos los vehiculos
+            const vehicles = await vehicleRepository.getAll(req.query.page);
+            res.render('plate/list.twig', { vehicles });
+        } catch (err) {
+            console.error("Error accediendo al listado de matrículas:", err);
+            res.render("employees/edit.twig", {
+                errors: ["Error al listado de las matriculas."]
+            });
+        }
+    });
+
+    app.get('/refueling/list/:vehiclePlate', async (req, res) => {
+        const page = parseInt(req.query.page) || 1;
+        const limit = 5;
+        try {
+            // TODO: encontrar el vehiculo por la placa y sacar el tipo de combustible
+            const vehicle = await vehicleRepository.getVehicle({plate: req.params.vehiclePlate}, {});
+            const result = await refuelingRepository.getPg({ vehiclePlate: req.params.vehiclePlate }, {}, page, limit);
+            res.render("refueling/list.twig", {
+                fuel: vehicle.fuel,
+                refuelings: result.docs,
+                currentPage: page,
+                totalPages: Math.ceil(result.total / limit)
+            });
+        } catch (error) {
+            console.error("Error listando repostajes:", error);
+            res.render("refueling/list.twig", { refuelings: [], currentPage: 1, totalPages: 1, errors: ["No se pudo cargar la lista."] });
         }
     });
 
