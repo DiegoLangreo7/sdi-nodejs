@@ -1,6 +1,3 @@
-// repositories/trayectosRepository.js
-const { ObjectId } = require('mongodb');
-
 module.exports = {
     mongoClient: null,
     app: null,
