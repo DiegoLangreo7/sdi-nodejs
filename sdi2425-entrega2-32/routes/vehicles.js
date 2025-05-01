@@ -1,3 +1,5 @@
+const {ObjectId} = require("mongodb");
+
 async function validateVehicle(vehicle, vehiclesRepository) {
     const errors = [];
     // Validar matrícula
@@ -116,6 +118,7 @@ module.exports = function (app, vehiclesRepository) {
         if (req.session.user && req.session.user.role === 'admin') {
             try {
                 const filter = req.body.filter; // El filtro se envía en el cuerpo de la solicitud
+                filter._id.$in = filter._id.$in.map(id => new ObjectId(id)); // Convertir a ObjectId
                 const result = await vehiclesRepository.deleteVehicles(filter);
                 if (result === 0) {
                     res.status(404).send('No se encontraron vehículos para eliminar');

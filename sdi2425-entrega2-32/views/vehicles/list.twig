@@ -79,7 +79,11 @@
                     headers: {
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({filter: { _id: { $in: selectedIds } } })
+                    body: JSON.stringify({
+                        filter: {
+                            _id: { $in: selectedIds } // Enviar los IDs como strings
+                        }
+                    })
                 });
 
                 if (response.ok) {
