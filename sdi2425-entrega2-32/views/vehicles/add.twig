@@ -1,0 +1,75 @@
+{# views/vehicle/add.twig #}
+{% extends "layout.twig" %}
+
+{% block title %}Registrar nuevo vehiculo{% endblock %}
+
+{% block main_container %}
+    <h2>Registrar nuevo vehiculo</h2>
+
+    {# Mostrar errores generales #}
+    {% if errors is defined and errors|length %}
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                {% for err in errors %}
+                    <li>{{ err }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form action="/vehicles/add" method="post">
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="plate">Matrícula:</label>
+            <div class="col-sm-10">
+                <input id="plate" type="text" class="form-control" name="plate"
+                       placeholder="Introduzca la matrícula" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="vin">Número de bastidor:</label>
+            <div class="col-sm-10">
+                <input id="vin" type="text" class="form-control" name="vin"
+                       placeholder="Introduzca el número de bastidor" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="brand">Marca:</label>
+            <div class="col-sm-10">
+                <input id="brand" type="text" class="form-control" name="brand"
+                       placeholder="Introduzca la marca" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="model">Modelo:</label>
+            <div class="col-sm-10">
+                <input id="model" type="text" class="form-control" name="model"
+                       placeholder="Introduzca el modelo" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="fuelType">Tipo de combustible:</label>
+            <div class="col-sm-10">
+                <select id="fuelType" name="fuelType" class="form-control" required>
+                    <option value="" disabled selected>Seleccione el tipo de combustible</option>
+                    <option value="Gasolina">Gasolina</option>
+                    <option value="Diesel">Diésel</option>
+                    <option value="Microhíbrido">Microhíbrido</option>
+                    <option value="Híbrido">Híbrido</option>
+                    <option value="Eléctrico">Eléctrico</option>
+                    <option value="GLP">GLP</option>
+                    <option value="GNL">GNL</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-primary">Añadir</button>
+            </div>
+        </div>
+    </form>
+{% endblock %}

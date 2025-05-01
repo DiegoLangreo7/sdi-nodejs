@@ -43,18 +43,18 @@
             {% endif %}
 
             {% if sessionUser %}
+                {% if sessionUser.role == 'admin' %}
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="vehicleDropDown" role="button"
                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         Gestión de Vehículos
                     </a>
                     <div class="dropdown-menu">
-                        {% if sessionUser.role == 'admin' %}
-                            <a class="dropdown-item" href="/vehicle/add">Agregar vehículo</a>
-                        {% endif %}
-                        <a class="dropdown-item" href="/vehicle/list">Ver vehículos</a>
+                        <a class="dropdown-item" href="/vehicles/add">Agregar vehículo</a>
+                        <a class="dropdown-item" href="/vehicles/list">Ver vehículos</a>
                     </div>
                 </li>
+                {% endif %}
             {% endif %}
 
             {% if sessionUser and sessionUser.role == 'standard' %}
