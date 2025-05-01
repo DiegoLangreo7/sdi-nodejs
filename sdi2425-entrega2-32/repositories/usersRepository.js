@@ -61,8 +61,7 @@ module.exports = {
         try {
             const database = this.dbClient.db(this.database);
             const usersCollection = database.collection(this.collectionName);
-            const user = await usersCollection.findOne(filter, options);
-            return user;
+            return await usersCollection.findOne(filter, options);
         } catch (error) {
             throw error;
         }
