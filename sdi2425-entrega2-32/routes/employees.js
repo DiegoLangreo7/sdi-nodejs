@@ -17,7 +17,7 @@ function generateStrongPassword() {
     return password.split('').sort(() => 0.5 - Math.random()).join('');
 }
 
-module.exports = function (app, usersRepository) {
+module.exports = function (app, usersRepository, logsRepository) {
 
     // Mostrar formulario de alta de empleado
     app.get("/employees/add", function (req, res) {
@@ -68,6 +68,11 @@ module.exports = function (app, usersRepository) {
 
         try {
             await usersRepository.insertUser(user);
+            await logsRepository.insertLog({
+                type: "ALTA",
+                message: `Alta de usuario: ${dni}`
+            });
+
             res.render("employees/add.twig", {
                 successMessage: "Empleado creado correctamente.",
                 passwordGenerated: passwordRaw,
