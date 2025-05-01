@@ -32,3 +32,4 @@ build/
 ### VS Code ###
 .vscode/
 /node_modules/
+/sdi2425-entrega2-32/node_modules/

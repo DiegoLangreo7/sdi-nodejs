@@ -1,0 +1,101 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Vehículos registrados{% endblock %}
+
+{% block main_container %}
+    <h2>Vehículos registrados en el sistema</h2>
+    <p>Listado de vehículos:</p>
+
+    {# Mostrar errores de login u otros mensajes #}
+    {% if message is defined %}
+        <div class="alert {{ messageType|default('alert-danger') }}">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    <form id="deleteVehiclesForm" method="POST">
+        <div class="table-responsive">
+            <table class="table table-hover" id="trayectosTable">
+                <thead>
+                <tr>
+                    <th>Seleccionar</th>
+                    <th>Matrícula</th>
+                    <th>Número de bastidor</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Tipo de combustible</th>
+                    <th>Kilometraje</th>
+                    <th>Estado</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for vehicle in vehicles %}
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="selectedVehicles" value="{{ vehicle._id }}">
+                        </td>
+                        <td>{{ vehicle.plate }}</td>
+                        <td>{{ vehicle.vin }}</td>
+                        <td>{{ vehicle.brand }}</td>
+                        <td>{{ vehicle.model }}</td>
+                        <td>{{ vehicle.fuelType }}</td>
+                        <td>{{ vehicle.kilometerCount }}</td>
+                        <td>{{ vehicle.active ? 'LIBRE' : 'OCUPADO' }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <button type="button" class="btn btn-danger" id="deleteSelectedVehicles">Eliminar seleccionados</button>
+    </form>
+
+    <div class="row text-center">
+        <ul class="pagination">
+            {% for page in pages %}
+                <li class="page-item" id="pi-{{ page }}">
+                    <a class="page-link" href="/shop/?page={{ page }}">{{ page }}</a>
+                </li>
+            {% endfor %}
+            <script>
+                $("#pi-" + "{{ currentPage }}").addClass('active');
+            </script>
+        </ul>
+    </div>
+
+    <script>
+        document.getElementById('deleteSelectedVehicles').addEventListener('click', async function () {
+            const checkboxes = document.querySelectorAll('input[name="selectedVehicles"]:checked');
+            const selectedIds = Array.from(checkboxes).map(checkbox => checkbox.value);
+
+            if (selectedIds.length === 0) {
+                alert('Por favor, selecciona al menos un vehículo para eliminar.');
+                return;
+            }
+            console.log('IDs seleccionados:', selectedIds);
+            try {
+                const response = await fetch('/vehicles/delete', {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        filter: {
+                            _id: { $in: selectedIds } // Enviar los IDs como strings
+                        }
+                    })
+                });
+
+                if (response.ok) {
+                    alert('Vehículos eliminados correctamente.');
+                    location.reload();
+                } else {
+                    alert('Error al eliminar los vehículos.');
+                }
+            } catch (error) {
+                console.error('Error eliminando vehículos:', error);
+                alert('Error interno del servidor.');
+            }
+        });
+    </script>
+{% endblock %}
