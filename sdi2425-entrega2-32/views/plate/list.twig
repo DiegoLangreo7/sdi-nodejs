@@ -16,11 +16,11 @@
             </tr>
             </thead>
             <tbody>
-            {% for vehicle in vehiclesList %}
+            {% for vehicle in vehicles %}
                 <tr>
                     <td>{{ vehicle.plate }}</td>
                     <td>
-                        <a class="btn btn-info btn-sm" href="/refueling/list/{{ vehicle.id }}">Historial</a>
+                        <a class="btn btn-info btn-sm" href="/refueling/list/{{ vehicle.plate }}">Historial</a>
                     </td>
                 </tr>
             {% endfor %}

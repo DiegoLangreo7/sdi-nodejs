@@ -91,8 +91,7 @@ module.exports = function (app, refuelingRepository, vehicleRepository) {
 
     app.get('/refueling/list', async (req, res) => {
         try {
-            // TODO: listar todos los vehiculos
-            const vehicles = await vehicleRepository.getAll(req.query.page);
+            const vehicles = await vehicleRepository.getAllVehiclesNoPg({}, {});
             res.render('plate/list.twig', { vehicles });
         } catch (err) {
             console.error("Error accediendo al listado de matrículas:", err);
@@ -106,11 +105,10 @@ module.exports = function (app, refuelingRepository, vehicleRepository) {
         const page = parseInt(req.query.page) || 1;
         const limit = 5;
         try {
-            // TODO: encontrar el vehiculo por la placa y sacar el tipo de combustible
-            const vehicle = await vehicleRepository.getVehicle({plate: req.params.vehiclePlate}, {});
+            const vehicle = await vehicleRepository.findVehicleByPlate(req.params.vehiclePlate);
             const result = await refuelingRepository.getPg({ vehiclePlate: req.params.vehiclePlate }, {}, page, limit);
             res.render("refueling/list.twig", {
-                fuel: vehicle.fuel,
+                fuel: vehicle.fuelType,
                 refuelings: result.docs,
                 currentPage: page,
                 totalPages: Math.ceil(result.total / limit)
@@ -125,7 +123,7 @@ module.exports = function (app, refuelingRepository, vehicleRepository) {
     function checkWhitespacesStartEnd(valor, campo) {
         if (valor.charAt(0) === ' ') {
             return "El campo '" + campo + "' no puede comenzar con espacio en blanco.";
-        } else if (valor.charAt(valor.length() - 1 ) === ' ') {
+        } else if (valor.charAt(valor.length - 1 ) === ' ') {
             return "El campo '" + campo + "' no puede acabar en espacio en blanco.";
         }
         return "";

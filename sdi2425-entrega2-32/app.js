@@ -79,7 +79,7 @@ require("./routes/users.js")(app, usersRepository, logsRepository);
 require("./routes/vehicles.js")(app, vehiclesRepository);
 require("./routes/trayectos.js")(app, trayectosRepository);
 require("./routes/employees.js")(app, usersRepository, logsRepository);
-require("./routes/refueling.js")(app, refuelingRepository);
+require("./routes/refueling.js")(app, refuelingRepository, vehiclesRepository);
 require("./routes/logs.js")(app, logsRepository);
 
 // catch 404
