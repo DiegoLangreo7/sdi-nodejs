@@ -1,4 +1,3 @@
-const crypto = require("crypto");
 module.exports = function (app, refuelingRepository, vehicleRepository) {
 
     /*
@@ -64,17 +63,14 @@ module.exports = function (app, refuelingRepository, vehicleRepository) {
             odometer,
             observation,
             date: new Date().toISOString().split('T')[0],   // fecha en formato YYYY-MM-DD
-            hour: new Date().toISOString().split(' ')[0],    // hora en formato HH:mm:ss
+            hour: new Date().toISOString().split('T')[1],    // hora en formato HH:mm:ss
             vehiclePlate
         };
 
         try {
             let idRepostaje = await refuelingRepository.insertRefueling(refueling);
             // TODO: mostrar listado de repostajes de un vehiculo
-            res.render("refueling/list.twig", {
-                successMessage: `Repostaje registrado correctamente: ` + idRepostaje,
-                errors: []
-            });
+            res.redirect("/refueling/list/" + refueling.vehiclePlate);
         } catch (error) {
             console.error("Error insertando repostaje:", error);
             res.render("refueling/add.twig", {

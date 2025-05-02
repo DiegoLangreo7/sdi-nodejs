@@ -4,9 +4,30 @@ module.exports = {
     database: "flotas",
     collectionName: "vehicles",
 
-    init: function(app, dbClient) {
+    init: async function(app, dbClient) {
         this.app = app;
         this.dbClient = dbClient;
+        await this.dbClient.connect();
+
+        const database = this.dbClient.db(this.database);
+        const vehiclesCollection = database.collection(this.collectionName);
+
+        // Insertar refuelings hardcodeados
+        await vehiclesCollection.deleteMany({});
+        try {
+            let vehicle = {
+                plate: "ABC123",
+                vin: "VIN123456",
+                brand: "Toyota",
+                model: "Corolla",
+                fuelType: "Gasolina",
+                kilometerCount: "0",
+                active: "true"
+            }
+            await vehiclesCollection.insertOne(vehicle);
+        } catch (error) {
+            throw error;
+        }
     },
 
     insertVehicle: async function(vehicle) {
@@ -89,4 +110,16 @@ module.exports = {
             throw error;
         }
     },
+
+    findVehicleById: async function (_id) {
+        try {
+            const database = this.dbClient.db(this.database);
+            const vehiclesCollection = database.collection(this.collectionName);
+
+            return await vehiclesCollection.findOne({_id});
+        } catch (error) {
+            console.error("❌ Error buscando vehículo por _id:", error);
+            throw error;
+        }
+    }
 }

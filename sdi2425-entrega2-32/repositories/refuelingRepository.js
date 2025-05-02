@@ -4,14 +4,48 @@ module.exports = {
     database: "flotas",
     collectionName: "refuelings",
 
-    init: function(app, dbClient) {
+    init: async function(app, dbClient) {
         this.app = app;
         this.dbClient = dbClient;
+        await this.dbClient.connect();
+
+        const database = this.dbClient.db(this.database);
+        const refuelingCollection = database.collection(this.collectionName);
+
+        // Insertar refuelings hardcodeados
+        await refuelingCollection.deleteMany({});
+        try {
+            let refueling1 = {
+                stationName: "Estación1",
+                price: "10.0",
+                amount: "10.0",
+                tankFull: "true",
+                odometer: "101",
+                observation: "",
+                date: new Date().toISOString().split('T')[0],   // fecha en formato YYYY-MM-DD
+                hour: new Date().toISOString().split('T')[1],    // hora en formato HH:mm:ss
+                vehiclePlate: "ABC123"
+            }
+            let refueling2 = {
+                stationName: "Estación2",
+                price: "10.0",
+                amount: "10.0",
+                tankFull: "false",
+                odometer: "102",
+                observation: "",
+                date: new Date().toISOString().split('T')[0],   // fecha en formato YYYY-MM-DD
+                hour: new Date().toISOString().split('T')[1],    // hora en formato HH:mm:ss
+                vehiclePlate: "ABC123"
+            }
+            await refuelingCollection.insertOne(refueling1);
+            await refuelingCollection.insertOne(refueling2);
+        } catch (error) {
+            console.error("Error inicializando repostajes: " + error);
+        }
     },
 
     insertRefueling: async function (refueling) {
         try {
-            await this.dbClient.connect();
             const database = this.dbClient.db(this.database);
             const refuelingCollection = database.collection(this.collectionName);
             const result = await refuelingCollection.insertOne(refueling);
@@ -23,7 +57,6 @@ module.exports = {
 
     deleteRefueling: async function (filter, options) {
         try {
-            await this.dbClient.connect();
             const db = this.dbClient.db(this.database);
             const refuelingCollection = db.collection(this.collectionName);
             const result = await refuelingCollection.deleteOne(filter, options);
@@ -35,7 +68,6 @@ module.exports = {
 
     getRefuelings: async function (filter, options) {
         try {
-            await this.dbClient.connect();
             const database = this.dbClient.db(this.database);
             const refuelingCollection = database.collection(this.collectionName);
             const refuelings = await refuelingCollection.find(filter, options).toArray();
