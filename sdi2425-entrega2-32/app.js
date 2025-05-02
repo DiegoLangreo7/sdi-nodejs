@@ -82,6 +82,9 @@ require("./routes/employees.js")(app, usersRepository, logsRepository);
 require("./routes/refueling.js")(app, refuelingRepository, vehiclesRepository, usersRepository, trayectosRepository);
 require("./routes/logs.js")(app, logsRepository);
 
+// Rutas para API REST
+require("./routes/api/refuelingAPIv1.0.js")(app, refuelingRepository, usersRepository, vehiclesRepository, trayectosRepository);
+
 // catch 404
 app.use(function(req, res, next) {
   next(createError(404));
