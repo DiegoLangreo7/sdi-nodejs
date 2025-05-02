@@ -11,7 +11,9 @@ const indexRouter = require('./routes/index');
 const usersRepository = require("./repositories/usersRepository.js");
 const vehiclesRepository = require("./repositories/vehiclesRepository.js");
 const trayectosRepository = require("./repositories/trayectosRepository.js");
+const refuelingRepository = require("./repositories/refuelingRepository.js");
 const logsRepository = require("./repositories/logsRepository.js");
+
 
 const userSessionRouter = require('./routes/userSessionRouter');   // Protege sesión activa
 const adminSessionRouter = require('./routes/adminSessionRouter'); // Protege rol admin
@@ -65,6 +67,7 @@ const dbClient = new MongoClient(connectionString);
 usersRepository.init(app, dbClient);
 vehiclesRepository.init(app, dbClient);
 trayectosRepository.init(app, dbClient);
+refuelingRepository.init(app, dbClient);
 logsRepository.init(app, dbClient);
 
 // Middleware para registrar todas las peticiones
@@ -89,7 +92,11 @@ require("./routes/users.js")(app, usersRepository, logsRepository);
 require("./routes/vehicles.js")(app, vehiclesRepository);
 require("./routes/trayectos.js")(app, trayectosRepository,vehiclesRepository,usersRepository,logsRepository);
 require("./routes/employees.js")(app, usersRepository, logsRepository);
+require("./routes/refueling.js")(app, refuelingRepository, vehiclesRepository, usersRepository, trayectosRepository);
 require("./routes/logs.js")(app, logsRepository);
+
+// Rutas para API REST
+require("./routes/api/refuelingAPIv1.0.js")(app, refuelingRepository, usersRepository, vehiclesRepository, trayectosRepository);
 
 // catch 404
 app.use(function(req, res, next) {

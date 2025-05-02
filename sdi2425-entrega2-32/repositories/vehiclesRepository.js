@@ -63,6 +63,16 @@ module.exports = {
         }
     },
 
+    getAllVehiclesNoPg: async function (filter, options) {
+        try {
+            const database = this.dbClient.db(this.database);
+            const vehiclesCollection = database.collection(this.collectionName);
+            return await vehiclesCollection.find(filter, options).toArray();
+        } catch (error) {
+            throw error;
+        }
+    },
+
     getAllVehicles: async function (filter = {}, options = {}, page = 1, limit = 5) {
         try {
             page = parseInt(page) || 1;
@@ -117,4 +127,16 @@ module.exports = {
             throw error;
         }
     },
+
+    findVehicleById: async function (_id) {
+        try {
+            const database = this.dbClient.db(this.database);
+            const vehiclesCollection = database.collection(this.collectionName);
+
+            return await vehiclesCollection.findOne({_id});
+        } catch (error) {
+            console.error("❌ Error buscando vehículo por _id:", error);
+            throw error;
+        }
+    }
 }
