@@ -8,9 +8,12 @@ const crypto = require('crypto');
 const session = require('express-session');
 
 const indexRouter = require('./routes/index');
-const trayectosRepository = require("./repositories/trayectosRepository.js");
 const usersRepository = require("./repositories/usersRepository.js");
-const refuelingRepository = require("./repositories/refuelingRepository.js")
+const vehiclesRepository = require("./repositories/vehiclesRepository.js");
+const trayectosRepository = require("./repositories/trayectosRepository.js");
+const refuelingRepository = require("./repositories/refuelingRepository.js");
+const logsRepository = require("./repositories/logsRepository.js");
+
 
 const userSessionRouter = require('./routes/userSessionRouter');   // Protege sesión activa
 const adminSessionRouter = require('./routes/adminSessionRouter'); // Protege rol admin
@@ -48,17 +51,23 @@ app.use(function (req, res, next) {
 const connectionString = "mongodb://localhost:27017";
 const dbClient = new MongoClient(connectionString);
 
-trayectosRepository.init(app, dbClient);
 usersRepository.init(app, dbClient);
+vehiclesRepository.init(app, dbClient);
+trayectosRepository.init(app, dbClient);
 refuelingRepository.init(app, dbClient);
+logsRepository.init(app, dbClient);
+
+// Middleware para registrar todas las peticiones
+const logPetMiddleware = require("./routes/logPetRouter");
+app.use(logPetMiddleware(logsRepository));
 
 // Rutas para usuarios logueados
 app.use("/user", userSessionRouter);
-app.use("/vehicle", userSessionRouter);
 app.use("/trayectos", userSessionRouter);
 app.use("/refueling", userSessionRouter);
 
 // Rutas solo para admin
+app.use("/vehicle", adminSessionRouter);
 app.use("/employees", adminSessionRouter);
 app.use("/logs", adminSessionRouter);
 
@@ -66,10 +75,12 @@ app.use("/logs", adminSessionRouter);
 app.use('/', indexRouter);
 
 // Rutas funcionales (requieren haber hecho init antes)
+require("./routes/users.js")(app, usersRepository, logsRepository);
+require("./routes/vehicles.js")(app, vehiclesRepository);
 require("./routes/trayectos.js")(app, trayectosRepository);
-require("./routes/users.js")(app, usersRepository);
-require("./routes/employees.js")(app, usersRepository);
+require("./routes/employees.js")(app, usersRepository, logsRepository);
 require("./routes/refueling.js")(app, refuelingRepository);
+require("./routes/logs.js")(app, logsRepository);
 
 // catch 404
 app.use(function(req, res, next) {
@@ -77,7 +88,7 @@ app.use(function(req, res, next) {
 });
 
 // error handler
-app.use(function(err, req, res, next) {
+app.use(function(err, req, res) {
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
   res.status(err.status || 500);
