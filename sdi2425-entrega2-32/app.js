@@ -77,7 +77,7 @@ app.use('/', indexRouter);
 // Rutas funcionales (requieren haber hecho init antes)
 require("./routes/users.js")(app, usersRepository, logsRepository);
 require("./routes/vehicles.js")(app, vehiclesRepository);
-require("./routes/trayectos.js")(app, trayectosRepository);
+require("./routes/trayectos.js")(app, trayectosRepository,vehiclesRepository,usersRepository,logsRepository);
 require("./routes/employees.js")(app, usersRepository, logsRepository);
 require("./routes/refueling.js")(app, refuelingRepository, vehiclesRepository);
 require("./routes/logs.js")(app, logsRepository);

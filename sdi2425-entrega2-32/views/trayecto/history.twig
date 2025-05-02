@@ -10,43 +10,44 @@
         <strong>{{ vehicle.plate }}</strong>
     </p>
 
-    <table class="table table-hover">
-        <thead>
-        <tr>
-            <th>Fecha/Hora Inicio</th>
-            <th>Conductor</th>
-            <th>Distancia (km)</th>
-            <th>Kilómetros Recorridos</th>
-            <th>Activo</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for trayecto in trayectosList %}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
             <tr>
-                <td>{{ trayecto.dateTime|date("d/m/Y H:i") }}</td>
-                <td>{{ trayecto.user.name }} {{ trayecto.user.lastName }}</td>
-                <td>{{ trayecto.kilometerCount }}</td>
-                <td>{{ trayecto.odometer }}</td>
-                <td>{{ trayecto.activo ? 'Sí' : 'No' }}</td>
+                <th>Fecha/Hora Inicio</th>
+                <th>Conductor</th>
+                <th>Distancia (km)</th>
+                <th>Kilómetros Recorridos</th>
+                <th>Activo</th>
             </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+            {% for trayecto in trayectosList %}
+                <tr>
+                    <td>{{ trayecto.dateTime|date("d/m/Y H:i") }}</td>
+                    <td>{{ trayecto.user.name }} {{ trayecto.user.lastName }}</td>
+                    <td>{{ trayecto.kilometerCount }}</td>
+                    <td>{{ trayecto.odometer }}</td>
+                    <td>{{ trayecto.active ? 'Sí' : 'No' }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">No hay trayectos registrados.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
-    {# Paginación básica #}
+    {# Paginación centrada #}
     <nav aria-label="Paginación">
-        <ul class="pagination">
-            {% if page.current > 1 %}
-                <li class="page-item">
-                    <a class="page-link" href="?page={{ page.current - 1 }}">Anterior</a>
+        <ul class="pagination justify-content-center">
+            {% set totalPages = page.totalPages %}
+            {% for p in 1..totalPages %}
+                <li class="page-item {{ p == page.current ? 'active' }}">
+                    <a class="page-link" href="?page={{ p }}">{{ p }}</a>
                 </li>
-            {% endif %}
-            <li class="page-item active">
-                <span class="page-link">{{ page.current }}</span>
-            </li>
-            <li class="page-item">
-                <a class="page-link" href="?page={{ page.current + 1 }}">Siguiente</a>
-            </li>
+            {% endfor %}
         </ul>
     </nav>
 {% endblock %}
