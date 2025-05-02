@@ -39,8 +39,8 @@ module.exports = {
             }
             await refuelingCollection.insertOne(refueling1);
             await refuelingCollection.insertOne(refueling2);
-        } catch (error) {
-            console.error("Error inicializando repostajes: " + error);
+        } catch (err) {
+            console.error("❌ Error inicializando refueling en flotas.refuelings:", err);
         }
     },
 

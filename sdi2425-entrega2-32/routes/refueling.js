@@ -1,18 +1,21 @@
-module.exports = function (app, refuelingRepository, vehicleRepository) {
-
-    /*
-        /refueling/list get (paginado)
-        /refueling/list/:id get (paginado)
-     */
-
-    app.get('/refueling/add', function (req, res) {
-        // TODO: comprobaccion trayecto activo
-        res.render("refueling/add.twig", { errors: [] });
+module.exports = function (app, refuelingRepository, vehicleRepository, usersRepository, trayectoRepository) {
+    app.get('/refueling/add', async function (req, res) {
+        let user = await usersRepository.findUser({ dni: req.session.user.dni }, {});
+        let trayecto = await trayectoRepository.findOne({userId: user._id, active: true});
+        if (!trayecto) {
+            res.render("index.twig", {error: ["No tienes un trayecto activo"]});
+        } else {
+            res.render("refueling/add.twig", { errors: [] });
+        }
     });
 
     app.post("/refueling/add", async function (req, res) {
         const { stationName, price, amount, tankFull, odometer, observation } = req.body;
         const errors = [];
+
+        let user = await usersRepository.findUser({ dni: req.session.user.dni }, {});
+        let trayecto = await trayectoRepository.findOne({userId: user._id, active: true});
+        let vehicle = await vehicleRepository.findOne({ _id: trayecto.vehicleId });
 
         if (!stationName || !price || !amount || !tankFull || !odometer || stationName.trim() === '' || price.trim() === '' || amount.trim() === '' || tankFull.trim() === '' || odometer.trim() === '') {
             errors.push("Todos los campos, menos las observaciones, son obligatorios.");
@@ -40,8 +43,9 @@ module.exports = function (app, refuelingRepository, vehicleRepository) {
         if (parseFloat(amount) < 0) {
             errors.push("La cantidad de combustible repostado debe ser positivo.")
         }
-
-        // TODO: comprobar odometro inicial menor que el pasado
+        if (parseInt(odometer) <= trayecto.odometer) {
+            errors.push("El odómetro debe ser mayor que el odómetro al inicio del trayecto.")
+        }
 
         if (errors.length > 0) {
             return res.render("refueling/add.twig", {
@@ -64,12 +68,11 @@ module.exports = function (app, refuelingRepository, vehicleRepository) {
             observation,
             date: new Date().toISOString().split('T')[0],   // fecha en formato YYYY-MM-DD
             hour: new Date().toISOString().split('T')[1],    // hora en formato HH:mm:ss
-            vehiclePlate
+            vehiclePlate: vehicle.plate
         };
 
         try {
             let idRepostaje = await refuelingRepository.insertRefueling(refueling);
-            // TODO: mostrar listado de repostajes de un vehiculo
             res.redirect("/refueling/list/" + refueling.vehiclePlate);
         } catch (error) {
             console.error("Error insertando repostaje:", error);

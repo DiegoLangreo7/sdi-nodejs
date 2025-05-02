@@ -18,7 +18,7 @@ module.exports = function (app, refuelingRepository, userRepository, vehicleRepo
                 vehiclePlate: req.body.vehicleId
             }
 
-            let user = userRepository.findUser({email: req.session.user}, {});
+            let user = userRepository.findUser({dni: req.session.user.dni}, {});
             let trayecto = trayectoRepository.findOne({userId: user._id, active: true});
 
             if (!trayecto) {
