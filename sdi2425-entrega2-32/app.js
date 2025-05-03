@@ -67,7 +67,7 @@ const dbClient = new MongoClient(connectionString);
 
 usersRepository.init(app, dbClient);
 vehiclesRepository.init(app, dbClient);
-trayectosRepository.init(app, dbClient);
+trayectosRepository.init(app, dbClient,usersRepository,vehiclesRepository);
 refuelingRepository.init(app, dbClient);
 logsRepository.init(app, dbClient);
 

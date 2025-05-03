@@ -11,6 +11,10 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
+import static org.junit.jupiter.api.Assertions.*;
+
+
+
 import java.util.List;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -57,61 +61,61 @@ class Sdi2425Entrega2TestApplicationTests {
     @Test
     @Order(1)
     void PR01() {
-        Assertions.assertTrue(true, "PR01 sin hacer");
+        assertTrue(true, "PR01 sin hacer");
     }
 
     @Test
     @Order(2)
     public void PR02() {
-        Assertions.assertTrue(false, "PR02 sin hacer");
+        assertTrue(false, "PR02 sin hacer");
     }
 
     @Test
     @Order(3)
     public void PR03() {
-        Assertions.assertTrue(false, "PR03 sin hacer");
+        assertTrue(false, "PR03 sin hacer");
     }
 
     @Test
     @Order(4)
     public void PR04() {
-        Assertions.assertTrue(false, "PR04 sin hacer");
+        assertTrue(false, "PR04 sin hacer");
     }
 
     @Test
     @Order(5)
     public void PR05() {
-        Assertions.assertTrue(false, "PR05 sin hacer");
+        assertTrue(false, "PR05 sin hacer");
     }
 
     @Test
     @Order(6)
     public void PR06() {
-        Assertions.assertTrue(false, "PR06 sin hacer");
+        assertTrue(false, "PR06 sin hacer");
     }
 
     @Test
     @Order(7)
     public void PR07() {
-        Assertions.assertTrue(false, "PR07 sin hacer");
+        assertTrue(false, "PR07 sin hacer");
     }
 
     @Test
     @Order(8)
     public void PR08() {
-        Assertions.assertTrue(false, "PR08 sin hacer");
+        assertTrue(false, "PR08 sin hacer");
     }
 
     @Test
     @Order(9)
     public void PR09() {
-        Assertions.assertTrue(false, "PR09 sin hacer");
+        assertTrue(false, "PR09 sin hacer");
     }
 
     @Test
     @Order(10)
     public void PR10() {
-        Assertions.assertTrue(false, "PR10 sin hacer");
+        assertTrue(false, "PR10 sin hacer");
     }
 
 
@@ -129,33 +133,29 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * [Prueba24]
-     * Mostrar el listado de trayectos y comprobar que se muestran todos los que tienen al empleado actual asignado como conductor.
-     * Añade un trayecto al usuario 10000003S con el coche CCC123 y posetiormente comprueba que la vista que lista los trayectos hay uno.
+     * Se usan los 10 trayectos añadidos a la base de datos para la prueba , estos estaban añadidos al usuario 10000004S, Primero se obtienen el numero de
+     * trayectos en la pagina 1 y luego los de la pagina 2, por ultimo se suman , sinedo el total 10.
      */
     @Test
     @Order(24)
     void Prueba24() {
 
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000003S", "Us3r@3-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000004S", "Us3r@4-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
-
-        PO_PrivateView.checkClick(driver, "//*[@id='tripDropDown']", 0);
-
-
-        List<WebElement> addLinks = PO_View.checkElementBy(driver, "text", "Listado de Trayectos");
-        addLinks.get(0).click();
 
         SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
 
 
-        String conductor =  "Empleado3 Apellido3";
-        List<WebElement> result  = PO_View.checkElementBy(driver, "text", conductor);
-        Assertions.assertEquals(1, result.size());
+        String conductor =  "Empleado4 Apellido4";
+        List<WebElement> result1  = PO_View.checkElementBy(driver, "text", conductor);
+        PO_PrivateView.checkClick(driver, "//ul[contains(@class,'pagination')]//a[contains(@href,'?page=2')]", 0);
+        List<WebElement> result2  = PO_View.checkElementBy(driver, "text", conductor);
+
+        Assertions.assertEquals(10, result1.size() + result2.size());
 
 
-        PO_EndTrayectoView.endTrayecto(driver, 10);
+
     }
 
 
@@ -586,4 +586,6 @@ class Sdi2425Entrega2TestApplicationTests {
                 PO_View.getTimeout());
         Assertions.assertEquals(3, result.size());
     }
+
+
 }
