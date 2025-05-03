@@ -21,7 +21,8 @@
                 <th>ID</th>
                 <th>Matrícula</th>
                 <th>Conductor</th>
-                <th>Fecha/Hora Inicio</th>
+                <th>Inicio</th>
+                <th>Fin</th>
                 <th>Distancia (km)</th>
                 <th>Odómetro (inicio)</th>
                 <th>Activo</th>
@@ -33,7 +34,16 @@
                     <td>{{ trayecto._id }}</td>
                     <td>{{ trayecto.vehicle.plate }}</td>
                     <td>{{ trayecto.user.name }} {{ trayecto.user.lastName }}</td>
+                    {# Fecha y hora de inicio #}
                     <td>{{ trayecto.dateTime|date("d/m/Y H:i") }}</td>
+
+                    {# Fecha y hora de fin (solo si no está activo) #}
+                    <td>
+                        {% if trayecto.active == false and trayecto.endDateTime is defined %}
+                            {{ trayecto.endDateTime|date("d/m/Y H:i") }}
+                        {% endif %}
+                    </td>
+
                     <td>{{ trayecto.kilometerCount }}</td>
                     <td>{{ trayecto.odometer }}</td>
                     <td>{{ trayecto.active ? 'Sí' : 'No' }}</td>
@@ -53,5 +63,4 @@
             {% endfor %}
         </ul>
     </nav>
-
 {% endblock %}

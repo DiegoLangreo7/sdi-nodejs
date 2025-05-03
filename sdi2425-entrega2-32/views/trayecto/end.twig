@@ -6,10 +6,10 @@
 {% block main_container %}
     <h2>Finalizar Trayecto</h2>
 
-    {# Preparar lista de errores (por si viene undefined) #}
+    {# Preparamos la lista de errores (por si viene undefined) #}
     {% set errorsList = errors|default([]) %}
 
-    {# Mostrar errores generales (_global) #}
+    {# Mostramos errores generales (_global) #}
     {% set globalErrors = [] %}
     {% for err in errorsList %}
         {% if err.field == '_global' %}
@@ -27,9 +27,10 @@
     {% endif %}
 
     {% if trayecto %}
-        <p>Confirme que desea finalizar este trayecto ingresando la lectura final del odómetro.</p>
+        <p>Confirme que desea finalizar este trayecto ingresando la lectura final del odómetro y, opcionalmente, observaciones.</p>
 
         <form action="/trayectos/end/{{ trayecto._id }}" method="post">
+            {# — ID — #}
             <div class="form-group row">
                 <label class="col-sm-2 col-form-label">ID:</label>
                 <div class="col-sm-10">
@@ -37,6 +38,7 @@
                 </div>
             </div>
 
+            {# — Vehículo — #}
             <div class="form-group row">
                 <label class="col-sm-2 col-form-label">Vehículo:</label>
                 <div class="col-sm-10">
@@ -46,6 +48,7 @@
                 </div>
             </div>
 
+            {# — Fecha/Hora Inicio — #}
             <div class="form-group row">
                 <label class="col-sm-2 col-form-label">Fecha/Hora Inicio:</label>
                 <div class="col-sm-10">
@@ -55,14 +58,13 @@
                 </div>
             </div>
 
-            {# Error específico de odómetro #}
+            {# — Error específico de odómetro — #}
             {% set odometerError = null %}
-            {% for err in errorsList %}
-                {% if err.field == 'odometer' %}
-                    {% set odometerError = err.message %}
-                {% endif %}
+            {% for err in errorsList if err.field == 'odometer' %}
+                {% set odometerError = err.message %}
             {% endfor %}
 
+            {# — Campo Odómetro — #}
             <div class="form-group row">
                 <label for="odometer" class="col-sm-2 col-form-label">Odómetro:</label>
                 <div class="col-sm-10">
@@ -81,10 +83,34 @@
                 </div>
             </div>
 
-            {# Campos ocultos #}
+            {# — Error específico de observaciones (opcional) — #}
+            {% set obsError = null %}
+            {% for err in errorsList if err.field == 'observations' %}
+                {% set obsError = err.message %}
+            {% endfor %}
+
+            {# — Campo Observaciones — #}
+            <div class="form-group row">
+                <label for="observations" class="col-sm-2 col-form-label">Observaciones:</label>
+                <div class="col-sm-10">
+                    <textarea
+                            class="form-control{% if obsError %} is-invalid{% endif %}"
+                            id="observations"
+                            name="observations"
+                            rows="3"
+                            placeholder="Observaciones opcionales"
+                    >{{ trayecto.observations|default('') }}</textarea>
+                    {% if obsError %}
+                        <small class="form-text text-danger">{{ obsError }}</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            {# — Campos ocultos — #}
             <input type="hidden" name="dateTime" value="{{ trayecto.dateTime|default('') }}">
             <input type="hidden" name="activo"    value="false">
 
+            {# — Botón de envío — #}
             <div class="form-group row mt-3">
                 <div class="col-sm-10 offset-sm-2">
                     <button type="submit" class="btn btn-primary">

@@ -254,7 +254,9 @@ module.exports = function(
                 {
                     kilometerCount,
                     odometer:       newOdo,
-                    active:         false
+                    active:         false,
+                    endDateTime: new Date(),
+                    observations: req.body.observations
                 }
             );
 

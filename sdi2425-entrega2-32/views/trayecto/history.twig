@@ -15,6 +15,7 @@
             <thead>
             <tr>
                 <th>Fecha/Hora Inicio</th>
+                <th>Fecha/Hora Fin</th>
                 <th>Conductor</th>
                 <th>Distancia (km)</th>
                 <th>Kilómetros Recorridos</th>
@@ -24,15 +25,29 @@
             <tbody>
             {% for trayecto in trayectosList %}
                 <tr>
+                    {# Inicio #}
                     <td>{{ trayecto.dateTime|date("d/m/Y H:i") }}</td>
+
+                    {# Fin (solo si ya no está activo) #}
+                    <td>
+                        {% if not trayecto.active and trayecto.endDateTime is defined %}
+                            {{ trayecto.endDateTime|date("d/m/Y H:i") }}
+                        {% endif %}
+                    </td>
+
+                    {# Conductor #}
                     <td>{{ trayecto.user.name }} {{ trayecto.user.lastName }}</td>
+
+                    {# Distancia / km recorridos #}
                     <td>{{ trayecto.kilometerCount }}</td>
                     <td>{{ trayecto.odometer }}</td>
+
+                    {# Activo #}
                     <td>{{ trayecto.active ? 'Sí' : 'No' }}</td>
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="5" class="text-center">No hay trayectos registrados.</td>
+                    <td colspan="6" class="text-center">No hay trayectos registrados.</td>
                 </tr>
             {% endfor %}
             </tbody>

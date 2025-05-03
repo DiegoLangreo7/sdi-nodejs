@@ -60,6 +60,7 @@ app.use(function (req, res, next) {
   next();
 });
 
+
 // MongoDB
 const connectionString = "mongodb://localhost:27017";
 const dbClient = new MongoClient(connectionString);
@@ -95,8 +96,17 @@ require("./routes/employees.js")(app, usersRepository, logsRepository);
 require("./routes/refueling.js")(app, refuelingRepository, vehiclesRepository, usersRepository, trayectosRepository);
 require("./routes/logs.js")(app, logsRepository);
 
+
+
 // Rutas para API REST
+
+const userTokenRouter2 = require('./routes/userTokenRouter');
+app.use("/api/v1.0/vehicles", userTokenRouter2);
+app.use("/api/v1.0/trayectos", userTokenRouter2);
+app.use("/api/v1.0/refueling", userTokenRouter2);
+require("./routes/api/apiV1.0.js")(app,usersRepository, vehiclesRepository, trayectosRepository,refuelingRepository);
 require("./routes/api/refuelingAPIv1.0.js")(app, refuelingRepository, usersRepository, vehiclesRepository, trayectosRepository);
+
 
 // catch 404
 app.use(function(req, res, next) {
