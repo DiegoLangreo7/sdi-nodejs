@@ -28,6 +28,7 @@
                     <th>Apellidos</th>
                     <th></th>
                     <th></th>
+                    <th></th>
                 </tr>
                 </thead>
                 <tbody>
@@ -36,6 +37,7 @@
                         <td>{{ user.dni }}</td>
                         <td>{{ user.name }}</td>
                         <td>{{ user.lastName }}</td>
+                        <td><a class="btn btn-info btn-sm" href="/employees/details/{{ user.dni }}">Detalles</a></td>
                         <td><a class="btn btn-warning btn-sm" href="/employees/edit/{{ user.dni }}">Modificar</a></td>
                         <td><a class="btn btn-danger btn-sm" href="/employees/delete/{{ user.dni }}">Eliminar</a></td>
                     </tr>
