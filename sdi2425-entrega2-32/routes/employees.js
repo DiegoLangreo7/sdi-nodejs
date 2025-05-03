@@ -175,9 +175,28 @@ module.exports = function (app, usersRepository, logsRepository) {
             updateFields.role = role;
         }
 
-        await usersRepository.update({ dni: dniOriginal }, updateFields);
-        res.redirect("/employees/list");
+        try {
+            await usersRepository.update({ dni: dniOriginal }, updateFields);
+
+            const updatedEmployee = { ...updateFields };
+            if (req.session.user.role === 'admin') {
+                updatedEmployee.role = role;
+            }
+
+            res.render("employees/edit.twig", {
+                employee: updatedEmployee,
+                successMessage: "Empleado modificado correctamente.",
+                errors: []
+            });
+        } catch (err) {
+            console.error("Error actualizando empleado:", err);
+            res.render("employees/edit.twig", {
+                employee: { dni, name, lastName, email, role },
+                errors: ["Error al modificar el empleado."]
+            });
+        }
     });
+
 
     app.get("/employees/delete/:dni", async function (req, res) {
         const dni = req.params.dni;
