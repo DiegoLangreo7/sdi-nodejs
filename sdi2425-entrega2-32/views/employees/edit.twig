@@ -16,6 +16,12 @@
             </div>
         {% endif %}
 
+        {% if successMessage is defined %}
+            <div class="alert alert-success text-center">
+                <strong>{{ successMessage }}</strong>
+            </div>
+        {% endif %}
+
         <form class="form-horizontal" method="post" action="/employees/edit/{{ employee.dni }}">
 
             <div class="form-group">
