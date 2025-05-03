@@ -12,7 +12,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 class Sdi2425Entrega2TestApplicationTests {
 
     static String PathFirefox = "C:\\Program Files\\Mozilla Firefox\\firefox.exe";
-    static String Geckodriver = Sdi2425Entrega132ApplicationTests.class
+    static String Geckodriver = Sdi2425Entrega2TestApplicationTests.class
             .getClassLoader()
             .getResource("drivers/geckodriver-v0.30.0-win64.exe")
             .getPath();
