@@ -738,7 +738,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "XXX777");
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -787,7 +787,7 @@ class Sdi2425Entrega2TestApplicationTests {
         //Rellenamos el formulario
         PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
         // añadimos un trayecto
-        PO_AddTrayectoView.addTrayecto(driver, "XXX777");
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//a[@id='refuelingDropDown']", 0);
@@ -801,7 +801,7 @@ class Sdi2425Entrega2TestApplicationTests {
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
 
-        PO_EndTrayectoView.endTrayecto(driver, 10000);  // finalizamos trayecto correctamente
+        PO_EndTrayectoView.endTrayecto(driver, 2);  // finalizamos trayecto correctamente
     }
 
     /**
@@ -814,7 +814,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
         PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "XXX777");
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -837,7 +837,7 @@ class Sdi2425Entrega2TestApplicationTests {
         result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
 
-        PO_EndTrayectoView.endTrayecto(driver, 10000);  // finalizamos trayecto correctamente
+        PO_EndTrayectoView.endTrayecto(driver, 3);  // finalizamos trayecto correctamente
     }
 
     /**
@@ -851,7 +851,7 @@ class Sdi2425Entrega2TestApplicationTests {
         //Rellenamos el formulario
         PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "XXX777");
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -865,12 +865,12 @@ class Sdi2425Entrega2TestApplicationTests {
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
 
-        PO_EndTrayectoView.endTrayecto(driver, 10000);  // finalizamos trayecto correctamente
+        PO_EndTrayectoView.endTrayecto(driver, 4);  // finalizamos trayecto correctamente
     }
 
     /**
      * Mostrar el listado de repostajes y comprobar que se muestran todos los realizados por el vehiculo con matrícula seleccionada.
-     * Vehiculo: XXX777, repostaje con nombre de estacion "Station"
+     * Vehiculo: DDD456, repostaje con nombre de estacion "Station"
      */
     @Test
     @Order(42)
@@ -889,8 +889,8 @@ class Sdi2425Entrega2TestApplicationTests {
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
 
-        // Seleccionamos la matricula del coche XXX777
-        PO_PrivateView.checkClick(driver, "//*[@id=\"plateTable\"]/tbody/tr[3]/td[2]/a", 0);
+        // Seleccionamos la matricula del coche DDD456
+        PO_PrivateView.checkClick(driver, "//*[@id=\"plateTable\"]/tbody/tr[5]/td[2]/a", 0);
 
         // Comprobar que nos encontramos en la vista de listado de repostajes
         checkText = "Los repostajes para esa matrícula son:";
@@ -949,21 +949,21 @@ class Sdi2425Entrega2TestApplicationTests {
      * Prueba API REST
      * Inicio de sesion con datos inválidos, campo email vacio
      */
-//    @Test
-//    @Order(46)
-//    public void PR46() {
-//        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
-//
-//        // intentamos iniciar sesion sin email
-//        RequestSpecification request = RestAssured.given();
-//        JSONObject requestParams = new JSONObject();
-//        requestParams.put("password", "USA");
-//        request.header("Content-Type", "application/json");
-//        request.body(requestParams.toJSONString());
-//        Response response = request.post(URLLogin);
-//        Assertions.assertEquals(400, response.getStatusCode());
-//        Assertions.assertTrue(response.getBody().asString().contains("Email y contraseña son requeridos"));
-//    }
+    @Test
+    @Order(46)
+    public void PR46() {
+        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
+
+        // intentamos iniciar sesion sin email
+        RequestSpecification request = RestAssured.given();
+        JSONObject requestParams = new JSONObject();
+        requestParams.put("password", "USA");
+        request.header("Content-Type", "application/json");
+        request.body(requestParams.toJSONString());
+        Response response = request.post(URLLogin);
+        Assertions.assertEquals(400, response.getStatusCode());
+        Assertions.assertTrue(response.getBody().asString().contains("Email y contraseña son requeridos"));
+    }
 
     /**
      * Prueba API REST
@@ -991,7 +991,7 @@ class Sdi2425Entrega2TestApplicationTests {
 //        request2.header("Content-Type", "application/json");
 //        response = request2.post(URLVehicles);
 //        Assertions.assertEquals(200, response.getStatusCode());
-//        Assertions.assertTrue(response.getBody().asString().contains("CCC123"));
+//        Assertions.assertTrue(response.getBody().asString().contains("DDD456"));
 //    }
 
     /**
