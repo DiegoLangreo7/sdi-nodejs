@@ -222,14 +222,24 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "Ese DNI ya existe en el sistema.");
     }
 
-    /* Ejemplos de pruebas de llamada a una API-REST */
-    /* ---- Probamos a obtener lista de canciones sin token ---- */
     @Test
     @Order(11)
     public void PR11() {
-        final String RestAssuredURL = "http://localhost:8081/api/v1.0/songs";
-        Response response = RestAssured.get(RestAssuredURL);
-        Assertions.assertEquals(403, response.getStatusCode());
+        // Login como admin
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Acceder al formulario de vehículos
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 1);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
+
+        String plate = "O2425AA";
+        String vin = "VIN99999999999999";
+        String brand = "Lamborghini";
+        String model = "Murciélago";
+        String fuel = "Gasolina";
+
+        PO_AddVehicleView.fillForm(driver, plate, vin, brand, model, fuel);
     }
 
     @Test

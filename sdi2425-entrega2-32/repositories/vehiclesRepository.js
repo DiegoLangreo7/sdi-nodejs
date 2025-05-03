@@ -18,8 +18,8 @@ module.exports = {
         try {
             // 2) Vehículos de prueba a insertar en 'flotas.vehicles'
             const seedVehicles = [
-                { plate: "CCC123", vin: "VIN444444", brand: "Toyota", model: "Corolla", fuelType: "Gasolina" },
-                { plate: "ABC123", vin: "VIN123456", brand: "Toyota", model: "Corolla", fuelType: "Gasolina" }
+                { plate: "CCC123", vin: "VIN44444444444444", brand: "Toyota", model: "Corolla", kilometerCount: 0, fuelType: "Gasolina" },
+                { plate: "ABC123", vin: "VIN12345678901234", brand: "Toyota", model: "Corolla", kilometerCount: 0, fuelType: "Gasolina" }
             ];
 
             for (const veh of seedVehicles) {
@@ -136,6 +136,18 @@ module.exports = {
             return await vehiclesCollection.findOne({_id});
         } catch (error) {
             console.error("❌ Error buscando vehículo por _id:", error);
+            throw error;
+        }
+    },
+
+    update: async function (filter, update) {
+        try {
+            const database = this.dbClient.db(this.database);
+            const vehiclesCollection = database.collection(this.collectionName);
+
+            return await vehiclesCollection.updateMany(filter, update);
+        } catch (error) {
+            console.error("❌ Error actualizando vehículo:", error);
             throw error;
         }
     }
