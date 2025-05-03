@@ -4,10 +4,38 @@ module.exports = {
     database: "flotas",
     collectionName: "vehicles",
 
-    init: function(app, dbClient) {
+    init: async function(app, dbClient) {
         this.app = app;
         this.dbClient = dbClient;
+
+        // 1) Conectamos con Mongo y seleccionamos la BD 'flotas'
+        await this.dbClient.connect();
+        console.log("Conectado a MongoDB (flotas)");
+
+        const db = this.dbClient.db(this.database);               // <-- usa this.database = 'flotas'
+        const vehiclesCol = db.collection(this.collectionName);
+
+        try {
+            // 2) Vehículos de prueba a insertar en 'flotas.vehicles'
+            const seedVehicles = [
+                { plate: "CCC123", vin: "VIN444444", brand: "Toyota", model: "Corolla", fuelType: "Gasolina" },
+                { plate: "ABC123", vin: "VIN123456", brand: "Toyota", model: "Corolla", fuelType: "Gasolina" }
+            ];
+
+            for (const veh of seedVehicles) {
+                const exists = await vehiclesCol.findOne({ plate: veh.plate });
+                if (!exists) {
+                    await vehiclesCol.insertOne(veh);
+                    console.log(`🚗 Vehículo ${veh.plate} insertado en flotas.vehicles`);
+                } else {
+                    console.log(`ℹ️ Vehículo ${veh.plate} ya existe en flotas.vehicles`);
+                }
+            }
+        } catch (err) {
+            console.error("❌ Error inicializando vehículos en flotas.vehicles:", err);
+        }
     },
+
 
     insertVehicle: async function(vehicle) {
         try {
@@ -35,6 +63,16 @@ module.exports = {
         }
     },
 
+    getAllVehiclesNoPg: async function (filter, options) {
+        try {
+            const database = this.dbClient.db(this.database);
+            const vehiclesCollection = database.collection(this.collectionName);
+            return await vehiclesCollection.find(filter, options).toArray();
+        } catch (error) {
+            throw error;
+        }
+    },
+
     getAllVehicles: async function (filter = {}, options = {}, page = 1, limit = 5) {
         try {
             page = parseInt(page) || 1;
@@ -51,6 +89,16 @@ module.exports = {
                 .toArray();
 
             return { docs, total };
+        } catch (error) {
+            throw error;
+        }
+    },
+    findOne: async function(filter, options) {
+        try {
+            await this.dbClient.connect();
+            const database = this.dbClient.db(this.database);
+            const col = database.collection(this.collectionName);
+            return col.findOne(filter, options);
         } catch (error) {
             throw error;
         }
@@ -79,4 +127,16 @@ module.exports = {
             throw error;
         }
     },
+
+    findVehicleById: async function (_id) {
+        try {
+            const database = this.dbClient.db(this.database);
+            const vehiclesCollection = database.collection(this.collectionName);
+
+            return await vehiclesCollection.findOne({_id});
+        } catch (error) {
+            console.error("❌ Error buscando vehículo por _id:", error);
+            throw error;
+        }
+    }
 }

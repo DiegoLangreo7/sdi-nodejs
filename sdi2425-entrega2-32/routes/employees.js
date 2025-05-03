@@ -19,24 +19,29 @@ function generateStrongPassword() {
 
 module.exports = function (app, usersRepository, logsRepository) {
 
-    // Mostrar formulario de alta de empleado
     app.get("/employees/add", function (req, res) {
         res.render("employees/add.twig", { errors: [] });
     });
 
-    // Procesar alta de empleado
     app.post("/employees/add", async function (req, res) {
-        const { dni, name, lastName } = req.body;
+        const { dni, name, lastName, email } = req.body;
         const errors = [];
 
-        if (!dni || !name || !lastName || dni.trim() === '' || name.trim() === '' || lastName.trim() === '') {
+        if (!dni || !name || !lastName || !email ||
+            dni.trim() === '' || name.trim() === '' || lastName.trim() === '' || email.trim() === '') {
             errors.push("Todos los campos son obligatorios.");
         }
-        if (dni.trim() !== dni || name.trim() !== name || lastName.trim() !== lastName) {
+
+        if (dni.trim() !== dni || name.trim() !== name || lastName.trim() !== lastName || email.trim() !== email) {
             errors.push("Los campos no deben empezar ni terminar con espacios.");
         }
+
         if (!/^\d{8}[A-Z]$/i.test(dni)) {
             errors.push("Formato de DNI incorrecto.");
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errors.push("Formato de email incorrecto.");
         }
 
         try {
@@ -50,7 +55,7 @@ module.exports = function (app, usersRepository, logsRepository) {
         }
 
         if (errors.length > 0) {
-            return res.render("employees/add.twig", { errors, dni, name, lastName });
+            return res.render("employees/add.twig", { errors, dni, name, lastName, email });
         }
 
         const passwordRaw = generateStrongPassword();
@@ -62,6 +67,7 @@ module.exports = function (app, usersRepository, logsRepository) {
             dni,
             name,
             lastName,
+            email,
             password: securePassword,
             role: "standard"
         };
@@ -84,12 +90,12 @@ module.exports = function (app, usersRepository, logsRepository) {
                 errors: ["Error al registrar el empleado."],
                 dni,
                 name,
-                lastName
+                lastName,
+                email
             });
         }
     });
 
-    // Listado paginado de empleados
     app.get("/employees/list", async function (req, res) {
         const page = parseInt(req.query.page) || 1;
         const limit = 5;
@@ -112,7 +118,6 @@ module.exports = function (app, usersRepository, logsRepository) {
         }
     });
 
-    // Mostrar formulario de edición
     app.get("/employees/edit/:dni", async function (req, res) {
         try {
             const employee = await usersRepository.findUser({ dni: req.params.dni });
@@ -124,20 +129,26 @@ module.exports = function (app, usersRepository, logsRepository) {
         }
     });
 
-    // Procesar edición
     app.post("/employees/edit/:dni", async function (req, res) {
-        const { dni, name, lastName, role } = req.body;
+        const { dni, name, lastName, email, role } = req.body;
         const dniOriginal = req.params.dni;
         const errors = [];
 
-        if (!dni || !name || !lastName || dni.trim() === '' || name.trim() === '' || lastName.trim() === '') {
+        if (!dni || !name || !lastName || !email ||
+            dni.trim() === '' || name.trim() === '' || lastName.trim() === '' || email.trim() === '') {
             errors.push("Todos los campos son obligatorios.");
         }
-        if (dni.trim() !== dni || name.trim() !== name || lastName.trim() !== lastName) {
+
+        if (dni.trim() !== dni || name.trim() !== name || lastName.trim() !== lastName || email.trim() !== email) {
             errors.push("Los campos no deben empezar ni terminar con espacios.");
         }
+
         if (!/^\d{8}[A-Z]$/i.test(dni)) {
             errors.push("Formato de DNI incorrecto.");
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errors.push("Formato de email incorrecto.");
         }
 
         try {
@@ -153,20 +164,40 @@ module.exports = function (app, usersRepository, logsRepository) {
         }
 
         if (errors.length > 0) {
-            return res.render("employees/edit.twig", { employee: { dni, name, lastName, role }, errors });
+            return res.render("employees/edit.twig", {
+                employee: { dni, name, lastName, email, role },
+                errors
+            });
         }
 
-        const updateFields = { dni, name, lastName };
+        const updateFields = { dni, name, lastName, email };
         if (req.session.user && req.session.user.role === 'admin') {
             updateFields.role = role;
         }
 
-        await usersRepository.update({ dni: dniOriginal }, updateFields);
+        try {
+            await usersRepository.update({ dni: dniOriginal }, updateFields);
 
-        res.redirect("/employees/list");
+            const updatedEmployee = { ...updateFields };
+            if (req.session.user.role === 'admin') {
+                updatedEmployee.role = role;
+            }
+
+            res.render("employees/edit.twig", {
+                employee: updatedEmployee,
+                successMessage: "Empleado modificado correctamente.",
+                errors: []
+            });
+        } catch (err) {
+            console.error("Error actualizando empleado:", err);
+            res.render("employees/edit.twig", {
+                employee: { dni, name, lastName, email, role },
+                errors: ["Error al modificar el empleado."]
+            });
+        }
     });
 
-    // Eliminar empleado
+
     app.get("/employees/delete/:dni", async function (req, res) {
         const dni = req.params.dni;
 
@@ -175,6 +206,20 @@ module.exports = function (app, usersRepository, logsRepository) {
             res.redirect("/employees/list");
         } catch (err) {
             console.error("Error eliminando empleado:", err);
+            res.redirect("/employees/list");
+        }
+    });
+
+    // Mostrar detalles de un empleado
+    app.get("/employees/details/:dni", async function (req, res) {
+        try {
+            const employee = await usersRepository.findUser({ dni: req.params.dni });
+            if (!employee) {
+                return res.redirect("/employees/list");
+            }
+            res.render("employees/details.twig", { employee });
+        } catch (err) {
+            console.error("Error mostrando detalles:", err);
             res.redirect("/employees/list");
         }
     });

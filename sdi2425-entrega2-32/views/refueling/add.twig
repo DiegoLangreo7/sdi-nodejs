@@ -1,0 +1,77 @@
+{# views/refueling/add.twig #}
+{% extends "layout.twig" %}
+
+{% block title %}Agregar repostaje{% endblock %}
+
+{% block main_container %}
+    <h2>Agregar repostaje</h2>
+
+    {# Mostrar errores generales #}
+    {% if errors is defined and errors|length %}
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                {% for err in errors %}
+                    <li>{{ err }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form class="form-horizontal" method="post" action="/refueling/add">
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="stationName">Nombre de la Estación de Servicio:</label>
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="stationName" name="stationName" value="{{ stationName|default('') }}" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="price">Precio del combustible en euro/unidad:</label>
+            <div class="col-sm-10">
+                <input type="number" class="form-control" id="price" name="price" value="{{ price|default('0.0') }}" step="any" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="amount">Cantidad repostada:</label>
+            <div class="col-sm-10">
+                <input type="number" class="form-control" id="amount" name="amount" value="{{ amount|default('0.0') }}" step="any" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="tankFull">¿Se ha llenado por completo el depósito?</label>
+            <div class="col-sm-10">
+                <label>
+                    <input type="radio" id="tankFilledYes" name="tankFull" value="true" checked>
+                    Sí
+                </label>
+                <label>
+                    <input type="radio" id="tankFilledNo" name="tankFull" value="false">
+                    No
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="odometer">Estado del odómetro:</label>
+            <div class="col-sm-10">
+                <input type="number" class="form-control" id="odometer" name="odometer" value="{{ odometer|default('0') }}" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="observation">Observaciones:</label>
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="observation" name="observation" value="{{ observation|default('') }}">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-primary">Enviar</button>
+            </div>
+        </div>
+    </form>
+
+{% endblock %}

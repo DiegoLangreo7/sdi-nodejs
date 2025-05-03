@@ -23,6 +23,7 @@ module.exports = {
                     dni: "12345678Z",
                     name: "John",
                     lastName: "Conway",
+                    email: "admin@example.com",
                     password: securePassword,
                     role: "admin"
                 });
@@ -43,6 +44,7 @@ module.exports = {
                         dni: dni,
                         name: `Empleado${i}`,
                         lastName: `Apellido${i}`,
+                        email: `empleado${i}@example.com`,
                         password: hashed,
                         role: "standard"
                     });

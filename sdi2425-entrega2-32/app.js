@@ -11,7 +11,9 @@ const indexRouter = require('./routes/index');
 const usersRepository = require("./repositories/usersRepository.js");
 const vehiclesRepository = require("./repositories/vehiclesRepository.js");
 const trayectosRepository = require("./repositories/trayectosRepository.js");
+const refuelingRepository = require("./repositories/refuelingRepository.js");
 const logsRepository = require("./repositories/logsRepository.js");
+
 
 const userSessionRouter = require('./routes/userSessionRouter');   // Protege sesión activa
 const adminSessionRouter = require('./routes/adminSessionRouter'); // Protege rol admin
@@ -29,6 +31,19 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+
+app.use(function(req, res, next) {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Credentials", "true");
+  res.header("Access-Control-Allow-Methods", "POST, GET, DELETE, UPDATE, PUT");
+  res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type,Accept, token");
+  // Debemos especificar todas las headers que se aceptan. Content-Type , token
+  next();
+});
+
+let jwt = require('jsonwebtoken');
+app.set('jwt', jwt);
+
 // Seguridad y sesiones
 app.set('crypto', crypto);
 app.set('clave', 'abcdefg');
@@ -45,6 +60,7 @@ app.use(function (req, res, next) {
   next();
 });
 
+
 // MongoDB
 const connectionString = "mongodb://localhost:27017";
 const dbClient = new MongoClient(connectionString);
@@ -52,6 +68,7 @@ const dbClient = new MongoClient(connectionString);
 usersRepository.init(app, dbClient);
 vehiclesRepository.init(app, dbClient);
 trayectosRepository.init(app, dbClient);
+refuelingRepository.init(app, dbClient);
 logsRepository.init(app, dbClient);
 
 // Middleware para registrar todas las peticiones
@@ -74,9 +91,21 @@ app.use('/', indexRouter);
 // Rutas funcionales (requieren haber hecho init antes)
 require("./routes/users.js")(app, usersRepository, logsRepository);
 require("./routes/vehicles.js")(app, vehiclesRepository);
-require("./routes/trayectos.js")(app, trayectosRepository);
+require("./routes/trayectos.js")(app, trayectosRepository,vehiclesRepository,usersRepository,logsRepository);
 require("./routes/employees.js")(app, usersRepository, logsRepository);
+require("./routes/refueling.js")(app, refuelingRepository, vehiclesRepository, usersRepository, trayectosRepository);
 require("./routes/logs.js")(app, logsRepository);
+
+
+
+// Rutas para API REST
+
+const userTokenRouter2 = require('./routes/userTokenRouter');
+app.use("/api/v1.0/vehicles", userTokenRouter2);
+app.use("/api/v1.0/trayectos", userTokenRouter2);
+app.use("/api/v1.0/refueling", userTokenRouter2);
+require("./routes/api/apiV1.0.js")(app,usersRepository, vehiclesRepository, trayectosRepository,refuelingRepository);
+
 
 // catch 404
 app.use(function(req, res, next) {
