@@ -32,10 +32,7 @@ module.exports = function(
             });
         }
 
-
         const odomFinal = Number(data.odometer);
-
-
 
         if (odomFinal < 0) {
             errors.push({
@@ -200,7 +197,6 @@ module.exports = function(
     app.get('/trayectos/end', async (req, res, next) => {
         try {
 
-
             const dni = req.session.user.dni || req.session.user;
             const user = await usersRepository.findUser({dni:dni});
             const filter = { userId:user._id , active: true};
@@ -258,6 +254,12 @@ module.exports = function(
                     endDateTime: new Date(),
                     observations: req.body.observations
                 }
+            );
+
+            // Actualizamos el odómetro del vehículo en la base de datos
+            await vehiclesRepository.update(
+                { _id: og.vehicleId },
+                { kilometerCount: newOdo }
             );
 
             // Redirigimos al historial de ese vehículo

@@ -7,9 +7,11 @@ import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import org.json.simple.JSONObject;
 import org.junit.jupiter.api.*;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 
@@ -50,7 +52,7 @@ class Sdi2425Entrega2TestApplicationTests {
     //Al finalizar la última prueba
     @AfterAll
     static public void end() {
-        //Cerramos el navegador al finalizar las pruebas
+//Cerramos el navegador al finalizar las pruebas
         driver.quit();
     }
 
@@ -222,14 +224,24 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "Ese DNI ya existe en el sistema.");
     }
 
-    /* Ejemplos de pruebas de llamada a una API-REST */
-    /* ---- Probamos a obtener lista de canciones sin token ---- */
     @Test
     @Order(11)
     public void PR11() {
-        final String RestAssuredURL = "http://localhost:8081/api/v1.0/songs";
-        Response response = RestAssured.get(RestAssuredURL);
-        Assertions.assertEquals(403, response.getStatusCode());
+        // Login como admin
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Acceder al formulario de vehículos
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 1);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
+
+        String plate = "O2425AA";
+        String vin = "VIN99999999999999";
+        String brand = "Lamborghini";
+        String model = "Murciélago";
+        String fuel = "Gasolina";
+
+        PO_AddVehicleView.fillForm(driver, plate, vin, brand, model, fuel);
     }
 
     @Test
@@ -338,33 +350,29 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * [Prueba24]
-     * Mostrar el listado de trayectos y comprobar que se muestran todos los que tienen al empleado actual asignado como conductor.
-     * Añade un trayecto al usuario 10000003S con el coche CCC123 y posetiormente comprueba que la vista que lista los trayectos hay uno.
+     * Se usan los 10 trayectos añadidos a la base de datos para la prueba , estos estaban añadidos al usuario 10000004S, Primero se obtienen el numero de
+     * trayectos en la pagina 1 y luego los de la pagina 2, por ultimo se suman , sinedo el total 10.
      */
     @Test
     @Order(24)
     void Prueba24() {
 
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000003S", "Us3r@3-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000004S", "Us3r@4-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
-
-        PO_PrivateView.checkClick(driver, "//*[@id='tripDropDown']", 0);
-
-
-        List<WebElement> addLinks = PO_View.checkElementBy(driver, "text", "Listado de Trayectos");
-        addLinks.get(0).click();
 
         SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
 
 
-        String conductor =  "Empleado3 Apellido3";
-        List<WebElement> result  = PO_View.checkElementBy(driver, "text", conductor);
-        Assertions.assertEquals(1, result.size());
+        String conductor =  "Empleado4 Apellido4";
+        List<WebElement> result1  = PO_View.checkElementBy(driver, "text", conductor);
+        PO_PrivateView.checkClick(driver, "//ul[contains(@class,'pagination')]//a[contains(@href,'?page=2')]", 0);
+        List<WebElement> result2  = PO_View.checkElementBy(driver, "text", conductor);
+
+        Assertions.assertEquals(10, result1.size() + result2.size());
 
 
-        PO_EndTrayectoView.endTrayecto(driver, 10);
+
     }
 
 
@@ -614,6 +622,110 @@ class Sdi2425Entrega2TestApplicationTests {
 
         //Termina el trayecto
         PO_EndTrayectoView.endTrayecto(driver, 350);
+    }
+
+    @Test
+    @Order(33)
+    public void PR33() {
+        // Acceder directamente a /employees/list sin estar autenticado
+        driver.navigate().to("http://localhost:3000/employees/list");
+
+        // Comprobar que redirige al formulario de login
+        SeleniumUtils.textIsPresentOnPage(driver, "Iniciar sesión");
+    }
+
+    @Test
+    @Order(34)
+    public void PR34() {
+        // Login como usuario estándar
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+
+        // Acceder directamente a la funcionalidad restringida
+        driver.navigate().to("http://localhost:3000/logs");
+
+        // Comprobar que se muestra mensaje de acción prohibida
+        SeleniumUtils.textIsPresentOnPage(driver, "Acción no permitida");
+    }
+
+    @Test
+    @Order(35)
+    public void PR35() {
+        // Generar varias interacciones
+        // 1. Login correcto
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
+
+        // 2. Login fallido
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "incorrecta");
+
+        // 3. Alta de usuario
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/add']", 0);
+        PO_AddEmpleadoView.fillForm(driver, "99999998X", "LogTest", "User", "logtest@uniovi.es");
+
+        // Ir a ver los logs
+        PO_PrivateView.checkClick(driver, "//*[@id='logDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/logs/get']", 0);
+
+        // Comprobar que están presentes logs de tipo ALTA, LOGIN_EXITO, LOGIN_FALLO, LOGOUT
+        SeleniumUtils.textIsPresentOnPage(driver, "ALTA");
+        SeleniumUtils.textIsPresentOnPage(driver, "LOGIN-EX");
+        SeleniumUtils.textIsPresentOnPage(driver, "LOGIN-ERR");
+        SeleniumUtils.textIsPresentOnPage(driver, "LOGOUT");
+
+        // Volver al listado
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/list']", 0);
+
+
+        // Ir directamente a la página 4
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/list?page=4']", 0);
+
+        // Eliminar al usuario
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/delete/99999998X']", 0);
+    }
+
+    @Test
+    @Order(36)
+    public void PR36() {
+        // 1. Login como administrador
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // 2. Ir a la sección de logs desde el navbar
+        PO_PrivateView.checkClick(driver, "//*[@id='logDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/logs/get']", 0);
+
+        // 3. Seleccionar el tipo LOGIN-ERR
+        Select dropdown = new Select(driver.findElement(By.id("type")));
+        dropdown.selectByValue("LOGIN-ERR");
+
+        // 4. Pulsar el botón de buscar
+        WebElement buscarBtn = driver.findElement(By.xpath("//form[@action='/logs/get']//button[@type='submit']"));
+        buscarBtn.click();
+
+        // 5. Comprobar que hay logs del tipo
+        SeleniumUtils.textIsPresentOnPage(driver, "LOGIN-ERR");
+
+        // 6. Pulsar el botón de borrar logs de ese tipo
+        WebElement borrarBtn = driver.findElement(By.xpath("//form[@action='/logs/delete']//button[@type='submit']"));
+        borrarBtn.click();
+
+        // 7. Volver a aplicar el filtro LOGIN-ERR
+        dropdown = new Select(driver.findElement(By.id("type")));
+        dropdown.selectByValue("LOGIN-ERR");
+        buscarBtn = driver.findElement(By.xpath("//form[@action='/logs/get']//button[@type='submit']"));
+        buscarBtn.click();
+
+        // 8. Confirmar que ya no hay logs de ese tipo
+        SeleniumUtils.textIsPresentOnPage(driver, "No hay logs para mostrar.");
+
+        // 9. Logout
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
     }
 
     /**
@@ -1192,4 +1304,6 @@ class Sdi2425Entrega2TestApplicationTests {
         //4. Comprobamos que el servicio ha tenido exito
         Assertions.assertEquals(200, response.getStatusCode());
     }
+
+
 }
