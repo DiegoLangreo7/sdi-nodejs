@@ -130,7 +130,7 @@ class Sdi2425Entrega2TestApplicationTests {
     /**
      * [Prueba24]
      * Mostrar el listado de trayectos y comprobar que se muestran todos los que tienen al empleado actual asignado como conductor.
-     * Añade un trayecto al usuario 21111115A con el coche XYZ789 y posetiormente comprueba que la vista que lista los trayectos hay uno.
+     * Añade un trayecto al usuario 10000003S con el coche CCC123 y posetiormente comprueba que la vista que lista los trayectos hay uno.
      */
     @Test
     @Order(24)
@@ -149,12 +149,12 @@ class Sdi2425Entrega2TestApplicationTests {
 
         SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
 
-        //Comprueba que el trayecto que se añadio esta contenido
+
         String conductor =  "Empleado3 Apellido3";
         List<WebElement> result  = PO_View.checkElementBy(driver, "text", conductor);
         Assertions.assertEquals(1, result.size());
 
-        //Termina el trayecto
+
         PO_EndTrayectoView.endTrayecto(driver, 10);
     }
 
@@ -162,7 +162,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * [Prueba25]
-     * Añade un trayecto al usuario 21111115A con el coche XYZ789 y posetiormente comprueba que le envia a la pagina de listado de trayectos personal.
+     * Añade un trayecto al usuario 10000001S con el coche CCC123 y posetiormente comprueba que le envia a la pagina de listado de trayectos personal.
      */
     @Test
     @Order(25)
@@ -176,7 +176,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
         SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
 
-        //Se termina el trayecto
+
         PO_EndTrayectoView.endTrayecto(driver, 50);
 
         SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
@@ -189,20 +189,20 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * [Prueba26]
-     * Añade un trayecto al usuario 21111115A con el coche XYZ789 y posetiormente comprueba que le envia a la pagina de listado de trayectos personal,
-     * seguido intenta añadir otro trayecto al usuario con un coche libre ABC987, comprueba que le renvia a la pagina de crear trayecto.
+     * Añade un trayecto al usuario 10000001S con el coche CCC123 y posetiormente comprueba que le envia a la pagina de listado de trayectos personal,
+     * seguido intenta añadir otro trayecto al usuario con un coche libre ABC123, comprueba que le renvia a la pagina de crear trayecto.
      */
     @Test
     @Order(26)
     void Prueba26() {
 
 
-        //Usuario con un trayecto asicgnado
+
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
         PO_AddTrayectoView.addTrayecto(driver, "CCC123");
-        //Vehiculo sin un trayecto asignado
+
         PO_AddTrayectoView.addTrayecto(driver, "ABC123");
 
 
@@ -219,7 +219,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * [Prueba27]
-     * Se crea un trayecto para el usuario 21111115A y el coche XYZ789, se ciearra sesion y se inicia con 32222225B, se intenta añadir un trayecto con el coche XYZ789
+     * Se crea un trayecto para el usuario 10000001S y el coche CCC123, se ciearra sesion y se inicia con 10000002S, se intenta añadir un trayecto con el coche CCC123
      * que esta ocupado , se comprueba que lo redirige de nuevo a la pagina de creacion.
      */
     @Test
@@ -240,7 +240,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
         SeleniumUtils.textIsPresentOnPage(driver, "Registrar inicio de trayecto");
 
-        //Se termina el trayecto del primer usuario
+
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
         PO_EndTrayectoView.endTrayecto(driver, 150);
@@ -253,7 +253,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * [Prueba33]
-     * Se añade trayecto al usuasrio 21111115A y el vehiculo XYZ789 , se termina con un valor de odometro valido y se comprueba
+     * Se añade trayecto al usuasrio 10000001S y el vehiculo CCC123 , se termina con un valor de odometro valido y se comprueba
      * que se muestra la vista del historial de trayectos del vehiculo
      */
     @Test
