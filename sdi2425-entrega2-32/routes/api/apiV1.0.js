@@ -133,7 +133,7 @@ module.exports = function(app, usersRepository, vehiclesRepository, trayectosRep
                 stationName: req.body.stationName,
                 price: req.body.price,
                 amount: req.body.amount,
-                tankFull: req.body.tankFull,
+                tankFull: req.body.tankFull === "true",
                 odometer: req.body.odometer,
                 observation: req.body.observation,
                 date: new Date().toISOString().split('T')[0],
@@ -150,7 +150,7 @@ module.exports = function(app, usersRepository, vehiclesRepository, trayectosRep
                     error: "Usuario sin trayecto activo"
                 });
                 return;
-            } else if (!refueling.stationName || !refueling.price || !refueling.amount || !refueling.tankFull || !refueling.odometer || !refueling.vehiclePlate || refueling.stationName.trim() === '' || refueling.price.trim() === '' || refueling.amount.trim() === '' || refueling.tankFull.trim() === '' || refueling.odometer.trim() === '' || refueling.vehiclePlate.trim() === '') {
+            } else if (!refueling.stationName || !refueling.price || !refueling.amount || !refueling.tankFull || !refueling.odometer || !refueling.vehiclePlate || refueling.stationName.trim() === '' || refueling.price.trim() === '' || refueling.amount.trim() === '' || refueling.odometer.trim() === '' || refueling.vehiclePlate.trim() === '') {
                 res.status(400);
                 res.json({
                     error: "Validación fallida",
@@ -165,7 +165,7 @@ module.exports = function(app, usersRepository, vehiclesRepository, trayectosRep
             let stationNameWrong = refueling.stationName.charAt(0) === ' ' || refueling.stationName.charAt(refueling.stationName.length - 1) === ' ';
             let priceWrong = refueling.price.charAt(0) === ' ' || refueling.price.charAt(refueling.price.length - 1) === ' ' || parseFloat(refueling.price) < 0;
             let amountWrong = refueling.amount.charAt(0) === ' ' || refueling.amount.charAt(refueling.amount.length - 1) === ' ' || parseFloat(refueling.amount) < 0;
-            let tankFullWrong = typeof refueling.tankFull === "boolean";
+            let tankFullWrong = typeof refueling.tankFull !== "boolean";
             let vehicleIdWrong = !vehicle;
             let odometerWrong = refueling.odometer.charAt(0) === ' ' || refueling.odometer.charAt(refueling.odometer.length - 1) === ' ' || parseInt(refueling.odometer) < parseInt(trayecto.odometer);
 
