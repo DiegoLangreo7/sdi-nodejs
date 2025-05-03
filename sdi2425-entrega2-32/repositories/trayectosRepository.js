@@ -15,7 +15,7 @@ module.exports = {
 
         // 1) Obtén el usuario y el vehículo semilla
         const user    = await usersRepo.findUser({ dni: "10000004S" });
-        const vehicle = await vehiclesRepo.findOne({ plate: "CCC123" });
+        const vehicle = await vehiclesRepo.findOne({ plate: "DDD456" });
         if (!user || !vehicle) {
             console.warn("No existe el usuario o el vehículo de semilla, saltando creación de datos.");
             return;
