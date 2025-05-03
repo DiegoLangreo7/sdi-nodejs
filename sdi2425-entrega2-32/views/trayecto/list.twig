@@ -1,4 +1,3 @@
-{# views/trayecto/list.twig #}
 {% extends 'layout.twig' %}
 
 {% block title %}Mis Trayectos{% endblock %}
@@ -7,10 +6,10 @@
     <h2>Mis Trayectos</h2>
     <p>Listado de trayectos realizados por el usuario:</p>
 
-    {# Mensaje flash si existe #}
-    {% if messagePassword %}
-        <div class="alert alert-info text-center" role="alert">
-            <strong>Contraseña cambiada correctamente.</strong>
+    {# Mensaje de acción no permitida #}
+    {% if forbiddenMessage %}
+        <div class="alert alert-danger text-center" role="alert">
+            <strong>{{ forbiddenMessage }}</strong>
         </div>
     {% endif %}
 
@@ -34,16 +33,12 @@
                     <td>{{ trayecto._id }}</td>
                     <td>{{ trayecto.vehicle.plate }}</td>
                     <td>{{ trayecto.user.name }} {{ trayecto.user.lastName }}</td>
-                    {# Fecha y hora de inicio #}
                     <td>{{ trayecto.dateTime|date("d/m/Y H:i") }}</td>
-
-                    {# Fecha y hora de fin (solo si no está activo) #}
                     <td>
                         {% if trayecto.active == false and trayecto.endDateTime is defined %}
                             {{ trayecto.endDateTime|date("d/m/Y H:i") }}
                         {% endif %}
                     </td>
-
                     <td>{{ trayecto.kilometerCount }}</td>
                     <td>{{ trayecto.odometer }}</td>
                     <td>{{ trayecto.active ? 'Sí' : 'No' }}</td>
