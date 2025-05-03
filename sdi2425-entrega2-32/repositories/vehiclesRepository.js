@@ -143,12 +143,14 @@ module.exports = {
         }
     },
 
-    update: async function (filter, update) {
+    update: async function (filter, updateFields) {
         try {
-            const database = this.dbClient.db(this.database);
-            const vehiclesCollection = database.collection(this.collectionName);
-
-            return await vehiclesCollection.updateMany(filter, update);
+            const db = this.dbClient.db(this.database);
+            const col = db.collection(this.collectionName);
+            return await col.updateMany(
+                filter,
+                { $set: updateFields }
+            );
         } catch (error) {
             console.error("❌ Error actualizando vehículo:", error);
             throw error;

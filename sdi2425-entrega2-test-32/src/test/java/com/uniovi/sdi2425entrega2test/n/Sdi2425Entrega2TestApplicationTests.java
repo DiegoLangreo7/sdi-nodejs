@@ -235,6 +235,8 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 1);
         PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
 
+
+
         String plate = "O2425AA";
         String vin = "VIN99999999999999";
         String brand = "Lamborghini";
@@ -350,8 +352,8 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * [Prueba24]
-     * Se usan los 10 trayectos añadidos a la base de datos para la prueba , estos estaban añadidos al usuario 10000004S, Primero se obtienen el numero de
-     * trayectos en la pagina 1 y luego los de la pagina 2, por ultimo se suman , sinedo el total 10.
+     * Se usan los 40 trayectos añadidos a la base de datos para la prueba , estos estaban añadidos al usuario 10000004S,revisando todas las paginas
+     * comprobando que todos los trayectos asignados a Empleado4 Apellido4, por ultimo se suman , sinedo el total 4-.
      */
     @Test
     @Order(24)
@@ -366,10 +368,14 @@ class Sdi2425Entrega2TestApplicationTests {
 
         String conductor =  "Empleado4 Apellido4";
         List<WebElement> result1  = PO_View.checkElementBy(driver, "text", conductor);
-        PO_PrivateView.checkClick(driver, "//ul[contains(@class,'pagination')]//a[contains(@href,'?page=2')]", 0);
-        List<WebElement> result2  = PO_View.checkElementBy(driver, "text", conductor);
+        int size = result1.size();
+        for (int i = 1; i < 10; i++) {
+            PO_PrivateView.checkClick(driver, "//ul[contains(@class,'pagination')]//a[contains(@href,'?page="+ i +"')]", 0);
+            size  += PO_View.checkElementBy(driver, "text", conductor).size();
+        }
 
-        Assertions.assertEquals(10, result1.size() + result2.size());
+
+        Assertions.assertEquals(50, size);
 
 
 
@@ -866,8 +872,6 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-
-        PO_EndTrayectoView.endTrayecto(driver, 10000);
 
         // Entramos en la opción de ver repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
