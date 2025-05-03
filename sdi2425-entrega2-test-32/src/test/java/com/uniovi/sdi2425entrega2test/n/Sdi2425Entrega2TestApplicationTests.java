@@ -300,7 +300,6 @@ class Sdi2425Entrega2TestApplicationTests {
         // Confirmar que hay 3 repostajes en total
         result = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr",
                 PO_View.getTimeout());
-        // TODO: Con los test anteriores debe ser 3
         Assertions.assertEquals(3, result.size());
     }
 }
