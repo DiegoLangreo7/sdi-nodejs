@@ -17,7 +17,7 @@ module.exports = function (app, usersRepository, logsRepository) {
     });
   });
 
-  // Login (Envio de datos)
+  // Login (Envío de datos)
   app.post('/users/login', async function (req, res) {
     const securePassword = app.get('crypto').createHmac('sha256', app.get('clave'))
         .update(req.body.password || '')
