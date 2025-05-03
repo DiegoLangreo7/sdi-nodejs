@@ -1,35 +1,42 @@
 package com.uniovi.sdi2425entrega2test.n.pageobjects;
 
+import com.uniovi.sdi2425entrega2test.n.util.SeleniumUtils;
 import org.junit.jupiter.api.Assertions;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 
 public class PO_AddTrayectoView extends PO_NavView {
 
 
-    static public void addTrayecto(WebDriver driver,String vehiclePlate) {
+    static public void addTrayecto(WebDriver driver, String vehiclePlate) {
+        // 1) Desplegar el menú “Gestión de Trayectos”
+        PO_PrivateView.checkClick(driver, "//*[@id='tripDropDown']", 0);
 
-        // Click gestion de usuarios
-        PO_PrivateView.checkClick(driver, "//*[@id='trayectoDropDown']", 0);
+        // 2) Hacer clic en “Añadir Trayecto”
+        List<WebElement> addLinks = PO_View.checkElementBy(driver, "text", "Añadir Trayecto");
+        addLinks.get(0).click();
 
-        // Ahora hacer clic en "Agregar trayecto"
-        //PO_PrivateView.checkClick(driver, "/html/body/nav/div/ul[1]/li[4]/div/a[2]", 0);
-        List<WebElement> elements = PO_View.checkElementBy(driver, "text", "Añadir Trayecto");
-        elements.get(0).click();
+        // 3) Comprobar que estamos en la pantalla correcta
+        SeleniumUtils.textIsPresentOnPage(driver, "Registrar inicio de trayecto");
 
-        String checkText =  "Registrar inicio de trayecto";
-        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
-        Assertions.assertEquals(checkText, result.get(0).getText());
+        // 4) Abrir el select de vehículos
+        WebElement select = PO_View.checkElementBy(driver, "id", "vehicleId").get(0);
+        select.click();
 
-        PO_PrivateView.checkClick(driver, "//*[@id=\"vehicle.id\"]", 0);
+        // 5) Elegir la opción cuya matrícula coincide con vehiclePlate
+        List<WebElement> options = PO_View.checkElementBy(driver, "text", vehiclePlate);
+        Assertions.assertFalse(options.isEmpty(), "No se encontró la matrícula " + vehiclePlate);
+        options.get(0).click();
 
-        elements = PO_View.checkElementBy(driver, "text", vehiclePlate);
-        elements.get(0).click();
+        // 6) Pulsar el botón “Iniciar”
 
-        PO_PrivateView.checkClick(driver, "/html/body/div/form/button", 0);
-
+        PO_PrivateView.checkClick(driver, "//button[text()='Iniciar']", 0);
 
     }
 

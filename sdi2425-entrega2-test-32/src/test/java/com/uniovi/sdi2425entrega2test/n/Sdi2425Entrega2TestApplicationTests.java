@@ -1,6 +1,7 @@
 package com.uniovi.sdi2425entrega2test.n;
 
 import com.uniovi.sdi2425entrega2test.n.pageobjects.*;
+import com.uniovi.sdi2425entrega2test.n.util.SeleniumUtils;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
@@ -127,6 +128,39 @@ class Sdi2425Entrega2TestApplicationTests {
 
 
     /**
+     * [Prueba24]
+     * Mostrar el listado de trayectos y comprobar que se muestran todos los que tienen al empleado actual asignado como conductor.
+     * Añade un trayecto al usuario 21111115A con el coche XYZ789 y posetiormente comprueba que la vista que lista los trayectos hay uno.
+     */
+    @Test
+    @Order(24)
+    void Prueba24() {
+
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "10000003S", "Us3r@3-PASSW");
+
+        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+
+        PO_PrivateView.checkClick(driver, "//*[@id='tripDropDown']", 0);
+
+
+        List<WebElement> addLinks = PO_View.checkElementBy(driver, "text", "Listado de Trayectos");
+        addLinks.get(0).click();
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
+
+        //Comprueba que el trayecto que se añadio esta contenido
+        String conductor =  "Empleado3 Apellido3";
+        List<WebElement> result  = PO_View.checkElementBy(driver, "text", conductor);
+        Assertions.assertEquals(1, result.size());
+
+        //Termina el trayecto
+        PO_EndTrayectoView.endTrayecto(driver, 10);
+    }
+
+
+
+    /**
      * [Prueba25]
      * Añade un trayecto al usuario 21111115A con el coche XYZ789 y posetiormente comprueba que le envia a la pagina de listado de trayectos personal.
      */
@@ -139,13 +173,15 @@ class Sdi2425Entrega2TestApplicationTests {
 
         PO_AddTrayectoView.addTrayecto(driver, "CCC123");
 
-        String checkText =  "Mis Trayectos";
-        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
-        Assertions.assertEquals(checkText, result.get(0).getText());
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
 
         //Se termina el trayecto
-        PO_EndTrayectoView.endTrayecto(driver, 300);
+        PO_EndTrayectoView.endTrayecto(driver, 50);
 
+        SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
+
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
 
 
 
@@ -163,19 +199,21 @@ class Sdi2425Entrega2TestApplicationTests {
 
         //Usuario con un trayecto asicgnado
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "21111115A", "3Mpl34D0");
+        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
-        //Se añade un trayecto al usuario
-        PO_AddTrayectoView.addTrayecto(driver, "XYZ789");
+        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
         //Vehiculo sin un trayecto asignado
-        PO_AddTrayectoView.addTrayecto(driver, "8877GFD");
+        PO_AddTrayectoView.addTrayecto(driver, "ABC123");
 
-        String checkText =  "Registrar inicio de trayecto";
-        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
-        Assertions.assertEquals(checkText, result.get(0).getText());
 
-        //Se termina el trayecto
-        PO_EndTrayectoView.endTrayecto(driver, 300);
+        SeleniumUtils.textIsPresentOnPage(driver, "Registrar inicio de trayecto");
+
+
+        PO_EndTrayectoView.endTrayecto(driver, 100);
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
+
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
 
     }
 
@@ -189,29 +227,187 @@ class Sdi2425Entrega2TestApplicationTests {
     void Prueba27() {
 
 
-        //Usuario con un trayecto asicgnado
+
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-
-        //Se añade un trayecto al usuario
         PO_AddTrayectoView.addTrayecto(driver, "CCC123");
-        //Vehiculo sin un trayecto asignado
 
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "32222225B", "3Mpl34D0");
 
-        PO_AddTrayectoView.addTrayecto(driver, "XYZ789");
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "10000002S", "Us3r@2-PASSW");
+        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
 
-        String checkText =  "Registrar inicio de trayecto";
-        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
-        Assertions.assertEquals(checkText, result.get(0).getText());
+        SeleniumUtils.textIsPresentOnPage(driver, "Registrar inicio de trayecto");
 
         //Se termina el trayecto del primer usuario
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "21111115A", "3Mpl34D0");
-        PO_EndTrayectoView.endTrayecto(driver, 300);
+        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_EndTrayectoView.endTrayecto(driver, 150);
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
+
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
 
     }
+
+    /**
+     * [Prueba33]
+     * Se añade trayecto al usuasrio 21111115A y el vehiculo XYZ789 , se termina con un valor de odometro valido y se comprueba
+     * que se muestra la vista del historial de trayectos del vehiculo
+     */
+    @Test
+    @Order(28)
+    void Prueba28() {
+
+
+
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+
+        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
+
+        //Se termina el trayecto
+        PO_EndTrayectoView.endTrayecto(driver, 200); //
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
+
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
+
+
+    }
+    /**
+     * [Prueba34]
+     * Se añade trayecto al usuasrio 21111115A y el vehiculo XYZ789 , se termina con un valor de odometro invalido, se comprueba que se muestra nuevamente la vista de terminar trayecto.
+     */
+    @Test
+    @Order(29)
+    void Prueba29() {
+
+
+
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+
+        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
+
+        //Se termina el trayecto
+        PO_EndTrayectoView.endTrayecto(driver, 0); //Valor invalido , ya que el ultimo trayecto el odometro es de 150 por lo que tiene que ser mayor
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Finalizar Trayecto");
+
+        PO_PrivateView.checkClick(driver, "//*[@id='tripDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@class='dropdown-item' and normalize-space(text())='Listado de Trayectos']", 0);
+
+        PO_EndTrayectoView.endTrayecto(driver, 250); //Fianlizarlo correctamente
+        SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
+
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
+
+    }
+    /**
+     * [Prueba35]
+     * Se añade trayecto al usuasrio 21111115A y el vehiculo XYZ789 , se termina con un valor de odometro invalido, se comprueba que se muestra nuevamente la vista de terminar trayecto.
+     */
+    @Test
+    @Order(30)
+    void Prueba30() {
+
+
+
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+
+        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
+
+        //Se termina el trayecto
+        PO_EndTrayectoView.endTrayecto(driver, -5); //Valor invalido , ya que es negativo
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Finalizar Trayecto");
+
+        PO_PrivateView.checkClick(driver, "//*[@id='tripDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@class='dropdown-item' and normalize-space(text())='Listado de Trayectos']", 0);
+
+        PO_EndTrayectoView.endTrayecto(driver, 300); //Fianlizarlo correctamente
+        SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
+
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
+
+    }
+    /**
+     * [Prueba36]
+     * Se incia sesión con un ususario sin trayectos y se accede a la vista de terminar, se comprueba que se muestra un texto que indica que no hay trayectos
+     */
+    @Test
+    @Order(31)
+    void Prueba31() {
+
+        //Inicio de sesion con usuario que no tiene asignado ningun viaje
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+
+        PO_EndTrayectoView.endTrayectoWithNoTrayecto(driver);
+
+        //Si no tiene ningun trayecto activo se mostrara el siguiente mensaje.
+        String checkText = "No hay ningún trayecto activo en este momento.";
+        SeleniumUtils.textIsPresentOnPage(driver, "No hay ningún trayecto activo en este momento.");
+
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
+    }
+
+
+    /**
+     * [Prueba37]
+     * Mostrar el listado de trayectos y comprobar que se muestran todos los realizados por el vehículo con la matrícula seleccionada.
+     */
+    @Test
+    @Order(37)
+    void Prueba37() {
+
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_AddTrayectoView.addTrayecto(driver, "ABC123");
+
+        PO_PrivateView.checkClick(driver, "//*[@id='tripDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@class='dropdown-item' and normalize-space(text())='Listado de Trayectos']", 0);
+
+        PO_PrivateView.checkClick(driver, "//*[@id='tripDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@class='dropdown-item' and normalize-space(text())='Listado de Vehículos']", 0);
+
+
+
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Listado de Vehículos");
+
+
+        String matricula =  "ABC123";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", matricula);
+        result.get(0).click();
+
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
+
+
+
+        //Comprueba que el trayecto que se añadio esta contenido
+        String conductor =  "Empleado1 Apellido1";
+        result = PO_View.checkElementBy(driver, "text", conductor);
+        Assertions.assertEquals(1, result.size());
+
+        //Termina el trayecto
+        PO_EndTrayectoView.endTrayecto(driver, 350);
+    }
+
+
 
     @Test
     @Order(38)
