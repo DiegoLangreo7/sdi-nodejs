@@ -105,7 +105,6 @@ app.use("/api/v1.0/vehicles", userTokenRouter2);
 app.use("/api/v1.0/trayectos", userTokenRouter2);
 app.use("/api/v1.0/refueling", userTokenRouter2);
 require("./routes/api/apiV1.0.js")(app,usersRepository, vehiclesRepository, trayectosRepository,refuelingRepository);
-require("./routes/api/refuelingAPIv1.0.js")(app, refuelingRepository, usersRepository, vehiclesRepository, trayectosRepository);
 
 
 // catch 404
