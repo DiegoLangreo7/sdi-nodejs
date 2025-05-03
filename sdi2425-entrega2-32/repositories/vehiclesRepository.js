@@ -20,7 +20,7 @@ module.exports = {
             const seedVehicles = [
                 { plate: "CCC123", vin: "VIN444444", brand: "Toyota", model: "Corolla", fuelType: "Gasolina" },
                 { plate: "ABC123", vin: "VIN123456", brand: "Toyota", model: "Corolla", fuelType: "Gasolina" },
-                { plate: "DDD456", vin: "VIN789012", brand: "Honda",  model: "Civic",   fuelType: "Diésel"     }
+                { plate: "DDD456", vin: "VIN789012", brand: "Honda",  model: "Civic",   fuelType: "Diésel"   }
             ];
 
             for (const veh of seedVehicles) {
@@ -137,6 +137,18 @@ module.exports = {
             return await vehiclesCollection.findOne({_id});
         } catch (error) {
             console.error("❌ Error buscando vehículo por _id:", error);
+            throw error;
+        }
+    },
+
+    update: async function (filter, update) {
+        try {
+            const database = this.dbClient.db(this.database);
+            const vehiclesCollection = database.collection(this.collectionName);
+
+            return await vehiclesCollection.updateMany(filter, update);
+        } catch (error) {
+            console.error("❌ Error actualizando vehículo:", error);
             throw error;
         }
     }
