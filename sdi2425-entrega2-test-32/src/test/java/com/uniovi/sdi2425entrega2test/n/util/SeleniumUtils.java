@@ -18,9 +18,10 @@ public class SeleniumUtils {
 	 */
 	static public void textIsPresentOnPage(WebDriver driver, String text)
 	{
-		List<WebElement> list = driver.findElements(By.xpath("//*[contains(text(),'" + text + "')]"));
-		Assertions.assertTrue(list.size() > 0, "Texto " + text + " no localizado!");
+		List<WebElement> list = driver.findElements(By.xpath("//*[contains(.,'" + text + "')]"));
+		Assertions.assertTrue(list.size() > 0, "Texto '" + text + "' no localizado!");
 	}
+
 
 	/**
 	 * Aborta si el "texto" está presente en la página actual
