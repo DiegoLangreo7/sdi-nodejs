@@ -56,64 +56,171 @@ class Sdi2425Entrega2TestApplicationTests {
 
     @Test
     @Order(1)
-    void PR01() {
-        Assertions.assertTrue(true, "PR01 sin hacer");
+    public void PR01() {
+        // Inicio de sesión con datos válidos (administrador)
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Comprobamos que aparece el texto de la vista de empleados
+        String checkText = "Gestión de Usuarios";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
     }
 
     @Test
     @Order(2)
     public void PR02() {
-        Assertions.assertTrue(false, "PR02 sin hacer");
+        // Ir al login
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+
+        // Login con empleado estándar
+        PO_LoginView.fillLoginForm(driver, "10000003S", "Us3r@3-PASSW");
+
+        // Comprobar que aparece el título correcto
+        SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
     }
+
 
     @Test
     @Order(3)
     public void PR03() {
-        Assertions.assertTrue(false, "PR03 sin hacer");
+        // Ir al login
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+
+        // Enviar formulario vacío
+        PO_LoginView.fillLoginForm(driver, "", "");
+
+        // Comprobar que sigue en la vista de login y aparece el mensaje de error
+        SeleniumUtils.textIsPresentOnPage(driver, "Iniciar sesión");
     }
 
     @Test
     @Order(4)
     public void PR04() {
-        Assertions.assertTrue(false, "PR04 sin hacer");
+        // Ir al login
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+
+        // Login con contraseña incorrecta
+        PO_LoginView.fillLoginForm(driver, "10000001S", "incorrecta");
+
+        // Comprobar que sigue en la vista de login con mensaje de error
+        SeleniumUtils.textIsPresentOnPage(driver, "Iniciar sesión");
+        SeleniumUtils.textIsPresentOnPage(driver, "Credenciales incorrectas");
     }
 
     @Test
     @Order(5)
     public void PR05() {
-        Assertions.assertTrue(false, "PR05 sin hacer");
+        // Login con usuario estándar
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+
+        // Click en cerrar sesión
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
+
+        // Verificar mensaje de confirmación de cierre
+        SeleniumUtils.textIsPresentOnPage(driver, " Sesión cerrada exitosamente.");
+
+        // Verificar que está en la vista de login
+        SeleniumUtils.textIsPresentOnPage(driver, "Iniciar sesión");
     }
 
     @Test
     @Order(6)
     public void PR06() {
-        Assertions.assertTrue(false, "PR06 sin hacer");
+        // Ir a página de inicio (sin login)
+        driver.navigate().to(URL);
+
+        // Comprobar que el botón "Cerrar sesión" NO está presente
+        SeleniumUtils.textIsNotPresentOnPage(driver, "Cerrar sesión");
     }
 
     @Test
     @Order(7)
     public void PR07() {
-        Assertions.assertTrue(false, "PR07 sin hacer");
-    }
+        // Login como admin
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
 
+        // Acceder a Agregar empleado
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/add']", 0);
+
+        // Datos únicos válidos
+        String dni = "99999999R";
+        String name = "Test";
+        String lastName = "Empleado";
+        String email = "testempleado@uniovi.es";
+
+        PO_AddEmpleadoView.fillForm(driver, dni, name, lastName, email);
+
+        // Ver mensaje de éxito
+        SeleniumUtils.textIsPresentOnPage(driver, "Empleado creado correctamente");
+
+        // Volver al listado
+        PO_PrivateView.checkClick(driver, "//a[contains(text(),'Volver al listado')]", 0);
+
+        // Ir directamente a la página 4
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/list?page=4']", 0);
+
+        // Eliminar al usuario
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/delete/" + dni + "']", 0);
+    }
     @Test
     @Order(8)
     public void PR08() {
-        Assertions.assertTrue(false, "PR08 sin hacer");
+        // Login como admin
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Acceder al formulario de registro
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/add']", 0);
+
+        // Intentar registrar con todos los campos vacíos
+        PO_AddEmpleadoView.fillForm(driver, "", "", "", "");
+
+        // Comprobar que siguen en la misma vista y se muestran errores
+        SeleniumUtils.textIsPresentOnPage(driver, "Agregar usuario");
     }
 
     @Test
     @Order(9)
     public void PR09() {
-        Assertions.assertTrue(false, "PR09 sin hacer");
+        // Login como admin
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Acceder al formulario de registro
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/add']", 0);
+
+        // Intentar registrar con DNI inválido
+        String dni = "123"; // Formato incorrecto
+        PO_AddEmpleadoView.fillForm(driver, dni, "Nombre", "Apellido", "correo@uniovi.es");
+
+        // Comprobar error de validación
+        SeleniumUtils.textIsPresentOnPage(driver, "Formato de DNI incorrecto.");
     }
 
     @Test
     @Order(10)
     public void PR10() {
-        Assertions.assertTrue(false, "PR10 sin hacer");
-    }
+        // Login como admin
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
 
+        // Acceder al formulario de registro
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/add']", 0);
+
+        // Intentar registrar con un DNI ya existente
+        String dniExistente = "10000001S";
+        PO_AddEmpleadoView.fillForm(driver, dniExistente, "Nombre", "Apellido", "correo@uniovi.es");
+
+        // Comprobar error de duplicado
+        SeleniumUtils.textIsPresentOnPage(driver, "Ese DNI ya existe en el sistema.");
+    }
 
     /* Ejemplos de pruebas de llamada a una API-REST */
     /* ---- Probamos a obtener lista de canciones sin token ---- */
@@ -125,7 +232,28 @@ class Sdi2425Entrega2TestApplicationTests {
         Assertions.assertEquals(403, response.getStatusCode());
     }
 
+    @Test
+    @Order(17)
+    public void PR17() {
+        // Login como admin
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
 
+        // Acceder al listado de empleados
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/list']", 0);
+
+        // Comprobamos que estamos en la vista de listado
+        SeleniumUtils.textIsPresentOnPage(driver, "Listado de Usuarios");
+
+        // Comprobamos que estan los usuarios
+        SeleniumUtils.textIsPresentOnPage(driver, "12345678Z");
+        SeleniumUtils.textIsPresentOnPage(driver, "10000001S");
+        SeleniumUtils.textIsPresentOnPage(driver, "10000002S");
+        SeleniumUtils.textIsPresentOnPage(driver, "10000003S");
+        SeleniumUtils.textIsPresentOnPage(driver, "10000004S");
+
+    }
 
     /**
      * [Prueba24]
