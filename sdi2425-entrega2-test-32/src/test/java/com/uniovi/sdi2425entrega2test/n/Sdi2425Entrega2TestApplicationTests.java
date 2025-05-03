@@ -50,7 +50,7 @@ class Sdi2425Entrega2TestApplicationTests {
     //Al finalizar la última prueba
     @AfterAll
     static public void end() {
-//Cerramos el navegador al finalizar las pruebas
+        //Cerramos el navegador al finalizar las pruebas
         driver.quit();
     }
 
@@ -254,6 +254,87 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "10000004S");
 
     }
+
+    @Test
+    @Order(18)
+    public void PR18() {
+        // 1. Login como administrador
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // 2. Ir a listado de empleados
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/list']", 0);
+
+        // 3. Ir a editar el empleado con DNI 10000001S
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/edit/10000001S']", 0);
+
+        // 4. Modificar nombre, apellidos y rol a administrador
+        String newName = "NuevoNombre";
+        String newLastName = "NuevoApellido";
+        String newDni = "10000001S";
+        String newRole = "admin";
+
+        PO_EditEmpleadoView.fillForm(driver, newDni, newName, newLastName, newRole);
+
+        // 5. Comprobar mensaje de éxito
+        SeleniumUtils.textIsPresentOnPage(driver, "Empleado modificado correctamente.");
+
+        // 6. Logout
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
+
+        // 7. Login como usuario modificado
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, newDni, "Us3r@1-PASSW");
+
+        // 8. Comprobar acceso al menú de administrador
+        SeleniumUtils.textIsPresentOnPage(driver, "Listado de Usuarios");
+
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/edit/10000001S']", 0);
+
+        newName = "Empleado1";
+        newLastName = "Apellido1";
+        newDni = "10000001S";
+        newRole = "standard";
+
+        PO_EditEmpleadoView.fillForm(driver, newDni, newName, newLastName, newRole);
+
+    }
+
+    @Test
+    @Order(19)
+    public void PR19() {
+        // 1. Login como administrador
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // 2. Ir a listado de empleados
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/list']", 0);
+
+        // 3. Editar al usuario 10000001S, usando DNI ya registrado por otro (e.g. 10000002S)
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/edit/10000001S']", 0);
+
+        String duplicateDni = "10000002S";
+        String name = "";
+        String lastName = "";
+        String newRole = "admin";
+
+        PO_EditEmpleadoView.fillForm(driver, duplicateDni, name, lastName, newRole);
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Editar Usuario");
+
+        name = "Empleado1";
+        lastName = "Apellido1";
+
+        PO_EditEmpleadoView.fillForm(driver, duplicateDni, name, lastName, newRole);
+
+        SeleniumUtils.textIsPresentOnPage(driver, "El DNI ya está registrado por otro empleado.");
+
+        SeleniumUtils.textIsPresentOnPage(driver, "Editar Usuario");
+    }
+
+
 
     /**
      * [Prueba24]
