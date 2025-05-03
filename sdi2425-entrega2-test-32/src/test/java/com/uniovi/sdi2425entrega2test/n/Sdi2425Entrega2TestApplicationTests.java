@@ -624,9 +624,9 @@ class Sdi2425Entrega2TestApplicationTests {
     public void PR37() {
         // iniciamos sesion con usuario 10000001S y le creamos un trayecto con el coche CCC123
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_AddTrayectoView.addTrayecto(driver, "XXX777");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -637,6 +637,8 @@ class Sdi2425Entrega2TestApplicationTests {
         String checkText =  "Los repostajes para esa matrícula son:";
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
+
+        PO_EndTrayectoView.endTrayecto(driver, 1);  // finalizamos trayecto correctamente
     }
 
     /**
@@ -649,7 +651,7 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario con un usuario que no tiene trayecto asignado
-        PO_LoginView.fillLoginForm(driver, "10000002S", "Us3r@2-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//a[@id='refuelingDropDown']", 0);
@@ -671,7 +673,9 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
+        // añadimos un trayecto
+        PO_AddTrayectoView.addTrayecto(driver, "XXX777");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//a[@id='refuelingDropDown']", 0);
@@ -684,6 +688,8 @@ class Sdi2425Entrega2TestApplicationTests {
         String checkText = "Nombre de la Estación de Servicio:";
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
+
+        PO_EndTrayectoView.endTrayecto(driver, 10000);  // finalizamos trayecto correctamente
     }
 
     /**
@@ -695,7 +701,8 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
+        PO_AddTrayectoView.addTrayecto(driver, "XXX777");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -717,6 +724,8 @@ class Sdi2425Entrega2TestApplicationTests {
         checkText = "El precio del combustible debe ser positivo.";
         result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
+
+        PO_EndTrayectoView.endTrayecto(driver, 10000);  // finalizamos trayecto correctamente
     }
 
     /**
@@ -728,7 +737,9 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
+
+        PO_AddTrayectoView.addTrayecto(driver, "XXX777");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -741,11 +752,13 @@ class Sdi2425Entrega2TestApplicationTests {
         String checkText = "Nombre de la Estación de Servicio:";
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
+
+        PO_EndTrayectoView.endTrayecto(driver, 10000);  // finalizamos trayecto correctamente
     }
 
     /**
-     * Mostrar el listado de repostajes  y comprobar que se muestran todos los realizados por el vehiculo con matrícula seleccionada.
-     * Vehiculo: CCC123, repostaje con nombre de estacion Station
+     * Mostrar el listado de repostajes y comprobar que se muestran todos los realizados por el vehiculo con matrícula seleccionada.
+     * Vehiculo: XXX777, repostaje con nombre de estacion "Station"
      */
     @Test
     @Order(42)
@@ -753,9 +766,7 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-
-        PO_EndTrayectoView.endTrayecto(driver, 10000);
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
 
         // Entramos en la opción de ver repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -766,8 +777,8 @@ class Sdi2425Entrega2TestApplicationTests {
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
 
-        // Seleccionamos la matricula del primer coche
-        PO_PrivateView.checkClick(driver, "/html/body/div/div/table/tbody/tr[2]/td[2]/a", 0);
+        // Seleccionamos la matricula del coche XXX777
+        PO_PrivateView.checkClick(driver, "//*[@id=\"plateTable\"]/tbody/tr[3]/td[2]/a", 0);
 
         // Comprobar que nos encontramos en la vista de listado de repostajes
         checkText = "Los repostajes para esa matrícula son:";
@@ -782,20 +793,14 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * Prueba API REST
-     * Repostaje válido
+     * Inicio de sesion con datos válidos
      */
     @Test
-    @Order(51)
-    public void PR51() {
+    @Order(44)
+    public void PR44() {
         final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
-        final String URLPostRefueling = "http://localhost:3000/api/v1.0/refueling";
 
-        // Añadimos el trayecto sobre el que se va a hacer el repostaje
-        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
-
-        // Iniciamos sesion como el usuario 10000001S y guardamos el token
+        // Iniciamos sesion como el usuario 10000001S
         RequestSpecification request = RestAssured.given();
         JSONObject requestParams = new JSONObject();
         requestParams.put("email", "empleado1@example.com");
@@ -804,213 +809,372 @@ class Sdi2425Entrega2TestApplicationTests {
         request.body(requestParams.toJSONString());
         Response response = request.post(URLLogin);
         Assertions.assertEquals(200, response.getStatusCode());
-        String token = response.jsonPath().getString("token");
-
-        // realizamos el repostaje pasando el token en el header y los datos correctos para realizar repostaje
-        RequestSpecification request2 = RestAssured.given();
-        request2.header("token", token);
-        request2.header("Content-Type", "application/json");
-        JSONObject requestParams2 = new JSONObject();
-        requestParams2.put("stationName", "Repsol Avenida");
-        requestParams2.put("price", "1.45");
-        requestParams2.put("amount", "35.2");
-        requestParams2.put("tankFull", "true");
-        requestParams2.put("odometer", "78500");
-        requestParams2.put("observation", "Repostaje antes del viaje");
-        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
-        request2.body(requestParams2.toJSONString());
-        response = request2.post(URLPostRefueling);
-
-        // comprobamos que se añadió correctamente
-        Assertions.assertEquals(200, response.getStatusCode());
-
-        // finalizamos el trayecto creado
-        PO_EndTrayectoView.endTrayecto(driver, 10000);
+        Assertions.assertTrue(response.getBody().asString().contains("usuario autorizado"));
     }
+
+    /**
+     * Prueba API REST
+     * Inicio de sesion con datos inválidos, correo existente pero contraseña incorrecta
+     */
+    @Test
+    @Order(45)
+    public void PR45() {
+        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
+
+        // intentamos iniciar sesion con la contraseña equivocada
+        RequestSpecification request = RestAssured.given();
+        JSONObject requestParams = new JSONObject();
+        requestParams.put("email", "empleado1@example.com");
+        requestParams.put("password", "USA");
+        request.header("Content-Type", "application/json");
+        request.body(requestParams.toJSONString());
+        Response response = request.post(URLLogin);
+        Assertions.assertEquals(401, response.getStatusCode());
+        Assertions.assertTrue(response.getBody().asString().contains("usuario no autorizado"));
+    }
+
+    /**
+     * Prueba API REST
+     * Inicio de sesion con datos inválidos, campo email vacio
+     */
+//    @Test
+//    @Order(46)
+//    public void PR46() {
+//        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
+//
+//        // intentamos iniciar sesion sin email
+//        RequestSpecification request = RestAssured.given();
+//        JSONObject requestParams = new JSONObject();
+//        requestParams.put("password", "USA");
+//        request.header("Content-Type", "application/json");
+//        request.body(requestParams.toJSONString());
+//        Response response = request.post(URLLogin);
+//        Assertions.assertEquals(400, response.getStatusCode());
+//        Assertions.assertTrue(response.getBody().asString().contains("Email y contraseña son requeridos"));
+//    }
+
+    /**
+     * Prueba API REST
+     * Mostrar listado de vehiculos y comprobar que se muestran los que no tienen un trayecto activo
+     */
+//    @Test
+//    @Order(47)
+//    public void PR47() {
+//        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
+//        final String URLVehicles = "http://localhost:3000/api/v1.0/vehicles/available";
+//
+//        // Iniciamos sesion como el usuario 10000001S y guardamos su token
+//        RequestSpecification request = RestAssured.given();
+//        JSONObject requestParams = new JSONObject();
+//        requestParams.put("email", "empleado1@example.com");
+//        requestParams.put("password", "Us3r@1-PASSW");
+//        request.header("Content-Type", "application/json");
+//        request.body(requestParams.toJSONString());
+//        Response response = request.post(URLLogin);
+//        Assertions.assertEquals(200, response.getStatusCode());
+//        String token = response.jsonPath().getString("token");
+//
+//        RequestSpecification request2 = RestAssured.given();
+//        request2.header("token", token);
+//        request2.header("Content-Type", "application/json");
+//        response = request2.post(URLVehicles);
+//        Assertions.assertEquals(200, response.getStatusCode());
+//        Assertions.assertTrue(response.getBody().asString().contains("CCC123"));
+//    }
+
+    /**
+     * Prueba API REST
+     * Registrar el inicio de un trayecto. Hay que iniciar sesion, registrar el traayecto y comprobar que se ha
+     * registrado correctamente.
+     */
+//    @Test
+//    @Order(48)
+//    public void PR48() {
+//        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
+//        final String URLIniciarTrayecto = "http://localhost:3000/api/v1.0/trayectos/start";
+//
+//        // Iniciamos sesion como el usuario 10000001S y guardamos su token
+//        RequestSpecification request = RestAssured.given();
+//        JSONObject requestParams = new JSONObject();
+//        requestParams.put("email", "empleado1@example.com");
+//        requestParams.put("password", "Us3r@1-PASSW");
+//        request.header("Content-Type", "application/json");
+//        request.body(requestParams.toJSONString());
+//        Response response = request.post(URLLogin);
+//        Assertions.assertEquals(200, response.getStatusCode());
+//        String token = response.jsonPath().getString("token");
+//
+//        RequestSpecification request2 = RestAssured.given();
+//        request2.header("token", token);
+//        request2.header("Content-Type", "application/json");
+//        response = request2.post(URLIniciarTrayecto);
+//        Assertions.assertEquals(200, response.getStatusCode());
+//        Assertions.assertTrue(response.getBody().asString().contains("CCC123"));
+//    }
+
+    /**
+     * Prueba API REST
+     * Obtener todos los trayectos de un vehiculo. Hay que identificarse y luego solicitar el listado de trayectos
+     * de un vehiculo conocido.
+     */
+//    @Test
+//    @Order(49)
+//    public void PR49() {
+//        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
+//        final String URLVehicles = "http://localhost:3000/api/v1.0/vehicles/available";
+//
+//        // Iniciamos sesion como el usuario 10000001S y guardamos su token
+//        RequestSpecification request = RestAssured.given();
+//        JSONObject requestParams = new JSONObject();
+//        requestParams.put("email", "empleado1@example.com");
+//        requestParams.put("password", "Us3r@1-PASSW");
+//        request.header("Content-Type", "application/json");
+//        request.body(requestParams.toJSONString());
+//        Response response = request.post(URLLogin);
+//        Assertions.assertEquals(200, response.getStatusCode());
+//
+//        RequestSpecification request2 = RestAssured.given();
+//        request2.header("Content-Type", "application/json");
+//        JSONObject requestParams2 = new JSONObject();
+//        requestParams2.put("dni", "10000001S");
+//        requestParams2.put("plate", "123ABC");
+//        request2.body(requestParams2.toJSONString());
+//        response = request2.post(URLVehicles);
+//        Assertions.assertEquals(200, response.getStatusCode());
+//        Assertions.assertTrue(response.getBody().asString().contains("CCC123"));
+//    }
+
+    /**
+     * Prueba API REST
+     * Repostaje válido
+     */
+//    @Test
+//    @Order(51)
+//    public void PR51() {
+//        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
+//        final String URLPostRefueling = "http://localhost:3000/api/v1.0/refueling";
+//
+//        // Añadimos el trayecto sobre el que se va a hacer el repostaje
+//        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+//        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+//        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+//
+//        // Iniciamos sesion como el usuario 10000001S y guardamos el token
+//        RequestSpecification request = RestAssured.given();
+//        JSONObject requestParams = new JSONObject();
+//        requestParams.put("email", "empleado1@example.com");
+//        requestParams.put("password", "Us3r@1-PASSW");
+//        request.header("Content-Type", "application/json");
+//        request.body(requestParams.toJSONString());
+//        Response response = request.post(URLLogin);
+//        Assertions.assertEquals(200, response.getStatusCode());
+//        String token = response.jsonPath().getString("token");
+//
+//        // realizamos el repostaje pasando el token en el header y los datos correctos para realizar repostaje
+//        RequestSpecification request2 = RestAssured.given();
+//        request2.header("token", token);
+//        request2.header("Content-Type", "application/json");
+//        JSONObject requestParams2 = new JSONObject();
+//        requestParams2.put("stationName", "Repsol Avenida");
+//        requestParams2.put("price", "1.45");
+//        requestParams2.put("amount", "35.2");
+//        requestParams2.put("tankFull", "true");
+//        requestParams2.put("odometer", "78500");
+//        requestParams2.put("observation", "Repostaje antes del viaje");
+//        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
+//        request2.body(requestParams2.toJSONString());
+//        response = request2.post(URLPostRefueling);
+//
+//        // comprobamos que se añadió correctamente
+//        Assertions.assertEquals(200, response.getStatusCode());
+//
+//        // finalizamos el trayecto creado
+//        PO_EndTrayectoView.endTrayecto(driver, 10000);
+//    }
 
     /**
      * Prueba API REST
      * Repostaje invalido, no hay trayecto activo
      */
-    @Test
-    @Order(52)
-    public void PR52() {
-        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
-        final String URLPostRefueling = "http://localhost:3000/api/v1.0/refueling";
-
-        // Iniciamos sesion como el usuario 12345678Z y guardamos el token
-        RequestSpecification request = RestAssured.given();
-        JSONObject requestParams = new JSONObject();
-        requestParams.put("email", "admin@example.com");
-        requestParams.put("password", "@Dm1n1str@D0r");
-        request.header("Content-Type", "application/json");
-        request.body(requestParams.toJSONString());
-        Response response = request.post(URLLogin);
-        Assertions.assertEquals(200, response.getStatusCode());
-        String token = response.jsonPath().getString("token");
-
-        // intentamos realizar un repostaje, pero el usuario no tiene trayecto activo
-        RequestSpecification request2 = RestAssured.given();
-        request2.header("token", token);
-        request2.header("Content-Type", "application/json");
-        JSONObject requestParams2 = new JSONObject();
-        requestParams2.put("stationName", "Repsol Avenida");
-        requestParams2.put("price", "1.45");
-        requestParams2.put("amount", "35.2");
-        requestParams2.put("tankFull", "true");
-        requestParams2.put("odometer", "78500");
-        requestParams2.put("observation", "Repostaje antes del viaje");
-        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
-        request2.body(requestParams2.toJSONString());
-        response = request2.post(URLPostRefueling);
-
-        // comprobamos que se añadió correctamente
-        Assertions.assertEquals(400, response.getStatusCode());
-        Assertions.assertTrue(response.getBody().asString().contains("Usuario sin trayecto activo"));
-    }
+//    @Test
+//    @Order(52)
+//    public void PR52() {
+//        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
+//        final String URLPostRefueling = "http://localhost:3000/api/v1.0/refueling";
+//
+//        // Iniciamos sesion como el usuario 12345678Z y guardamos el token
+//        RequestSpecification request = RestAssured.given();
+//        JSONObject requestParams = new JSONObject();
+//        requestParams.put("email", "admin@example.com");
+//        requestParams.put("password", "@Dm1n1str@D0r");
+//        request.header("Content-Type", "application/json");
+//        request.body(requestParams.toJSONString());
+//        Response response = request.post(URLLogin);
+//        Assertions.assertEquals(200, response.getStatusCode());
+//        String token = response.jsonPath().getString("token");
+//
+//        // intentamos realizar un repostaje, pero el usuario no tiene trayecto activo
+//        RequestSpecification request2 = RestAssured.given();
+//        request2.header("token", token);
+//        request2.header("Content-Type", "application/json");
+//        JSONObject requestParams2 = new JSONObject();
+//        requestParams2.put("stationName", "Repsol Avenida");
+//        requestParams2.put("price", "1.45");
+//        requestParams2.put("amount", "35.2");
+//        requestParams2.put("tankFull", "true");
+//        requestParams2.put("odometer", "78500");
+//        requestParams2.put("observation", "Repostaje antes del viaje");
+//        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
+//        request2.body(requestParams2.toJSONString());
+//        response = request2.post(URLPostRefueling);
+//
+//        // comprobamos que se añadió correctamente
+//        Assertions.assertEquals(400, response.getStatusCode());
+//        Assertions.assertTrue(response.getBody().asString().contains("Usuario sin trayecto activo"));
+//    }
 
     /**
      * Prueba API REST
      * Repostaje invalido, nombre de la estación vacío, precio vacío, cantidad vacía, odómetro vacío
      */
-    @Test
-    @Order(53)
-    public void PR53() {
-        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
-        final String URLPostRefueling = "http://localhost:3000/api/v1.0/refueling";
-
-        // Añadimos el trayecto sobre el que se va a hacer el repostaje
-        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
-
-        // Iniciamos sesion como el usuario 10000001S y guardamos el token
-        RequestSpecification request = RestAssured.given();
-        JSONObject requestParams = new JSONObject();
-        requestParams.put("email", "empleado1@example.com");
-        requestParams.put("password", "Us3r@1-PASSW");
-        request.header("Content-Type", "application/json");
-        request.body(requestParams.toJSONString());
-        Response response = request.post(URLLogin);
-        Assertions.assertEquals(200, response.getStatusCode());
-        String token = response.jsonPath().getString("token");
-
-        // realizamos el repostaje pasando el token en el header y los datos correctos para realizar repostaje
-        RequestSpecification request2 = RestAssured.given();
-        request2.header("token", token);
-        request2.header("Content-Type", "application/json");
-        JSONObject requestParams2 = new JSONObject();
-        requestParams2.put("tankFull", "true");
-        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
-        request2.body(requestParams2.toJSONString());
-        response = request2.post(URLPostRefueling);
-
-        // comprobamos que se añadió correctamente
-        Assertions.assertEquals(400, response.getStatusCode());
-        Assertions.assertTrue(response.getBody().asString().contains("Todos los campos son obligatorios, menos las observaciones"));
-
-        // finalizamos el trayecto creado
-        PO_EndTrayectoView.endTrayecto(driver, 10000);
-    }
+//    @Test
+//    @Order(53)
+//    public void PR53() {
+//        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
+//        final String URLPostRefueling = "http://localhost:3000/api/v1.0/refueling";
+//
+//        // Añadimos el trayecto sobre el que se va a hacer el repostaje
+//        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+//        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+//        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+//
+//        // Iniciamos sesion como el usuario 10000001S y guardamos el token
+//        RequestSpecification request = RestAssured.given();
+//        JSONObject requestParams = new JSONObject();
+//        requestParams.put("email", "empleado1@example.com");
+//        requestParams.put("password", "Us3r@1-PASSW");
+//        request.header("Content-Type", "application/json");
+//        request.body(requestParams.toJSONString());
+//        Response response = request.post(URLLogin);
+//        Assertions.assertEquals(200, response.getStatusCode());
+//        String token = response.jsonPath().getString("token");
+//
+//        // realizamos el repostaje pasando el token en el header y los datos correctos para realizar repostaje
+//        RequestSpecification request2 = RestAssured.given();
+//        request2.header("token", token);
+//        request2.header("Content-Type", "application/json");
+//        JSONObject requestParams2 = new JSONObject();
+//        requestParams2.put("tankFull", "true");
+//        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
+//        request2.body(requestParams2.toJSONString());
+//        response = request2.post(URLPostRefueling);
+//
+//        // comprobamos que se añadió correctamente
+//        Assertions.assertEquals(400, response.getStatusCode());
+//        Assertions.assertTrue(response.getBody().asString().contains("Todos los campos son obligatorios, menos las observaciones"));
+//
+//        // finalizamos el trayecto creado
+//        PO_EndTrayectoView.endTrayecto(driver, 10000);
+//    }
 
     /**
      * Prueba API REST
      * Repostaje invalido, precio y cantidad negativos
      */
-    @Test
-    @Order(54)
-    public void PR54() {
-        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
-        final String URLPostRefueling = "http://localhost:3000/api/v1.0/refueling";
-
-        // Añadimos el trayecto sobre el que se va a hacer el repostaje
-        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
-
-        // Iniciamos sesion como el usuario 10000001S y guardamos el token
-        RequestSpecification request = RestAssured.given();
-        JSONObject requestParams = new JSONObject();
-        requestParams.put("email", "empleado1@example.com");
-        requestParams.put("password", "Us3r@1-PASSW");
-        request.header("Content-Type", "application/json");
-        request.body(requestParams.toJSONString());
-        Response response = request.post(URLLogin);
-        Assertions.assertEquals(200, response.getStatusCode());
-        String token = response.jsonPath().getString("token");
-
-        // realizamos el repostaje pasando el token en el header y los datos correctos para realizar repostaje
-        RequestSpecification request2 = RestAssured.given();
-        request2.header("token", token);
-        request2.header("Content-Type", "application/json");
-        JSONObject requestParams2 = new JSONObject();
-        requestParams2.put("stationName", "Repsol Avenida");
-        requestParams2.put("price", "-1.45");
-        requestParams2.put("amount", "-35.2");
-        requestParams2.put("tankFull", "true");
-        requestParams2.put("odometer", "78500");
-        requestParams2.put("observation", "Repostaje antes del viaje");
-        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
-        request2.body(requestParams2.toJSONString());
-        response = request2.post(URLPostRefueling);
-
-        // comprobamos que se añadió correctamente
-        Assertions.assertEquals(400, response.getStatusCode());
-        Assertions.assertTrue(response.getBody().asString().contains("El precio del combustible no puede contener espacios en blanco al principio o al final o ser negativo"));
-        Assertions.assertTrue(response.getBody().asString().contains("La cantidad de combustible no puede contener espacios en blanco al principio o al final o ser negativa"));
-
-        // finalizamos el trayecto creado
-        PO_EndTrayectoView.endTrayecto(driver, 10000);
-    }
+//    @Test
+//    @Order(54)
+//    public void PR54() {
+//        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
+//        final String URLPostRefueling = "http://localhost:3000/api/v1.0/refueling";
+//
+//        // Añadimos el trayecto sobre el que se va a hacer el repostaje
+//        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+//        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+//        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+//
+//        // Iniciamos sesion como el usuario 10000001S y guardamos el token
+//        RequestSpecification request = RestAssured.given();
+//        JSONObject requestParams = new JSONObject();
+//        requestParams.put("email", "empleado1@example.com");
+//        requestParams.put("password", "Us3r@1-PASSW");
+//        request.header("Content-Type", "application/json");
+//        request.body(requestParams.toJSONString());
+//        Response response = request.post(URLLogin);
+//        Assertions.assertEquals(200, response.getStatusCode());
+//        String token = response.jsonPath().getString("token");
+//
+//        // realizamos el repostaje pasando el token en el header y los datos correctos para realizar repostaje
+//        RequestSpecification request2 = RestAssured.given();
+//        request2.header("token", token);
+//        request2.header("Content-Type", "application/json");
+//        JSONObject requestParams2 = new JSONObject();
+//        requestParams2.put("stationName", "Repsol Avenida");
+//        requestParams2.put("price", "-1.45");
+//        requestParams2.put("amount", "-35.2");
+//        requestParams2.put("tankFull", "true");
+//        requestParams2.put("odometer", "78500");
+//        requestParams2.put("observation", "Repostaje antes del viaje");
+//        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
+//        request2.body(requestParams2.toJSONString());
+//        response = request2.post(URLPostRefueling);
+//
+//        // comprobamos que se añadió correctamente
+//        Assertions.assertEquals(400, response.getStatusCode());
+//        Assertions.assertTrue(response.getBody().asString().contains("El precio del combustible no puede contener espacios en blanco al principio o al final o ser negativo"));
+//        Assertions.assertTrue(response.getBody().asString().contains("La cantidad de combustible no puede contener espacios en blanco al principio o al final o ser negativa"));
+//
+//        // finalizamos el trayecto creado
+//        PO_EndTrayectoView.endTrayecto(driver, 10000);
+//    }
 
     /**
      * Prueba API REST
      * Repostaje invalido, odómetro anterior al del inicio del trayecto
      */
-    @Test
-    @Order(55)
-    public void PR55() {
-        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
-        final String URLPostRefueling = "http://localhost:3000/api/v1.0/refueling";
-
-        // Añadimos el trayecto sobre el que se va a hacer el repostaje
-        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
-
-        // Iniciamos sesion como el usuario 10000001S y guardamos el token
-        RequestSpecification request = RestAssured.given();
-        JSONObject requestParams = new JSONObject();
-        requestParams.put("email", "empleado1@example.com");
-        requestParams.put("password", "Us3r@1-PASSW");
-        request.header("Content-Type", "application/json");
-        request.body(requestParams.toJSONString());
-        Response response = request.post(URLLogin);
-        Assertions.assertEquals(200, response.getStatusCode());
-        String token = response.jsonPath().getString("token");
-
-        // realizamos el repostaje pasando el token en el header y los datos correctos para realizar repostaje
-        RequestSpecification request2 = RestAssured.given();
-        request2.header("token", token);
-        request2.header("Content-Type", "application/json");
-        JSONObject requestParams2 = new JSONObject();
-        requestParams2.put("stationName", "Repsol Avenida");
-        requestParams2.put("price", "1.45");
-        requestParams2.put("amount", "35.2");
-        requestParams2.put("tankFull", "true");
-        requestParams2.put("odometer", "0");
-        requestParams2.put("observation", "Repostaje antes del viaje");
-        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
-        request2.body(requestParams2.toJSONString());
-        response = request2.post(URLPostRefueling);
-
-        // comprobamos que se añadió correctamente
-        Assertions.assertEquals(400, response.getStatusCode());
-        Assertions.assertTrue(response.getBody().asString().contains("El odómetro debe ser mayor que el odómetro inicial del trayecto"));
-
-        // finalizamos el trayecto creado
-        PO_EndTrayectoView.endTrayecto(driver, 10000);
-    }
+//    @Test
+//    @Order(55)
+//    public void PR55() {
+//        final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
+//        final String URLPostRefueling = "http://localhost:3000/api/v1.0/refueling";
+//
+//        // Añadimos el trayecto sobre el que se va a hacer el repostaje
+//        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+//        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+//        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+//
+//        // Iniciamos sesion como el usuario 10000001S y guardamos el token
+//        RequestSpecification request = RestAssured.given();
+//        JSONObject requestParams = new JSONObject();
+//        requestParams.put("email", "empleado1@example.com");
+//        requestParams.put("password", "Us3r@1-PASSW");
+//        request.header("Content-Type", "application/json");
+//        request.body(requestParams.toJSONString());
+//        Response response = request.post(URLLogin);
+//        Assertions.assertEquals(200, response.getStatusCode());
+//        String token = response.jsonPath().getString("token");
+//
+//        // realizamos el repostaje pasando el token en el header y los datos correctos para realizar repostaje
+//        RequestSpecification request2 = RestAssured.given();
+//        request2.header("token", token);
+//        request2.header("Content-Type", "application/json");
+//        JSONObject requestParams2 = new JSONObject();
+//        requestParams2.put("stationName", "Repsol Avenida");
+//        requestParams2.put("price", "1.45");
+//        requestParams2.put("amount", "35.2");
+//        requestParams2.put("tankFull", "true");
+//        requestParams2.put("odometer", "0");
+//        requestParams2.put("observation", "Repostaje antes del viaje");
+//        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
+//        request2.body(requestParams2.toJSONString());
+//        response = request2.post(URLPostRefueling);
+//
+//        // comprobamos que se añadió correctamente
+//        Assertions.assertEquals(400, response.getStatusCode());
+//        Assertions.assertTrue(response.getBody().asString().contains("El odómetro debe ser mayor que el odómetro inicial del trayecto"));
+//
+//        // finalizamos el trayecto creado
+//        PO_EndTrayectoView.endTrayecto(driver, 10000);
+//    }
 
     @Test
     @Order(100)

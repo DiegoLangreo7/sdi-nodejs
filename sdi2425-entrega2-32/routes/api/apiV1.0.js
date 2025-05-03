@@ -74,7 +74,7 @@ module.exports = function(app, usersRepository, vehiclesRepository, trayectosRep
             const hasUserTrip = await trayectosRepository.findOne({ userId: user._id, active: true });
             if (hasUserTrip) return res.status(409).json({ message: 'Ya tienes un trayecto activo' });
 
-            const vehicle = await vehiclesRepository.findOne({ plate });
+            const vehicle = await vehiclesRepository.findVehicleByPlate(plate);
             const hasVehTrip = await trayectosRepository.findOne({ vehicleId: vehicle._id, active: true });
             if (hasVehTrip) return res.status(409).json({ message: 'Vehículo ya en trayecto activo' });
 

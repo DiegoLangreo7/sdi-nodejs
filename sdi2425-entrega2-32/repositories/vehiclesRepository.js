@@ -19,7 +19,8 @@ module.exports = {
             // 2) Vehículos de prueba a insertar en 'flotas.vehicles'
             const seedVehicles = [
                 { plate: "CCC123", vin: "VIN444444", brand: "Toyota", model: "Corolla", fuelType: "Gasolina" },
-                { plate: "ABC123", vin: "VIN123456", brand: "Toyota", model: "Corolla", fuelType: "Gasolina" }
+                { plate: "ABC123", vin: "VIN123456", brand: "Toyota", model: "Corolla", fuelType: "Gasolina" },
+                { plate: "XXX777", vin: "VIN234567", brand: "Toyota", model: "Corolla", fuelType: "Gasolina" }
             ];
 
             for (const veh of seedVehicles) {
