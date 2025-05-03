@@ -1,12 +1,16 @@
 package com.uniovi.sdi2425entrega2test.n;
 
+import com.uniovi.sdi2425entrega2test.n.pageobjects.*;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import org.json.simple.JSONObject;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
+
+import java.util.List;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class Sdi2425Entrega2TestApplicationTests {
@@ -118,6 +122,95 @@ class Sdi2425Entrega2TestApplicationTests {
         final String RestAssuredURL = "http://localhost:8081/api/v1.0/songs";
         Response response = RestAssured.get(RestAssuredURL);
         Assertions.assertEquals(403, response.getStatusCode());
+    }
+
+
+
+    /**
+     * [Prueba25]
+     * Añade un trayecto al usuario 21111115A con el coche XYZ789 y posetiormente comprueba que le envia a la pagina de listado de trayectos personal.
+     */
+    @Test
+    @Order(25)
+    void Prueba25() {
+
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+
+        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+
+        String checkText =  "Mis Trayectos";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
+
+        //Se termina el trayecto
+        PO_EndTrayectoView.endTrayecto(driver, 300);
+
+
+
+
+    }
+
+    /**
+     * [Prueba26]
+     * Añade un trayecto al usuario 21111115A con el coche XYZ789 y posetiormente comprueba que le envia a la pagina de listado de trayectos personal,
+     * seguido intenta añadir otro trayecto al usuario con un coche libre ABC987, comprueba que le renvia a la pagina de crear trayecto.
+     */
+    @Test
+    @Order(26)
+    void Prueba26() {
+
+
+        //Usuario con un trayecto asicgnado
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "21111115A", "3Mpl34D0");
+
+        //Se añade un trayecto al usuario
+        PO_AddTrayectoView.addTrayecto(driver, "XYZ789");
+        //Vehiculo sin un trayecto asignado
+        PO_AddTrayectoView.addTrayecto(driver, "8877GFD");
+
+        String checkText =  "Registrar inicio de trayecto";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
+
+        //Se termina el trayecto
+        PO_EndTrayectoView.endTrayecto(driver, 300);
+
+    }
+
+    /**
+     * [Prueba27]
+     * Se crea un trayecto para el usuario 21111115A y el coche XYZ789, se ciearra sesion y se inicia con 32222225B, se intenta añadir un trayecto con el coche XYZ789
+     * que esta ocupado , se comprueba que lo redirige de nuevo a la pagina de creacion.
+     */
+    @Test
+    @Order(27)
+    void Prueba27() {
+
+
+        //Usuario con un trayecto asicgnado
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+
+        //Se añade un trayecto al usuario
+        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        //Vehiculo sin un trayecto asignado
+
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "32222225B", "3Mpl34D0");
+
+        PO_AddTrayectoView.addTrayecto(driver, "XYZ789");
+
+        String checkText =  "Registrar inicio de trayecto";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
+
+        //Se termina el trayecto del primer usuario
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "21111115A", "3Mpl34D0");
+        PO_EndTrayectoView.endTrayecto(driver, 300);
+
     }
 
     @Test
