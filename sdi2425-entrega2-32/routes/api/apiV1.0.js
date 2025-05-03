@@ -127,19 +127,6 @@ module.exports = function(app, usersRepository, vehiclesRepository, trayectosRep
     });
 
     // --- S6: Realizar un repostaje de un usuario autenticado ---
-    /*
-    Json de ejemplo:
-    {
-      "stationName": "Repsol Avenida",
-      "price": "1.45",
-      "amount": "35.2",
-      "tankFull": "true",
-      "odometer": "78500",
-      "observation": "Repostaje antes del viaje",
-      "vehicleId": "663385f8e4b92dbf3c2b183a",
-      "dni": "10000001S"
-    }
-     */
     app.post("/api/v1.0/refueling", async function (req, res) {
         try {
             let refueling = {
