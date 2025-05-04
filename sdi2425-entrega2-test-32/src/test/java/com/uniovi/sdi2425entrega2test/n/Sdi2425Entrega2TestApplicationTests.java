@@ -27,6 +27,7 @@ class Sdi2425Entrega2TestApplicationTests {
                     .getPath();
     static WebDriver driver = getDriver(PathFirefox, Geckodriver);
     static String URL = "http://localhost:3000";
+    static String URL_API = URL + "/apiclient/client.html";
 
     public static WebDriver getDriver(String PathFirefox, String Geckodriver) {
         System.setProperty("webdriver.firefox.bin", PathFirefox);
@@ -1438,5 +1439,66 @@ class Sdi2425Entrega2TestApplicationTests {
         String state   = activeResp.jsonPath().getString("state");
         Assertions.assertFalse(active, "active debe ser false tras finalizar");
         Assertions.assertEquals("No hay trayectos activos", state);
+    }
+
+    /**
+     * Prueba Cliente ligero JQuery/Ajax
+     * [PR57]
+     * Inicio de sesión con datos válidos.
+     */
+    @Test
+    @Order(57)
+    public void PR57() {
+        // vamos a la URL del API
+        driver.navigate().to(URL_API);
+        PO_PrivateView.checkClick(driver, "//*[@id='btn-login']", 0);
+
+        SeleniumUtils.waitSeconds(driver, 2);
+
+        // Iniciamos sesión con el usuario 10000001S
+        PO_LoginView.fillLoginFormEmail(driver, "empleado1@example.com", "Us3r@1-PASSW");
+
+        SeleniumUtils.waitSeconds(driver, 2);
+
+        // Comprobamos que se inició sesión correctamente
+        SeleniumUtils.textIsPresentOnPage(driver, "Matrícula");
+    }
+
+    /**
+     * Prueba Cliente ligero JQuery/Ajax
+     * [PR58]
+     * Inicio de sesión con datos inválidos, email existente pero contraseña incorrecta.
+     */
+    @Test
+    @Order(58)
+    public void PR58() {
+        // vamos a la URL del API
+        driver.navigate().to(URL_API);
+        PO_PrivateView.checkClick(driver, "//*[@id='btn-login']", 0);
+
+        // Iniciamos sesión con el usuario 10000001S
+        PO_LoginView.fillLoginFormEmail(driver, "empleado1@example.com", "PASSW");
+
+        // Comprobamos que seguimos en la vista de login
+        SeleniumUtils.textIsPresentOnPage(driver, "Correo electrónico");
+    }
+
+    /**
+     * Prueba Cliente ligero JQuery/Ajax
+     * [PR58]
+     * Inicio de sesión con datos inválidos, email existente pero contraseña vacía.
+     */
+    @Test
+    @Order(59)
+    public void PR59() {
+        // vamos a la URL del API
+        driver.navigate().to(URL_API);
+        PO_PrivateView.checkClick(driver, "//*[@id='btn-login']", 0);
+
+        // Iniciamos sesión con el usuario 10000001S
+        PO_LoginView.fillLoginFormEmail(driver, "empleado1@example.com", "");
+
+        // Comprobamos que seguimos en la vista de login
+        SeleniumUtils.textIsPresentOnPage(driver, "Correo electrónico");
     }
 }

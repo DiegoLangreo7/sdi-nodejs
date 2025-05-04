@@ -19,6 +19,21 @@ public class PO_LoginView extends PO_NavView {
 		By boton = By.className("btn");
 		driver.findElement(boton).click();
 	}
+
+	static public void fillLoginFormEmail(WebDriver driver, String emailp, String passwordp) {
+		WebElement dni = driver.findElement(By.name("email"));
+		dni.click();
+		dni.clear();
+		dni.sendKeys(emailp);
+		WebElement password = driver.findElement(By.name("password"));
+		password.click();
+		password.clear();
+		password.sendKeys(passwordp);
+		//Pulsar el boton de Alta.
+		By boton = By.className("btn-primary");
+		driver.findElement(boton).click();
+	}
+
 	static public void login(WebDriver driver,String user, String password, String checkText) {
 		clickOption(driver, "login", "class", "btn btn-primary");
 		fillLoginForm(driver, user, password);
