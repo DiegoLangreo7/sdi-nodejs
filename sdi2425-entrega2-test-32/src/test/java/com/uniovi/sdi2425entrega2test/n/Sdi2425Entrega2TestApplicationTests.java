@@ -15,15 +15,16 @@ import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class Sdi2425Entrega2TestApplicationTests {
 
     static String PathFirefox = "C:\\Program Files\\Mozilla Firefox\\firefox.exe";
-    static String Geckodriver = Sdi2425Entrega2TestApplicationTests.class
-            .getClassLoader()
-            .getResource("drivers/geckodriver-v0.30.0-win64.exe")
-            .getPath();
+    static String Geckodriver = Objects.requireNonNull(Sdi2425Entrega2TestApplicationTests.class
+                    .getClassLoader()
+                    .getResource("drivers/geckodriver-v0.30.0-win64.exe"))
+                    .getPath();
     static WebDriver driver = getDriver(PathFirefox, Geckodriver);
     static String URL = "http://localhost:3000";
 
@@ -118,7 +119,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
-        // Click en cerrar sesión
+        // Clic en cerrar sesión
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
 
         // Verificar mensaje de confirmación de cierre
@@ -261,7 +262,7 @@ class Sdi2425Entrega2TestApplicationTests {
         // Comprobamos que estamos en la vista de listado
         SeleniumUtils.textIsPresentOnPage(driver, "Listado de Usuarios");
 
-        // Comprobamos que estan los usuarios
+        // Comprobamos que están los usuarios
         SeleniumUtils.textIsPresentOnPage(driver, "12345678Z");
         SeleniumUtils.textIsPresentOnPage(driver, "10000001S");
         SeleniumUtils.textIsPresentOnPage(driver, "10000002S");
@@ -349,12 +350,10 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "Editar Usuario");
     }
 
-
-
     /**
      * [Prueba24]
-     * Se usan los 40 trayectos añadidos a la base de datos para la prueba , estos estaban añadidos al usuario 10000004S,revisando todas las paginas
-     * comprobando que todos los trayectos asignados a Empleado4 Apellido4, por ultimo se suman , sinedo el total 50.
+     * Se usan los 40 trayectos añadidos a la base de datos para la prueba, estos estaban añadidos al usuario 10000004S,revisando todas las páginas
+     * comprobando que todos los trayectos asignados a Empleado4 Apellido4, por último se suman, siendo el total 50.
      */
     @Test
     @Order(24)
@@ -363,9 +362,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000004S", "Us3r@4-PASSW");
 
-
         SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
-
 
         String conductor =  "Empleado4 Apellido4";
         List<WebElement> result1  = PO_View.checkElementBy(driver, "text", conductor);
@@ -375,18 +372,12 @@ class Sdi2425Entrega2TestApplicationTests {
             size  += PO_View.checkElementBy(driver, "text", conductor).size();
         }
 
-
         Assertions.assertEquals(50, size);
-
-
-
     }
-
-
 
     /**
      * [Prueba25]
-     * Añade un trayecto al usuario 10000001S con el coche CCC123 y posetiormente comprueba que le envia a la pagina de listado de trayectos personal.
+     * Añade un trayecto al usuario 10000001S con el coche CCC123 y posteriormente comprueba que le envía a la página de listado de trayectos personal.
      */
     @Test
     @Order(25)
@@ -397,31 +388,23 @@ class Sdi2425Entrega2TestApplicationTests {
 
         PO_AddTrayectoView.addTrayecto(driver, "CCC123");
 
-
         SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
-
 
         PO_EndTrayectoView.endTrayecto(driver, 50);
 
         SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
 
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
-
-
-
     }
 
     /**
      * [Prueba26]
-     * Añade un trayecto al usuario 10000001S con el coche CCC123 y posetiormente comprueba que le envia a la pagina de listado de trayectos personal,
-     * seguido intenta añadir otro trayecto al usuario con un coche libre ABC123, comprueba que le renvia a la pagina de crear trayecto.
+     * Añade un trayecto al usuario 10000001S con el coche CCC123 y posteriormente comprueba que le envía a la página de listado de trayectos personal,
+     * seguido intenta añadir otro trayecto al usuario con un coche libre ABC123, comprueba que le reenvía a la pàgina de crear trayecto.
      */
     @Test
     @Order(26)
     void PR26() {
-
-
-
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
@@ -438,20 +421,16 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
 
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
-
     }
 
     /**
      * [Prueba27]
-     * Se crea un trayecto para el usuario 10000001S y el coche CCC123, se ciearra sesion y se inicia con 10000002S, se intenta añadir un trayecto con el coche CCC123
-     * que esta ocupado , se comprueba que lo redirige de nuevo a la pagina de creacion.
+     * Se crea un trayecto para el usuario 10000001S y el coche CCC123, se cierra sesión y se inicia con 10000002S, se intenta añadir un trayecto con el coche CCC123
+     * que está ocupado, se comprueba que lo redirige de nuevo a la página de creación.
      */
     @Test
     @Order(27)
     void PR27() {
-
-
-
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
         PO_AddTrayectoView.addTrayecto(driver, "CCC123");
@@ -472,20 +451,16 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
 
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
-
     }
 
     /**
      * [Prueba33]
-     * Se añade trayecto al usuasrio 10000001S y el vehiculo CCC123 , se termina con un valor de odometro valido y se comprueba
-     * que se muestra la vista del historial de trayectos del vehiculo
+     * Se añade trayecto al usuario 10000001S y el vehículo CCC123, se termina con un valor de odómetro válido y se comprueba
+     * que se muestra la vista del historial de trayectos del vehículo
      */
     @Test
     @Order(28)
     void PR28() {
-
-
-
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
@@ -500,19 +475,14 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
 
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
-
-
     }
     /**
      * [Prueba34]
-     * Se añade trayecto al usuasrio 10000001S y el vehiculo CCC123 , se termina con un valor de odometro invalido, se comprueba que se muestra nuevamente la vista de terminar trayecto.
+     * Se añade trayecto al usuario 10000001S y el Vehículo CCC123, se termina con un valor de odómetro inválido, se comprueba que se muestra nuevamente la vista de terminar trayecto.
      */
     @Test
     @Order(29)
     void PR29() {
-
-
-
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
@@ -522,29 +492,26 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
 
         //Se termina el trayecto
-        PO_EndTrayectoView.endTrayecto(driver, 0); //Valor invalido , ya que el ultimo trayecto el odometro es de 150 por lo que tiene que ser mayor
+        PO_EndTrayectoView.endTrayecto(driver, 0); //Valor inválido, ya que el último trayecto el odómetro es de 150 por lo que tiene que ser mayor
 
         SeleniumUtils.textIsPresentOnPage(driver, "Finalizar Trayecto");
 
         PO_PrivateView.checkClick(driver, "//*[@id='tripDropDown']", 0);
         PO_PrivateView.checkClick(driver, "//a[@class='dropdown-item' and normalize-space(text())='Listado de Trayectos']", 0);
 
-        PO_EndTrayectoView.endTrayecto(driver, 250); //Fianlizarlo correctamente
+        PO_EndTrayectoView.endTrayecto(driver, 250); //Finalizarlo correctamente
         SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
 
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
-
     }
+
     /**
      * [Prueba35]
-     * Se añade trayecto al usuasrio 10000001S y el vehiculo CCC123 , se termina con un valor de odometro invalido, se comprueba que se muestra nuevamente la vista de terminar trayecto.
+     * Se añade trayecto al usuario 10000001S y el Vehículo CCC123, se termina con un valor de odómetro inválido, se comprueba que se muestra nuevamente la vista de terminar trayecto.
      */
     @Test
     @Order(30)
     void PR30() {
-
-
-
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
@@ -554,52 +521,47 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
 
         //Se termina el trayecto
-        PO_EndTrayectoView.endTrayecto(driver, -5); //Valor invalido , ya que es negativo
+        PO_EndTrayectoView.endTrayecto(driver, -5); //Valor inválido, ya que es negativo
 
         SeleniumUtils.textIsPresentOnPage(driver, "Finalizar Trayecto");
 
         PO_PrivateView.checkClick(driver, "//*[@id='tripDropDown']", 0);
         PO_PrivateView.checkClick(driver, "//a[@class='dropdown-item' and normalize-space(text())='Listado de Trayectos']", 0);
 
-        PO_EndTrayectoView.endTrayecto(driver, 300); //Fianlizarlo correctamente
+        PO_EndTrayectoView.endTrayecto(driver, 300); //Finalizarlo correctamente
         SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
 
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
-
     }
+
     /**
      * [Prueba36]
-     * Se incia sesión con un ususario sin trayectos y se accede a la vista de terminar, se comprueba que se muestra un texto que indica que no hay trayectos
+     * Se inicia sesión con un usuario sin trayectos y se accede a la vista de terminar, se comprueba que se muestra un texto que indica que no hay trayectos
      */
     @Test
     @Order(31)
     void PR31() {
-
-        //Inicio de sesion con usuario que no tiene asignado ningun viaje
+        //Inicio de sesión con usuario que no tiene asignado ningún viaje
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
         PO_EndTrayectoView.endTrayectoWithNoTrayecto(driver);
 
-        //Si no tiene ningun trayecto activo se mostrara el siguiente mensaje.
+        //Si no tiene ningún trayecto activo se mostrará el siguiente mensaje.
         String checkText = "No hay ningún trayecto activo en este momento.";
         SeleniumUtils.textIsPresentOnPage(driver, "No hay ningún trayecto activo en este momento.");
 
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
-
-
     }
-
 
     /**
      * [Prueba32]
-     * Se añade un trayecto al usuario 10000008S y el vehiculo KKK999, por ultimo accedemos al listado de vehiculos y comprobamos que efectivamente se
-     * añadio correctamente al Empleado8 Apellido8.
+     * Se añade un trayecto al usuario 10000008S y el vehículo KKK999, por último accedemos al listado de vehículos y comprobamos que efectivamente 
+     * se ha añadido correctamente al Empleado8 Apellido8.
      */
     @Test
     @Order(32)
     void PR32() {
-
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000008S", "Us3r@8-PASSW");
         PO_AddTrayectoView.addTrayecto(driver, "KKK999");
@@ -610,22 +572,15 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_PrivateView.checkClick(driver, "//*[@id='tripDropDown']", 0);
         PO_PrivateView.checkClick(driver, "//a[@class='dropdown-item' and normalize-space(text())='Listado de Vehículos']", 0);
 
-
-
-
         SeleniumUtils.textIsPresentOnPage(driver, "Listado de Vehículos");
 
-
-        String matricula =  "KKK999";
-        List<WebElement> result = PO_View.checkElementBy(driver, "text", matricula);
+        String matrícula =  "KKK999";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", matrícula);
         result.get(0).click();
-
 
         SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
 
-
-
-        //Comprueba que el trayecto que se añadio esta contenido
+        //Comprueba que el trayecto que se ha añadido está contenido
         String conductor =  "Empleado8 Apellido8";
         result = PO_View.checkElementBy(driver, "text", conductor);
         Assertions.assertEquals(1, result.size());
@@ -681,7 +636,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_PrivateView.checkClick(driver, "//*[@id='logDropDown']", 0);
         PO_PrivateView.checkClick(driver, "//a[@href='/logs/get']", 0);
 
-        // Comprobar que están presentes logs de tipo ALTA, LOGIN_EXITO, LOGIN_FALLO, LOGOUT
+        // Comprobar que están presentes logs de tipo ALTA, LOGIN-EX, LOGIN-ERR, LOGOUT
         SeleniumUtils.textIsPresentOnPage(driver, "ALTA");
         SeleniumUtils.textIsPresentOnPage(driver, "LOGIN-EX");
         SeleniumUtils.textIsPresentOnPage(driver, "LOGIN-ERR");
@@ -744,7 +699,7 @@ class Sdi2425Entrega2TestApplicationTests {
     @Test
     @Order(37)
     public void PR37() {
-        // iniciamos sesion con usuario 10000001S y le creamos un trayecto con el coche DDD456
+        // iniciamos sesión con usuario 10000001S y le creamos un trayecto con el coche DDD456
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
 
@@ -754,7 +709,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
         PO_PrivateView.checkClick(driver, "//*[@id=\"mynavbar\"]/ul[1]/li[1]/div/a[1]", 0);
 
-        // Rellenar formulario y ver que sale a lista de repostajes del vehiculo
+        // Rellenar formulario y ver que sale a lista de repostajes del vehículo
         PO_AddRefuelingView.fillForm(driver, "Station", 20.0, 20, true, 10000, "");
         String checkText =  "Los repostajes para esa matrícula son:";
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
@@ -786,8 +741,8 @@ class Sdi2425Entrega2TestApplicationTests {
         Assertions.assertEquals(checkText, result.get(0).getText());
     }
 
-    /*
-     * Realizar un repostaje inválido, nombre de la estación, precio, cantidad y odómetro vacios
+    /**
+     * Realizar un repostaje inválido, nombre de la estación, precio, cantidad y odómetro vacíos
      */
     @Test
     @Order(39)
@@ -879,8 +834,8 @@ class Sdi2425Entrega2TestApplicationTests {
     }
 
     /**
-     * Mostrar el listado de repostajes y comprobar que se muestran todos los realizados por el vehiculo con matrícula seleccionada.
-     * Vehiculo: DDD456, repostaje con nombre de estacion "Station"
+     * Mostrar el listado de repostajes y comprobar que se muestran todos los realizados por el Vehículo con matrícula seleccionada.
+     * Vehículo: DDD456, repostaje con nombre de estación "Station"
      */
     @Test
     @Order(42)
@@ -894,12 +849,12 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
         PO_PrivateView.checkClick(driver, "//*[@id=\"mynavbar\"]/ul[1]/li[1]/div/a[2]", 0);
 
-        // Comprobar que nos encontramos en la vista de listado de matriculas
+        // Comprobar que nos encontramos en la vista de listado de matrículas
         String checkText = "Seleccione una matrícula para ver su historial de repostajes:";
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
 
-        // Seleccionamos la matricula del coche
+        // Seleccionamos la matrícula del coche
         PO_PrivateView.checkClick(driver, "//*[@id=\"plateTable\"]/tbody/tr[5]/td[2]/a", 0);
 
         // Comprobar que nos encontramos en la vista de listado de repostajes
@@ -959,7 +914,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
         JSONObject body = new JSONObject();
         body.put("email",    "empleado1@example.com");
-        body.put("password", "ContrasenaEquivocada");
+        body.put("password", "ContraseñaEquivocada");
 
         Response resp = RestAssured.given()
                 .contentType("application/json")
@@ -1015,7 +970,6 @@ class Sdi2425Entrega2TestApplicationTests {
                 respB.jsonPath().getString("message"));
 
     }
-
 
     /**
      * [PR47]
@@ -1142,7 +1096,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
         List<Map<String, Object>> trips = tripsResp.jsonPath().getList("$");
 
-        // Para este punto de los test el vehiculo  CCC123 tendra un historial de 17 trayectos
+        // Para este punto de los test el Vehículo  CCC123 tendrá un historial de 17 trayectos
         Assertions.assertEquals(
                 17,
                 trips.size(),
@@ -1211,7 +1165,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
         PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
-        // Iniciamos sesion como el usuario 10000001S y guardamos el token
+        // Iniciamos sesión como el usuario 10000001S y guardamos el token
         RequestSpecification request = RestAssured.given();
         JSONObject requestParams = new JSONObject();
         requestParams.put("email", "empleado6@example.com");
@@ -1246,7 +1200,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * Prueba API REST
-     * Repostaje invalido, no hay trayecto activo
+     * Repostaje inválido, no hay trayecto activo
      */
     @Test
     @Order(52)
@@ -1254,7 +1208,7 @@ class Sdi2425Entrega2TestApplicationTests {
         final String URLLogin = "http://localhost:3000/api/v1.0/users/login";
         final String URLPostRefueling = "http://localhost:3000/api/v1.0/refueling";
 
-        // Iniciamos sesion como el usuario 12345678Z y guardamos el token
+        // Iniciamos sesión como el usuario 12345678Z y guardamos el token
         RequestSpecification request = RestAssured.given();
         JSONObject requestParams = new JSONObject();
         requestParams.put("email", "admin@example.com");
@@ -1287,7 +1241,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * Prueba API REST
-     * Repostaje invalido, nombre de la estación vacío, precio vacío, cantidad vacía, odómetro vacío
+     * Repostaje inválido, nombre de la estación vacío, precio vacío, cantidad vacía, odómetro vacío
      */
     @Test
     @Order(53)
@@ -1300,7 +1254,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
         PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
-        // Iniciamos sesion como el usuario 10000001S y guardamos el token
+        // Iniciamos sesión como el usuario 10000001S y guardamos el token
         RequestSpecification request = RestAssured.given();
         JSONObject requestParams = new JSONObject();
         requestParams.put("email", "empleado6@example.com");
@@ -1331,7 +1285,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * Prueba API REST
-     * Repostaje invalido, precio y cantidad negativos
+     * Repostaje inválido, precio y cantidad negativos
      */
     @Test
     @Order(54)
@@ -1344,7 +1298,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
         PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
-        // Iniciamos sesion como el usuario 10000001S y guardamos el token
+        // Iniciamos sesión como el usuario 10000001S y guardamos el token
         RequestSpecification request = RestAssured.given();
         JSONObject requestParams = new JSONObject();
         requestParams.put("email", "empleado6@example.com");
@@ -1381,7 +1335,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * Prueba API REST
-     * Repostaje invalido, odómetro anterior al del inicio del trayecto
+     * Repostaje inválido, odómetro anterior al del inicio del trayecto
      */
     @Test
     @Order(55)
@@ -1394,7 +1348,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
         PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
-        // Iniciamos sesion como el usuario 10000001S y guardamos el token
+        // Iniciamos sesión como el usuario 10000001S y guardamos el token
         RequestSpecification request = RestAssured.given();
         JSONObject requestParams = new JSONObject();
         requestParams.put("email", "empleado6@example.com");
@@ -1485,7 +1439,4 @@ class Sdi2425Entrega2TestApplicationTests {
         Assertions.assertFalse(active, "active debe ser false tras finalizar");
         Assertions.assertEquals("No hay trayectos activos", state);
     }
-
-
-
 }
