@@ -1813,8 +1813,6 @@ class Sdi2425Entrega2TestApplicationTests {
         // Iniciamos sesión con el usuario 10000001S
         PO_LoginView.inicioSesionClientRest(driver, "empleado1@example.com", "PASSW");
 
-        SeleniumUtils.waitSeconds(driver, 3);
-
         // Comprobamos que seguimos en la vista de login
         SeleniumUtils.textIsPresentOnPage(driver, "Correo electrónico");
     }
@@ -1858,7 +1856,7 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "Matrícula");
 
         // Comprobamos que las matrículas de los vehiculos semilla están (ninguno tiene trayecto activo)
-        String[] expectedPlates = { "CCC123", "HHH098", "KKK999", "ABC123", "DDD456" };
+        String[] expectedPlates = { "1234CCC", "0987HHH", "9999KKK", "1234ABC", "4567DDD" };
 
         for (String expected : expectedPlates) {
             SeleniumUtils.textIsPresentOnPage(driver, expected);
@@ -1884,13 +1882,13 @@ class Sdi2425Entrega2TestApplicationTests {
         // Comprobamos que seguimos en la vista de listado de vehiculos
         SeleniumUtils.textIsPresentOnPage(driver, "Matrícula");
 
-        // hacemos clic en iniciar trayecto del vehículo DDD456
+        // hacemos clic en iniciar trayecto del vehículo 1234CCC
         PO_PrivateView.checkClick(driver, "//*[@id='vehicles-body']/tr[5]/td[3]/button[1]", 0);
 
         // rellenamos el formulario
         PO_AddTrayectoView.addTrayectoClienteRest(driver, "100", "Trayecto cliente rest");
 
-        // Comprobamos que se muestra la vista de trayectos para el vehículo DDD456 y que tiene un trayecto activo (aparece '—' en fin de trayecto)
+        // Comprobamos que se muestra la vista de trayectos para el vehículo 1234CCC y que tiene un trayecto activo (aparece '—' en fin de trayecto)
         SeleniumUtils.textIsPresentOnPage(driver, "Inicio");
         SeleniumUtils.textIsPresentOnPage(driver, "—");
     }
