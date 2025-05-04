@@ -7,7 +7,6 @@ module.exports = {
     init: async function(app, dbClient) {
         this.app = app;
         this.dbClient = dbClient;
-        await this.dbClient.connect();
 
         const database = this.dbClient.db(this.database);
         const refuelingCollection = database.collection(this.collectionName);

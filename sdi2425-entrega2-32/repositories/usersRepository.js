@@ -10,14 +10,13 @@ module.exports = {
     collectionName: "users",
 
     /**
-     * Initializes the repository by connecting to the database and seeding admin and test users if not present.
+     * Initializes the repository by seeding admin and test users if not present.
      * @param {Object} app - The Express application instance.
      * @param {Object} dbClient - The MongoDB client instance.
      */
     init: async function (app, dbClient) {
         this.dbClient = dbClient;
         this.app = app;
-        await this.dbClient.connect();
 
         const database = this.dbClient.db(this.database);
         const usersCollection = database.collection(this.collectionName);
@@ -68,12 +67,6 @@ module.exports = {
         }
     },
 
-    /**
-     * Finds a single user matching the specified filter.
-     * @param {Object} filter - MongoDB query filter.
-     * @param {Object} [options={}] - Additional query options.
-     * @returns {Promise<Object|null>} Found user document or null.
-     */
     findUser: async function (filter, options = {}) {
         try {
             const database = this.dbClient.db(this.database);
@@ -84,11 +77,6 @@ module.exports = {
         }
     },
 
-    /**
-     * Inserts a new user document into the collection.
-     * @param {Object} user - The user object to insert.
-     * @returns {Promise<string>} The inserted document's ID.
-     */
     insertUser: async function (user) {
         try {
             const database = this.dbClient.db(this.database);
@@ -100,12 +88,6 @@ module.exports = {
         }
     },
 
-    /**
-     * Updates a user document that matches the given filter.
-     * @param {Object} filter - MongoDB filter to locate the user.
-     * @param {Object} updateDoc - Fields to update.
-     * @returns {Promise<void>}
-     */
     update: async function (filter, updateDoc) {
         try {
             const database = this.dbClient.db(this.database);
@@ -116,11 +98,6 @@ module.exports = {
         }
     },
 
-    /**
-     * Deletes a user document that matches the given filter.
-     * @param {Object} filter - MongoDB filter to locate the user.
-     * @returns {Promise<void>}
-     */
     delete: async function (filter) {
         try {
             const database = this.dbClient.db(this.database);
@@ -131,14 +108,6 @@ module.exports = {
         }
     },
 
-    /**
-     * Retrieves a paginated list of users matching a filter.
-     * @param {Object} [filter={}] - MongoDB filter.
-     * @param {Object} [options={}] - MongoDB find options.
-     * @param {number} [page=1] - Page number (1-based).
-     * @param {number} [limit=5] - Number of documents per page.
-     * @returns {Promise<{docs: Array, total: number}>} Paginated result.
-     */
     getPg: async function (filter = {}, options = {}, page = 1, limit = 5) {
         try {
             page = parseInt(page) || 1;

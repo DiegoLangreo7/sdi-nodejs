@@ -7,7 +7,7 @@ module.exports = {
     init: async function(app, dbClient, usersRepo, vehiclesRepo) {
         this.app = app;
         this.dbClient = dbClient;
-        await this.dbClient.connect();
+
         const db = this.dbClient.db(this.database);
         const col = db.collection(this.collectionName);
 
@@ -63,7 +63,6 @@ module.exports = {
 
     add: async function(trayecto) {
         try {
-            await this.dbClient.connect();
             const database = this.dbClient.db(this.database);
             const col = database.collection(this.collectionName);
             const result = await col.insertOne(trayecto);
@@ -75,7 +74,6 @@ module.exports = {
 
     find: async function(filter, options) {
         try {
-            await this.dbClient.connect();
             const database = this.dbClient.db(this.database);
             const col = database.collection(this.collectionName);
             return col.find(filter, options).toArray();
@@ -86,7 +84,6 @@ module.exports = {
 
     findOne: async function(filter, options) {
         try {
-            await this.dbClient.connect();
             const database = this.dbClient.db(this.database);
             const col = database.collection(this.collectionName);
             return col.findOne(filter, options);
@@ -97,7 +94,6 @@ module.exports = {
 
     update: async function(filter, updateDoc) {
         try {
-            await this.dbClient.connect();
             const database = this.dbClient.db(this.database);
             const col = database.collection(this.collectionName);
             await col.updateOne(filter, { $set: updateDoc });
@@ -108,7 +104,6 @@ module.exports = {
 
     delete: async function(filter) {
         try {
-            await this.dbClient.connect();
             const database = this.dbClient.db(this.database);
             const col = database.collection(this.collectionName);
             await col.deleteMany(filter);
@@ -122,7 +117,6 @@ module.exports = {
             page = parseInt(page) || 1;
             limit = parseInt(limit) || 4;
 
-            await this.dbClient.connect();
             const db = this.dbClient.db(this.database);
             const col = db.collection(this.collectionName);
 

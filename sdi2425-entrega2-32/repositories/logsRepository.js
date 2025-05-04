@@ -27,7 +27,6 @@ module.exports = {
      */
     insertLog: async function (log) {
         try {
-            await this.dbClient.connect();
             const database = this.dbClient.db(this.database);
             const col = database.collection(this.collectionName);
 
@@ -46,7 +45,6 @@ module.exports = {
      */
     find: async function (filter = {}) {
         try {
-            await this.dbClient.connect();
             const database = this.dbClient.db(this.database);
             const col = database.collection(this.collectionName);
 
@@ -64,7 +62,6 @@ module.exports = {
      */
     delete: async function (filter = {}) {
         try {
-            await this.dbClient.connect();
             const database = this.dbClient.db(this.database);
             const col = database.collection(this.collectionName);
 

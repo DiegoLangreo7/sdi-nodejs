@@ -65,6 +65,23 @@ app.use(function (req, res, next) {
 const connectionString = "mongodb://localhost:27017";
 const dbClient = new MongoClient(connectionString);
 
+(async () => {
+  try {
+    await dbClient.connect();
+
+    // Inicializar repositorios
+    await usersRepository.init(app, dbClient);
+    await vehiclesRepository.init(app, dbClient);
+    await trayectosRepository.init(app, dbClient, usersRepository, vehiclesRepository);
+    await refuelingRepository.init(app, dbClient);
+    await logsRepository.init(app, dbClient);
+
+  } catch (err) {
+    console.error("❌ Error al conectar con MongoDB:", err);
+    process.exit(1);
+  }
+})();
+
 // Middleware para registrar todas las peticiones
 const logPetMiddleware = require("./routes/logPetRouter");
 app.use(logPetMiddleware(logsRepository));

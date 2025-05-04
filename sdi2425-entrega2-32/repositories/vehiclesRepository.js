@@ -8,22 +8,19 @@ module.exports = {
         this.app = app;
         this.dbClient = dbClient;
 
-        // 1) Conectamos con Mongo y seleccionamos la BD 'flotas'
-        await this.dbClient.connect();
         console.log("Conectado a MongoDB (flotas)");
 
-        const db = this.dbClient.db(this.database);               // <-- usa this.database = 'flotas'
+        const db = this.dbClient.db(this.database);
         const vehiclesCol = db.collection(this.collectionName);
 
         try {
-            // 2) Vehículos de prueba a insertar en 'flotas.vehicles'
             const seedVehicles = [
                 { plate: "1234AAA", vin: "VIN12345678901234", brand: "Renault", model: "Clio",   kilometerCount: 0, fuelType: "Gasolina" },
                 { plate: "9999KKK", vin: "VIN69696969696969", brand: "Dacia",  model: "Duster",  kilometerCount: 0, fuelType: "Gasolina" },
                 { plate: "0987HHH", vin: "VIN44444444444444", brand: "Opel",   model: "Corsa",   kilometerCount: 0, fuelType: "GLP" },
                 { plate: "1234ABC", vin: "VIN12345678909876", brand: "Toyota", model: "Corolla", kilometerCount: 0, fuelType: "Gasolina" },
                 { plate: "4567DDD", vin: "VIN78901284637469", brand: "Honda",  model: "Civic",   kilometerCount: 0, fuelType: "Diésel"   },
-                { plate: "1234CCC", vin: "VIN22222222222222", brand: "Seat",   model: "Panda",  kilometerCount: 0, fuelType: "GNL" }
+                { plate: "1234CCC", vin: "VIN22222222222222", brand: "Seat",   model: "Panda",   kilometerCount: 0, fuelType: "GNL" }
             ];
 
             for (const veh of seedVehicles) {
@@ -39,7 +36,6 @@ module.exports = {
             console.error("❌ Error inicializando vehículos en flotas.vehicles:", err);
         }
     },
-
 
     insertVehicle: async function(vehicle) {
         try {
@@ -97,9 +93,9 @@ module.exports = {
             throw error;
         }
     },
+
     findOne: async function(filter, options) {
         try {
-            await this.dbClient.connect();
             const database = this.dbClient.db(this.database);
             const col = database.collection(this.collectionName);
             return col.findOne(filter, options);
@@ -112,8 +108,7 @@ module.exports = {
         try {
             const database = this.dbClient.db(this.database);
             const vehiclesCollection = database.collection(this.collectionName);
-
-            return await vehiclesCollection.findOne({plate});
+            return await vehiclesCollection.findOne({ plate });
         } catch (error) {
             console.error("❌ Error buscando vehículo por matrícula:", error);
             throw error;
@@ -124,8 +119,7 @@ module.exports = {
         try {
             const database = this.dbClient.db(this.database);
             const vehiclesCollection = database.collection(this.collectionName);
-
-            return await vehiclesCollection.findOne({vin});
+            return await vehiclesCollection.findOne({ vin });
         } catch (error) {
             console.error("❌ Error buscando vehículo por VIN:", error);
             throw error;
@@ -136,13 +130,10 @@ module.exports = {
         try {
             const db = this.dbClient.db(this.database);
             const col = db.collection(this.collectionName);
-            return await col.updateMany(
-                filter,
-                { $set: updateFields }
-            );
+            return await col.updateMany(filter, { $set: updateFields });
         } catch (error) {
             console.error("❌ Error actualizando vehículo:", error);
             throw error;
         }
     }
-}
+};
