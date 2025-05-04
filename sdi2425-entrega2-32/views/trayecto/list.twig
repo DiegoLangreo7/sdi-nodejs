@@ -51,11 +51,34 @@
     {# Paginación centrada #}
     <nav class="mt-3">
         <ul class="pagination justify-content-center">
-            {% for p in 1..totalPages %}
-                <li class="page-item {{ p == currentPage ? 'active' }}">
-                    <a class="page-link" href="/trayectos/user/list?page={{ p }}">{{ p }}</a>
-                </li>
-            {% endfor %}
+            <li class="page-item">
+                <a class="page-link" href="/trayectos/user/list?page=0">Primera</a>
+            </li>
+            <!-- Anterior (si la hay) -->
+            {% if currentPage > 1 %}
+            <li class="page-item">
+                <a class="page-link" href="/trayectos/user/list?page={{ currentPage - 1 }}">
+                    {{ currentPage - 1 }}
+                </a>
+            </li>
+            {% endif %}
+            <!-- Actual -->
+            <li class="page-item active">
+                <a class="page-link" href="/trayectos/user/list?page={{ currentPage }}">
+                    {{ currentPage }}
+                </a>
+            </li>
+            <!-- Siguiente (si la hay) -->
+            {% if currentPage < totalPages %}
+            <li class="page-item">
+                <a class="page-link" href="/trayectos/user/list?page={{ currentPage + 1 }}">
+                    {{ currentPage + 1 }}
+                </a>
+            </li>
+            {% endif %}
+            <li class="page-item">
+                <a class="page-link" href="/trayectos/user/list?page={{ totalPages }}">Última</a>
+            </li>
         </ul>
     </nav>
 {% endblock %}

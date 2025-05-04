@@ -18,11 +18,12 @@ module.exports = {
         try {
             // 2) Vehículos de prueba a insertar en 'flotas.vehicles'
             const seedVehicles = [
-                { plate: "CCC123", vin: "VIN22222222222222", brand: "Ford",   model: "Fiesta",  kilometerCount: 0, fuelType: "GNL" },
-                { plate: "HHH098", vin: "VIN44444444444444", brand: "Opel",   model: "Corsa",   kilometerCount: 0, fuelType: "GLP" },
-                { plate: "KKK999", vin: "VIN69696969696969", brand: "Dacia",  model: "Duster",  kilometerCount: 0, fuelType: "Gasolina" },
-                { plate: "ABC123", vin: "VIN12345678909876", brand: "Toyota", model: "Corolla", kilometerCount: 0, fuelType: "Gasolina" },
-                { plate: "DDD456", vin: "VIN78901284637469", brand: "Honda",  model: "Civic",   kilometerCount: 0, fuelType: "Diésel"   }
+                { plate: "1234AAA", vin: "VIN12345678901234", brand: "Renault", model: "Clio",   kilometerCount: 0, fuelType: "Gasolina" },
+                { plate: "9999KKK", vin: "VIN69696969696969", brand: "Dacia",  model: "Duster",  kilometerCount: 0, fuelType: "Gasolina" },
+                { plate: "0987HHH", vin: "VIN44444444444444", brand: "Opel",   model: "Corsa",   kilometerCount: 0, fuelType: "GLP" },
+                { plate: "1234ABC", vin: "VIN12345678909876", brand: "Toyota", model: "Corolla", kilometerCount: 0, fuelType: "Gasolina" },
+                { plate: "4567DDD", vin: "VIN78901284637469", brand: "Honda",  model: "Civic",   kilometerCount: 0, fuelType: "Diésel"   },
+                { plate: "1234CCC", vin: "VIN22222222222222", brand: "Seat",   model: "Panda",  kilometerCount: 0, fuelType: "GNL" }
             ];
 
             for (const veh of seedVehicles) {
@@ -127,18 +128,6 @@ module.exports = {
             return await vehiclesCollection.findOne({vin});
         } catch (error) {
             console.error("❌ Error buscando vehículo por VIN:", error);
-            throw error;
-        }
-    },
-
-    findVehicleById: async function (_id) {
-        try {
-            const database = this.dbClient.db(this.database);
-            const vehiclesCollection = database.collection(this.collectionName);
-
-            return await vehiclesCollection.findOne({_id});
-        } catch (error) {
-            console.error("❌ Error buscando vehículo por _id:", error);
             throw error;
         }
     },

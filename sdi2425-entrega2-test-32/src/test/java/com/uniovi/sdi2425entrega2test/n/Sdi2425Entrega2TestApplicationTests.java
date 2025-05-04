@@ -15,10 +15,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class Sdi2425Entrega2TestApplicationTests {
@@ -238,10 +235,8 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
 
         // Acceder al formulario de vehículos
-        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 1);
-        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
-
-
+        PO_PrivateView.checkClick(driver, "//*[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/add']", 0);
 
         String plate = "O2425AA";
         String vin = "VIN99999999999999";
@@ -250,6 +245,187 @@ class Sdi2425Entrega2TestApplicationTests {
         String fuel = "Gasolina";
 
         PO_AddVehicleView.fillForm(driver, plate, vin, brand, model, fuel);
+
+        // Ir a la última página de la lista de vehículos
+        WebElement lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[4]/a"));
+        lastPageLink.click();
+
+        // Esperar a que se carguen los elementos de la tabla
+        List<WebElement> vehicleLst = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr", PO_View.getTimeout());
+        Assertions.assertEquals(2, vehicleLst.size());
+
+        List<WebElement> checkboxes = driver.findElements(By.cssSelector("input[type='checkbox'][name='selectedVehicles']"));
+        checkboxes.get(checkboxes.size()-1).click();
+
+        // Borramos el vehículo para que no de colisión con las siguientes pruebas
+        WebElement deleteButton = driver.findElement(By.xpath("//*[@id=\"deleteButton\"]"));
+        deleteButton.click();
+
+        // Ir a la última página de la lista de vehículos
+        lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[1]/a"));
+        lastPageLink.click();
+        lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[4]/a"));
+        lastPageLink.click();
+
+        // Revisar que se elimino
+        vehicleLst = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr", PO_View.getTimeout());
+        Assertions.assertEquals(1, vehicleLst.size());
+    }
+
+    /**
+     * Registro de un vehículo con datos inválidos (todos los campos vacíos)
+     */
+    @Test
+    @Order(12)
+    public void PR12() {
+        // Iniciamos sesión como administrador
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Acceder al formulario de vehículos
+        PO_PrivateView.checkClick(driver, "//*[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/add']", 0);
+
+        // Rellenamos el formulario con datos vacíos
+        PO_AddVehicleView.fillForm(driver, "", "", "", "", "Gasolina");
+
+        //Volvemos y vemos que no se ha creado nada
+        PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
+        WebElement lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[4]/a"));
+        lastPageLink.click();
+        List<WebElement> vehicleList = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr",
+                PO_View.getTimeout());
+        Assertions.assertEquals(1, vehicleList.size());
+    }
+
+    /**
+     * Registro de un vehículo con datos inválidos (formato de matrícula inválido)
+     */
+    @Test
+    @Order(13)
+    public void PR13() {
+        // Iniciamos sesión como administrador
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Acceder al formulario de vehículos
+        PO_PrivateView.checkClick(driver, "//*[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/add']", 0);
+
+        // Rellenamos el formulario con la matrícula incorrecta
+        PO_AddVehicleView.fillForm(driver,"556ASDF", "76543210987654321", "Seat", "Ibiza", "Gasolina");
+
+        //Vemos el error correspondiente
+        String checkText =  "La matrícula no tiene el formato correcto.";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
+
+        //Volvemos y vemos que no se ha creado nada
+        PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
+        WebElement lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[4]/a"));
+        lastPageLink.click();
+        List<WebElement> vehicleList = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr",
+                PO_View.getTimeout());
+        Assertions.assertEquals(1, vehicleList.size());
+    }
+
+    /**
+     * Registro de un vehículo con datos inválidos (longitud de vin inválido)
+     */
+    @Test
+    @Order(14)
+    public void PR14() {
+        // Iniciamos sesión como administrador
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Acceder al formulario de vehículos
+        PO_PrivateView.checkClick(driver, "//*[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/add']", 0);
+
+        // Rellenamos el formulario con la longitud del vin incorrecta
+        PO_AddVehicleView.fillForm(driver,"5567KJT", "7654321098765432", "Seat", "Ibiza", "Gasolina");
+
+        //Vemos el error correspondiente
+        String checkText = "El VIN no tiene el formato correcto (17 carácteres).";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
+
+        //Volvemos y vemos que no se ha creado nada
+        PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
+        WebElement lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[4]/a"));
+        lastPageLink.click();
+        List<WebElement> vehicleList = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr",
+                PO_View.getTimeout());
+        Assertions.assertEquals(1, vehicleList.size());
+    }
+
+    /**
+     * Registro de un vehículo con datos inválidos (matrícula existente)
+     */
+    @Test
+    @Order(15)
+    public void PR15() {
+        // Iniciamos sesión como administrador
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Acceder al formulario de vehículos
+        PO_PrivateView.checkClick(driver, "//*[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/add']", 0);
+
+        //Rellenamos el formulario con datos inválidos
+        PO_AddVehicleView.fillForm(driver,"1234CCC", "76543210987654321", "Seat", "Ibiza", "Gasolina");
+
+        //Vemos el error correspondiente
+        String checkText = "La matrícula ya está registrada en el sistema.";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
+
+        //Volvemos y vemos que no se ha creado nada
+        PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
+
+        WebElement lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[4]/a"));
+        lastPageLink.click();
+        List<WebElement> vehicleList = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr",
+                PO_View.getTimeout());
+        Assertions.assertEquals(1, vehicleList.size());
+    }
+
+    /**
+     * Registro de un vehículo con datos válidos (vim existente)
+     */
+    @Test
+    @Order(16)
+    public void PR16() {
+        // Iniciamos sesión como administrador
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Acceder al formulario de vehículos
+        PO_PrivateView.checkClick(driver, "//*[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/add']", 0);
+
+        PO_AddVehicleView.fillForm(driver,"7890XYZ", "VIN69696969696969", "Seat", "Ibiza", "Gasolina");
+
+        //Vemos el error correspondiente
+        String checkText = "El VIN ya está registrado en el sistema.";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
+
+        //Volvemos y vemos que no se ha creado nada
+        PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
+
+        WebElement lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[4]/a"));
+        lastPageLink.click();
+        List<WebElement> vehicleList = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr",
+                PO_View.getTimeout());
+        Assertions.assertEquals(1, vehicleList.size());
     }
 
     @Test
@@ -310,6 +486,14 @@ class Sdi2425Entrega2TestApplicationTests {
         // 8. Comprobar acceso al menú de administrador
         SeleniumUtils.textIsPresentOnPage(driver, "Listado de Usuarios");
 
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
+
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/list']", 0);
+
         PO_PrivateView.checkClick(driver, "//a[@href='/employees/edit/10000001S']", 0);
 
         newName = "Empleado1";
@@ -354,6 +538,158 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "Editar Usuario");
     }
 
+    @Test
+    @Order(20)
+    void PR20() {
+        //Vamos al formulario de logueo.
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        //Rellenamos el formulario
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Primero, hacer clic en el dropdown para desplegar el menú
+        PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
+
+        // Ahora hacer clic en "Agregar vehiculo"
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
+
+        //Comprobamos que existen todos los vehículos
+        List<String> vehiclePlatesList = new ArrayList<>(Arrays.asList("1234AAA", "1234ABC", "9999KKK", "0987HHH", "4567DDD"));
+        vehiclePlatesList.forEach(plate -> {
+            List<WebElement> vehicleElements = driver.findElements(By.xpath("//tbody/tr/td[contains(text(),'" + plate + "')]"));
+            Assertions.assertFalse(vehicleElements.isEmpty(), "El vehículo " + plate + " no está en la lista");
+        });
+
+        String secondPagePlate = "1234CCC";
+        // Ir a la última página de la lista de vehículos
+        WebElement lastPageLink = driver.findElement(By.xpath("//a[@class='page-link' and contains(text(), 'Última')]"));
+        lastPageLink.click();
+
+        List<WebElement> vehicleElements = driver.findElements(By.xpath("//tbody/tr/td[contains(text(),'" + secondPagePlate + "')]"));
+        Assertions.assertFalse(vehicleElements.isEmpty(), "El vehículo " + secondPagePlate + " no está en la lista");
+    }
+
+    /**
+     * Ir a la lista de vehículos, borrar el primer vehículo y comprobamos que ya no existe dicho vehículo.
+     */
+    @Test
+    @Order(21)
+    void PR21() {
+        //Vamos al formulario de logueo.
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        //Rellenamos el formulario
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Acceder al formulario de vehículos
+        PO_PrivateView.checkClick(driver, "//*[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
+
+        // Seleccionamos el primer coche y lo eliminamos
+        List<WebElement> checkboxes = driver.findElements(By.cssSelector("input[type='checkbox'][name='selectedVehicles']"));
+        checkboxes.get(0).click();
+        WebElement deleteButton = driver.findElement(By.xpath("//*[@id=\"deleteButton\"]"));
+        deleteButton.click();
+
+        // Ir a la última página de la lista de vehículos
+        WebElement lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[1]/a"));
+        lastPageLink.click();
+        lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[3]/a"));
+        lastPageLink.click();
+
+        List<WebElement> vehicleList = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr",
+                PO_View.getTimeout());
+        Assertions.assertEquals(5, vehicleList.size());
+    }
+
+    /**
+     * Ir a la lista de vehículos, borrar el último vehículo y comprobamos que ya no existe dicho vehículo.
+     */
+    @Test
+    @Order(22)
+    void PR22() {
+        //Vamos al formulario de logueo.
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        //Rellenamos el formulario
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Primero, hacer clic en el dropdown para desplegar el menú
+        PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
+
+        // Ahora hacer clic en "Agregar vehiculo"
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/add']", 0);
+
+        // Rellenamos el formulario con datos válidos
+        PO_AddVehicleView.fillForm(driver,"5567KJT", "76543210987654321", "Seat", "Ibiza", "Gasolina");
+
+        // Ir a la lista de vehiculos
+        PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
+
+        // Ir a la última página de la lista de vehículos
+        WebElement lastPageLink = driver.findElement(By.xpath("//a[@class='page-link' and contains(text(), 'Última')]"));
+        lastPageLink.click();
+
+        List<WebElement> checkboxes = driver.findElements(By.cssSelector("input[type='checkbox'][name='selectedVehicles']"));
+        checkboxes.get(checkboxes.size()-1).click();
+
+        WebElement deleteButton = driver.findElement(By.xpath("//*[@id='deleteButton']"));
+        deleteButton.click();
+
+        lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[1]/a"));
+        lastPageLink.click();
+        lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[3]/a"));
+        lastPageLink.click();
+
+        List<WebElement> vehicleList = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr",
+                PO_View.getTimeout());
+        Assertions.assertEquals(5, vehicleList.size());
+    }
+
+    /**
+     * Ir a la lista de vehículos, borrar el último vehículo y comprobar que ya no existe dicho vehículo.
+     */
+    @Test
+    @Order(23)
+    void PR23() {
+        //Vamos al formulario de logueo.
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        //Rellenamos el formulario
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        // Añadimos 3 vehiculos que vamos a borrar
+        PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/add']", 0);
+        PO_AddVehicleView.fillForm(driver,"5567KJT", "76543210987654321", "Seat", "Ibiza", "Gasolina");
+
+        PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/add']", 0);
+        PO_AddVehicleView.fillForm(driver,"5567KJK", "76543210987654322", "Seat", "Ibiza", "Gasolina");
+
+        PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/add']", 0);
+        PO_AddVehicleView.fillForm(driver,"5567KJY", "76543210987654323", "Seat", "Ibiza", "Gasolina");
+
+        WebElement lastPageLink = driver.findElement(By.xpath("//a[@class='page-link' and contains(text(), 'Última')]"));
+        lastPageLink.click();
+
+        // Seleccionamos 3 coches y los eliminamos
+        List<WebElement> checkboxes = driver.findElements(By.cssSelector("input[type='checkbox'][name='selectedVehicles']"));
+        checkboxes.get(checkboxes.size()-3).click();
+        checkboxes.get(checkboxes.size()-2).click();
+        checkboxes.get(checkboxes.size()-1).click();
+
+        WebElement deleteButton = driver.findElement(By.xpath("//*[@id='deleteButton']"));
+        deleteButton.click();
+
+        lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[1]/a"));
+        lastPageLink.click();
+        lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[3]/a"));
+        lastPageLink.click();
+
+        List<WebElement> vehicleList = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr",
+                PO_View.getTimeout());
+        Assertions.assertEquals(5, vehicleList.size());
+    }
+
     /**
      * [Prueba24]
      * Se usan los 40 trayectos añadidos a la base de datos para la prueba, estos estaban añadidos al usuario 10000004S,revisando todas las páginas
@@ -390,7 +726,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_AddTrayectoView.addTrayecto(driver, "1234CCC");
 
         SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
 
@@ -412,9 +748,9 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_AddTrayectoView.addTrayecto(driver, "1234CCC");
 
-        PO_AddTrayectoView.addTrayecto(driver, "ABC123");
+        PO_AddTrayectoView.addTrayecto(driver, "1234ABC");
 
 
         SeleniumUtils.textIsPresentOnPage(driver, "Registrar inicio de trayecto");
@@ -437,13 +773,13 @@ class Sdi2425Entrega2TestApplicationTests {
     void PR27() {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_AddTrayectoView.addTrayecto(driver, "1234CCC");
 
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
 
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000002S", "Us3r@2-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_AddTrayectoView.addTrayecto(driver, "1234CCC");
 
         SeleniumUtils.textIsPresentOnPage(driver, "Registrar inicio de trayecto");
 
@@ -468,7 +804,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_AddTrayectoView.addTrayecto(driver, "1234CCC");
 
 
         SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
@@ -490,7 +826,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_AddTrayectoView.addTrayecto(driver, "1234CCC");
 
 
         SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
@@ -519,7 +855,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_AddTrayectoView.addTrayecto(driver, "1234CCC");
 
 
         SeleniumUtils.textIsPresentOnPage(driver, "Mis Trayectos");
@@ -568,7 +904,7 @@ class Sdi2425Entrega2TestApplicationTests {
     void PR32() {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000008S", "Us3r@8-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "KKK999");
+        PO_AddTrayectoView.addTrayecto(driver, "9999KKK");
 
         PO_PrivateView.checkClick(driver, "//*[@id='tripDropDown']", 0);
         PO_PrivateView.checkClick(driver, "//a[@class='dropdown-item' and normalize-space(text())='Listado de Trayectos']", 0);
@@ -578,7 +914,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
         SeleniumUtils.textIsPresentOnPage(driver, "Listado de Vehículos");
 
-        String matrícula =  "KKK999";
+        String matrícula =  "9999KKK";
         List<WebElement> result = PO_View.checkElementBy(driver, "text", matrícula);
         result.get(0).click();
 
@@ -707,7 +1043,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
+        PO_AddTrayectoView.addTrayecto(driver, "4567DDD");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -756,7 +1092,7 @@ class Sdi2425Entrega2TestApplicationTests {
         //Rellenamos el formulario
         PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
         // añadimos un trayecto
-        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
+        PO_AddTrayectoView.addTrayecto(driver, "4567DDD");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//a[@id='refuelingDropDown']", 0);
@@ -783,7 +1119,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
         PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
+        PO_AddTrayectoView.addTrayecto(driver, "4567DDD");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -820,7 +1156,7 @@ class Sdi2425Entrega2TestApplicationTests {
         //Rellenamos el formulario
         PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
+        PO_AddTrayectoView.addTrayecto(driver, "4567DDD");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -859,7 +1195,7 @@ class Sdi2425Entrega2TestApplicationTests {
         Assertions.assertEquals(checkText, result.get(0).getText());
 
         // Seleccionamos la matrícula del coche
-        PO_PrivateView.checkClick(driver, "//*[@id=\"plateTable\"]/tbody/tr[5]/td[2]/a", 0);
+        PO_PrivateView.checkClick(driver, "//*[@id=\"plateTable\"]/tbody/tr[4]/td[2]/a", 0);
 
         // Comprobar que nos encontramos en la vista de listado de repostajes
         checkText = "Los repostajes para esa matrícula son:";
@@ -875,7 +1211,7 @@ class Sdi2425Entrega2TestApplicationTests {
     private static final String BASE = "http://localhost:3000/api/v1.0/users/login";
     private static final String LOGIN_URL       = "http://localhost:3000/api/v1.0/users/login";
     private static final String AVAILABLE_URL   = "http://localhost:3000/api/v1.0/vehicles/available";
-    private static final String TRIPS_URL    = "http://localhost:3000/api/v1.0/trayectos/vehicle/CCC123";
+    private static final String TRIPS_URL    = "http://localhost:3000/api/v1.0/trayectos/vehicle/1234CCC";
     private static final String USER_TRIPS_URL = "http://localhost:3000/api/v1.0/trayectos/user";
 
     /**
@@ -1011,7 +1347,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
         // Sabemos que inicialmente no hay trayectos en curso, así que
         // deben aparecer todas las matrículas semilla:
-        String[] expectedPlates = { "CCC123", "HHH098", "KKK999", "ABC123", "DDD456" };
+        String[] expectedPlates = { "1234CCC", "0987HHH", "9999KKK", "1234ABC", "4567DDD" };
 
         for (String expected : expectedPlates) {
             Assertions.assertTrue(
@@ -1052,7 +1388,7 @@ class Sdi2425Entrega2TestApplicationTests {
         startReq.header("Content-Type", "application/json")
                 .header("token", token);
         JSONObject startBody = new JSONObject();
-        startBody.put("plate", "CCC123");
+        startBody.put("plate", "1234CCC");
         startReq.body(startBody.toJSONString());
 
         Response startResp = startReq.post(BASE + "/trayectos/start");
@@ -1100,11 +1436,11 @@ class Sdi2425Entrega2TestApplicationTests {
 
         List<Map<String, Object>> trips = tripsResp.jsonPath().getList("$");
 
-        // Para este punto de los test el Vehículo  CCC123 tendrá un historial de 17 trayectos
+        // Para este punto de los test el Vehículo  1234CCC tendrá un historial de 17 trayectos
         Assertions.assertEquals(
                 17,
                 trips.size(),
-                "El número de trayectos devueltos para el vehículo CCC123 debe ser 10"
+                "El número de trayectos devueltos para el vehículo 1234CCC debe ser 10"
         );
 
 
@@ -1167,7 +1503,7 @@ class Sdi2425Entrega2TestApplicationTests {
         // Añadimos el trayecto sobre el que se va a hacer el repostaje
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
+        PO_AddTrayectoView.addTrayecto(driver, "4567DDD");
 
         // Iniciamos sesión como el usuario 10000001S y guardamos el token
         RequestSpecification request = RestAssured.given();
@@ -1191,7 +1527,7 @@ class Sdi2425Entrega2TestApplicationTests {
         requestParams2.put("tankFull", "true");
         requestParams2.put("odometer", "78500");
         requestParams2.put("observation", "Repostaje antes del viaje");
-        requestParams2.put("vehiclePlate", "DDD456");
+        requestParams2.put("vehiclePlate", "4567DDD");
         request2.body(requestParams2.toJSONString());
         response = request2.post(URLPostRefueling);
 
@@ -1234,7 +1570,7 @@ class Sdi2425Entrega2TestApplicationTests {
         requestParams2.put("tankFull", "true");
         requestParams2.put("odometer", "78500");
         requestParams2.put("observation", "Repostaje antes del viaje");
-        requestParams2.put("vehiclePlate", "DDD456");
+        requestParams2.put("vehiclePlate", "4567DDD");
         request2.body(requestParams2.toJSONString());
         response = request2.post(URLPostRefueling);
 
@@ -1256,7 +1592,7 @@ class Sdi2425Entrega2TestApplicationTests {
         // Añadimos el trayecto sobre el que se va a hacer el repostaje
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
+        PO_AddTrayectoView.addTrayecto(driver, "4567DDD");
 
         // Iniciamos sesión como el usuario 10000001S y guardamos el token
         RequestSpecification request = RestAssured.given();
@@ -1275,7 +1611,7 @@ class Sdi2425Entrega2TestApplicationTests {
         request2.header("Content-Type", "application/json");
         JSONObject requestParams2 = new JSONObject();
         requestParams2.put("tankFull", "true");
-        requestParams2.put("vehiclePlate", "DDD456");
+        requestParams2.put("vehiclePlate", "4567DDD");
         request2.body(requestParams2.toJSONString());
         response = request2.post(URLPostRefueling);
 
@@ -1300,7 +1636,7 @@ class Sdi2425Entrega2TestApplicationTests {
         // Añadimos el trayecto sobre el que se va a hacer el repostaje
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
+        PO_AddTrayectoView.addTrayecto(driver, "4567DDD");
 
         // Iniciamos sesión como el usuario 10000001S y guardamos el token
         RequestSpecification request = RestAssured.given();
@@ -1324,7 +1660,7 @@ class Sdi2425Entrega2TestApplicationTests {
         requestParams2.put("tankFull", "true");
         requestParams2.put("odometer", "78500");
         requestParams2.put("observation", "Repostaje antes del viaje");
-        requestParams2.put("vehiclePlate", "DDD456");
+        requestParams2.put("vehiclePlate", "4567DDD");
         request2.body(requestParams2.toJSONString());
         response = request2.post(URLPostRefueling);
 
@@ -1350,7 +1686,7 @@ class Sdi2425Entrega2TestApplicationTests {
         // Añadimos el trayecto sobre el que se va a hacer el repostaje
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
+        PO_AddTrayectoView.addTrayecto(driver, "4567DDD");
 
         // Iniciamos sesión como el usuario 10000001S y guardamos el token
         RequestSpecification request = RestAssured.given();
@@ -1374,7 +1710,7 @@ class Sdi2425Entrega2TestApplicationTests {
         requestParams2.put("tankFull", "true");
         requestParams2.put("odometer", "0");
         requestParams2.put("observation", "Repostaje antes del viaje");
-        requestParams2.put("vehiclePlate", "DDD456");
+        requestParams2.put("vehiclePlate", "4567DDD");
         request2.body(requestParams2.toJSONString());
         response = request2.post(URLPostRefueling);
 
@@ -1398,7 +1734,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000007S", "Us3r@7-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
+        PO_AddTrayectoView.addTrayecto(driver, "4567DDD");
 
 
         // 1) LOGIN para obtener token

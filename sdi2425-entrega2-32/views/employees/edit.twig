@@ -60,10 +60,14 @@
                 <div class="form-group">
                     <label class="control-label col-sm-2" for="role">Rol:</label>
                     <div class="col-sm-10">
-                        <select class="form-control" id="role" name="role">
+                        <select class="form-control" id="role" name="role"
+                                {% if sessionUser.dni == employee.dni %}disabled{% endif %}>
                             <option value="standard" {% if employee.role == "standard" %}selected{% endif %}>Empleado</option>
                             <option value="admin" {% if employee.role == "admin" %}selected{% endif %}>Administrador</option>
                         </select>
+                        {% if sessionUser.dni == employee.dni %}
+                            <input type="hidden" name="role" value="admin">
+                        {% endif %}
                     </div>
                 </div>
             {% endif %}
