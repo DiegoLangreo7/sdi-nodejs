@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Flotas – Cliente AJAX</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- jQuery + Bootstrap JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <!-- Cookies & cliente -->
+    <script src="js/cookie.js"></script>
+    <script src="js/client.js"></script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <a class="navbar-brand" href="#">Flotas AJAX</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item" id="nav-login"><a class="nav-link" href="#" id="btn-login">Login</a></li>
+            <li class="nav-item d-none" id="nav-vehicles"><a class="nav-link" href="#" id="btn-vehicles">Vehículos</a></li>
+            <li class="nav-item d-none" id="nav-mytrips"><a class="nav-link" href="#" id="btn-mytrips">Mis Trayectos</a></li>
+        </ul>
+        <ul class="navbar-nav">
+            <li class="nav-item d-none" id="nav-logout"><a class="nav-link" href="#" id="btn-logout">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container mt-4" id="widget-container">
+    <!-- Aquí se cargarán los widgets dinámicamente -->
+</div>
+</body>
+</html>
