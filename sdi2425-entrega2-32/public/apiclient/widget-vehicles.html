@@ -1,14 +1,24 @@
 <div id="widget-vehicles">
-    <h3>Vehículos Disponibles</h3>
-    <div id="vehicles-error"></div>
-    <table class="table table-hover mt-3">
-        <thead>
-        <tr>
-            <th>Matrícula</th>
-            <th>Modelo</th>
-            <th>Acciones</th>
-        </tr>
-        </thead>
-        <tbody id="vehicles-body"></tbody>
-    </table>
+    <h3 class="mb-4 text-primary">Vehículos Disponibles</h3>
+
+    <!-- Mensaje de error -->
+    <div id="vehicles-error" class="alert alert-danger d-none" role="alert">
+        No se han podido cargar los vehículos disponibles. Inténtalo de nuevo más tarde.
+    </div>
+
+    <!-- Tabla de vehículos -->
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="thead-dark">
+            <tr>
+                <th scope="col">Matrícula</th>
+                <th scope="col">Modelo</th>
+                <th scope="col">Acciones</th>
+            </tr>
+            </thead>
+            <tbody id="vehicles-body">
+            <!-- Contenido dinámico generado con jQuery -->
+            </tbody>
+        </table>
+    </div>
 </div>
