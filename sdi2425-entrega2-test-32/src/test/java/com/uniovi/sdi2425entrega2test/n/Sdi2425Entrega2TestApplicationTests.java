@@ -744,7 +744,7 @@ class Sdi2425Entrega2TestApplicationTests {
     @Test
     @Order(37)
     public void PR37() {
-        // iniciamos sesion con usuario 10000001S y le creamos un trayecto con el coche CCC123
+        // iniciamos sesion con usuario 10000001S y le creamos un trayecto con el coche DDD456
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
 
@@ -899,8 +899,8 @@ class Sdi2425Entrega2TestApplicationTests {
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
 
-        // Seleccionamos la matricula del primer coche
-        PO_PrivateView.checkClick(driver, "//*[@id=\"plateTable\"]/tbody/tr[1]/td[2]/a", 0);
+        // Seleccionamos la matricula del coche
+        PO_PrivateView.checkClick(driver, "//*[@id=\"plateTable\"]/tbody/tr[5]/td[2]/a", 0);
 
         // Comprobar que nos encontramos en la vista de listado de repostajes
         checkText = "Los repostajes para esa matrícula son:";
@@ -1094,7 +1094,7 @@ class Sdi2425Entrega2TestApplicationTests {
         startReq.header("Content-Type", "application/json")
                 .header("token", token);
         JSONObject startBody = new JSONObject();
-        startBody.put("plate", "DDD456");
+        startBody.put("plate", "CCC123");
         startReq.body(startBody.toJSONString());
 
         Response startResp = startReq.post(BASE + "/trayectos/start");
