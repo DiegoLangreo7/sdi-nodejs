@@ -48,11 +48,34 @@
 
         <nav aria-label="Paginación">
             <ul class="pagination justify-content-center">
-                {% for i in 1..totalPages %}
-                    <li class="page-item {% if i == currentPage %}active{% endif %}">
-                        <a class="page-link" href="/employees/list?page={{ i }}">{{ i }}</a>
-                    </li>
-                {% endfor %}
+                <li class="page-item">
+                    <a class="page-link" href="/employees/list?page=0">Primera</a>
+                </li>
+                <!-- Anterior (si la hay) -->
+                {% if currentPage > 1 %}
+                <li class="page-item">
+                    <a class="page-link" href="/employees/list?page={{ currentPage - 1 }}">
+                        {{ currentPage - 1 }}
+                    </a>
+                </li>
+                {% endif %}
+                <!-- Actual -->
+                <li class="page-item active">
+                    <a class="page-link" href="/employees/list?page={{ currentPage }}">
+                        {{ currentPage }}
+                    </a>
+                </li>
+                <!-- Siguiente (si la hay) -->
+                {% if currentPage < totalPages %}
+                <li class="page-item">
+                    <a class="page-link" href="/employees/list?page={{ currentPage + 1 }}">
+                        {{ currentPage + 1 }}
+                    </a>
+                </li>
+                {% endif %}
+                <li class="page-item">
+                    <a class="page-link" href="/employees/list?page={{ totalPages }}">Última</a>
+                </li>
             </ul>
         </nav>
     </div>

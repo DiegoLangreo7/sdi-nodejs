@@ -22,11 +22,11 @@ module.exports = {
         }
 
         const plates = [
-            "CCC123",
-            "HHH098",
-            "KKK999",
-            "ABC123",
-            "DDD456"
+            "1234CCC",
+            "0987HHH",
+            "9999KKK",
+            "1234ABC",
+            "4567DDD"
         ];
 
         for (const plate of plates) {
