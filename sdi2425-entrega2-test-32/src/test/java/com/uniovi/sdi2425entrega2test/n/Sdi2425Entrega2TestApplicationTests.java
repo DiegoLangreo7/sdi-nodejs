@@ -14,6 +14,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
+import java.util.Map;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class Sdi2425Entrega2TestApplicationTests {
@@ -615,7 +616,7 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "Listado de Vehículos");
 
 
-        String matricula =  "ABC123";
+        String matricula =  "KKK999";
         List<WebElement> result = PO_View.checkElementBy(driver, "text", matricula);
         result.get(0).click();
 
@@ -625,7 +626,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
 
         //Comprueba que el trayecto que se añadio esta contenido
-        String conductor =  "Empleado1 Apellido1";
+        String conductor =  "Empleado8 Apellido8";
         result = PO_View.checkElementBy(driver, "text", conductor);
         Assertions.assertEquals(1, result.size());
 
@@ -772,6 +773,8 @@ class Sdi2425Entrega2TestApplicationTests {
         //Rellenamos el formulario con un usuario que no tiene trayecto asignado
         PO_LoginView.fillLoginForm(driver, "10000002S", "Us3r@2-PASSW");
 
+
+
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//a[@id='refuelingDropDown']", 0);
         PO_PrivateView.checkClick(driver, "//a[@href='/refueling/add']", 0);
@@ -876,6 +879,8 @@ class Sdi2425Entrega2TestApplicationTests {
         //Rellenamos el formulario
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
 
+        PO_EndTrayectoView.endTrayecto(driver,1000);
+
         // Entramos en la opción de ver repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
         PO_PrivateView.checkClick(driver, "//*[@id=\"mynavbar\"]/ul[1]/li[1]/div/a[2]", 0);
@@ -922,7 +927,7 @@ class Sdi2425Entrega2TestApplicationTests {
         Response resp = RestAssured.given()
                 .contentType("application/json")
                 .body(body.toJSONString())
-                .post(BASE);
+                .post(LOGIN_URL);
 
         // Debe devolver 200 OK
         Assertions.assertEquals(200, resp.getStatusCode());
@@ -951,7 +956,7 @@ class Sdi2425Entrega2TestApplicationTests {
         Response resp = RestAssured.given()
                 .contentType("application/json")
                 .body(body.toJSONString())
-                .post(BASE);
+                .post(LOGIN_URL);
 
         // Debe devolver 401 Unauthorized
         Assertions.assertEquals(401, resp.getStatusCode());
@@ -981,7 +986,7 @@ class Sdi2425Entrega2TestApplicationTests {
         Response respA = RestAssured.given()
                 .contentType("application/json")
                 .body(bodyA.toJSONString())
-                .post(BASE);
+                .post(LOGIN_URL);
 
         Assertions.assertEquals(400, respA.getStatusCode());
         Assertions.assertEquals("Email y contraseña son requeridos",
@@ -995,7 +1000,7 @@ class Sdi2425Entrega2TestApplicationTests {
         Response respB = RestAssured.given()
                 .contentType("application/json")
                 .body(bodyB.toJSONString())
-                .post(BASE);
+                .post(LOGIN_URL);
 
         Assertions.assertEquals(400, respB.getStatusCode());
         Assertions.assertEquals("Email y contraseña son requeridos",
@@ -1429,8 +1434,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_LoginView.fillLoginForm(driver, "10000007S", "Us3r@7-PASSW");
         PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
-        String URLLogin = "http://localhost:3000/api/v1.0/users/login";
-        String BASE = "http://localhost:3000/api/v1.0";
+
         // 1) LOGIN para obtener token
         RequestSpecification request = RestAssured.given();
         JSONObject requestParams = new JSONObject();
@@ -1438,7 +1442,7 @@ class Sdi2425Entrega2TestApplicationTests {
         requestParams.put("password", "Us3r@7-PASSW");
         request.header("Content-Type", "application/json");
         request.body(requestParams.toJSONString());
-        Response response = request.post(URLLogin);
+        Response response = request.post(LOGIN_URL);
         Assertions.assertEquals(200, response.getStatusCode());
         String token = response.jsonPath().getString("token");
 
@@ -1446,7 +1450,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
         // 3) FINALIZAR el trayecto (S7)
         // Elegimos un odómetro > 0 (inicial)
-        int finalOdo = 300;
+        int finalOdo = 10020;
         RequestSpecification endReq = RestAssured.given();
         endReq.header("Content-Type", "application/json")
                 .header("token", token);
@@ -1456,7 +1460,7 @@ class Sdi2425Entrega2TestApplicationTests {
         endBody.put("observations", "Fin automático de prueba");
         endReq.body(endBody.toJSONString());
 
-        Response endResp = endReq.put(BASE + "/trayectos/end");
+        Response endResp = endReq.put("http://localhost:3000/api/v1.0/trayectos/end");
         Assertions.assertEquals(200, endResp.getStatusCode(), "End trayecto devuelve 200");
         Assertions.assertEquals("Trayecto finalizado correctamente.",
                 endResp.jsonPath().getString("message"));
@@ -1465,7 +1469,7 @@ class Sdi2425Entrega2TestApplicationTests {
         RequestSpecification activeReq = RestAssured.given()
                 .header("token", token);
 
-        Response activeResp = activeReq.get(BASE + "/trayectos/active");
+        Response activeResp = activeReq.get("http://localhost:3000/api/v1.0/trayectos/active");
         Assertions.assertEquals(200, activeResp.getStatusCode(), "GET active devuelve 200");
         // El JSON debe venir { active: false, state: "No hay trayectos activos" }
         boolean active = activeResp.jsonPath().getBoolean("active");
