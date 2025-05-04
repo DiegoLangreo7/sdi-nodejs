@@ -483,6 +483,14 @@ class Sdi2425Entrega2TestApplicationTests {
         // 8. Comprobar acceso al menú de administrador
         SeleniumUtils.textIsPresentOnPage(driver, "Listado de Usuarios");
 
+        PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
+
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
+
+        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/employees/list']", 0);
+
         PO_PrivateView.checkClick(driver, "//a[@href='/employees/edit/10000001S']", 0);
 
         newName = "Empleado1";

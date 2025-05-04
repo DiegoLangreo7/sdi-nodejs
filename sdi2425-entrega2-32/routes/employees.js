@@ -159,7 +159,11 @@ module.exports = function (app, usersRepository, logsRepository) {
         try {
             const employee = await usersRepository.findUser({ dni: req.params.dni });
             if (!employee) return res.redirect("/employees/list");
-            res.render("employees/edit.twig", { employee, errors: [] });
+            res.render("employees/edit.twig", {
+                employee,
+                errors: [],
+                sessionUser: req.session.user
+            });
         } catch (err) {
             console.error("Error cargando empleado:", err);
             res.redirect("/employees/list");
@@ -170,12 +174,13 @@ module.exports = function (app, usersRepository, logsRepository) {
      * POST /employees/edit/:dni
      * Processes the submitted form to update an employee's data.
      */
+    // POST /employees/edit/:dni
     app.post("/employees/edit/:dni", async function (req, res) {
         const { dni, name, lastName, email, role } = req.body;
         const dniOriginal = req.params.dni;
         const errors = [];
 
-        // Validations
+        // Validaciones básicas
         if (!dni || !name || !lastName || !email ||
             dni.trim() === '' || name.trim() === '' || lastName.trim() === '' || email.trim() === '') {
             errors.push("Todos los campos son obligatorios.");
@@ -208,35 +213,42 @@ module.exports = function (app, usersRepository, logsRepository) {
         if (errors.length > 0) {
             return res.render("employees/edit.twig", {
                 employee: { dni, name, lastName, email, role },
-                errors
+                errors,
+                sessionUser: req.session.user
             });
         }
 
         const updateFields = { dni, name, lastName, email };
+
         if (req.session.user && req.session.user.role === 'admin') {
-            updateFields.role = role;
+            if (req.session.user.dni !== dniOriginal) {
+                updateFields.role = role;
+            } else {
+                updateFields.role = 'admin'; // Protege al admin actual de degradarse
+            }
         }
 
         try {
             await usersRepository.update({ dni: dniOriginal }, updateFields);
+
             const updatedEmployee = { ...updateFields };
-            if (req.session.user.role === 'admin') {
-                updatedEmployee.role = role;
-            }
 
             res.render("employees/edit.twig", {
                 employee: updatedEmployee,
                 successMessage: "Empleado modificado correctamente.",
-                errors: []
+                errors: [],
+                sessionUser: req.session.user
             });
         } catch (err) {
             console.error("Error actualizando empleado:", err);
             res.render("employees/edit.twig", {
                 employee: { dni, name, lastName, email, role },
-                errors: ["Error al modificar el empleado."]
+                errors: ["Error al modificar el empleado."],
+                sessionUser: req.session.user
             });
         }
     });
+
 
     /**
      * GET /employees/delete/:dni
