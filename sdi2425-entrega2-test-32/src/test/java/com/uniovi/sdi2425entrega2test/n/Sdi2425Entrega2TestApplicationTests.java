@@ -358,7 +358,7 @@ class Sdi2425Entrega2TestApplicationTests {
      */
     @Test
     @Order(24)
-    void Prueba24() {
+    void PR24() {
 
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000004S", "Us3r@4-PASSW");
@@ -390,7 +390,7 @@ class Sdi2425Entrega2TestApplicationTests {
      */
     @Test
     @Order(25)
-    void Prueba25() {
+    void PR25() {
 
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
@@ -418,7 +418,7 @@ class Sdi2425Entrega2TestApplicationTests {
      */
     @Test
     @Order(26)
-    void Prueba26() {
+    void PR26() {
 
 
 
@@ -448,7 +448,7 @@ class Sdi2425Entrega2TestApplicationTests {
      */
     @Test
     @Order(27)
-    void Prueba27() {
+    void PR27() {
 
 
 
@@ -482,7 +482,7 @@ class Sdi2425Entrega2TestApplicationTests {
      */
     @Test
     @Order(28)
-    void Prueba28() {
+    void PR28() {
 
 
 
@@ -509,7 +509,7 @@ class Sdi2425Entrega2TestApplicationTests {
      */
     @Test
     @Order(29)
-    void Prueba29() {
+    void PR29() {
 
 
 
@@ -541,7 +541,7 @@ class Sdi2425Entrega2TestApplicationTests {
      */
     @Test
     @Order(30)
-    void Prueba30() {
+    void PR30() {
 
 
 
@@ -573,7 +573,7 @@ class Sdi2425Entrega2TestApplicationTests {
      */
     @Test
     @Order(31)
-    void Prueba31() {
+    void PR31() {
 
         //Inicio de sesion con usuario que no tiene asignado ningun viaje
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
@@ -598,7 +598,7 @@ class Sdi2425Entrega2TestApplicationTests {
      */
     @Test
     @Order(32)
-    void Prueba32() {
+    void PR32() {
 
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         PO_LoginView.fillLoginForm(driver, "10000008S", "Us3r@8-PASSW");
