@@ -1,6 +1,4 @@
-const { ObjectId } = require('mongodb');
-
-module.exports = function(app, usersRepository, vehiclesRepository, trayectosRepository, refuelingsRepository) {
+module.exports = function(app, usersRepository, vehiclesRepository, trayectosRepository, refuelingRepository) {
 
     // --- S1: Autenticación por email ---
     app.post("/api/v1.0/users/login", async function (req, res) {
@@ -186,7 +184,7 @@ module.exports = function(app, usersRepository, vehiclesRepository, trayectosRep
 
             refueling.vehiclePlate = vehicle.plate;
 
-            await refuelingsRepository.insertRefueling(refueling);
+            await refuelingRepository.insertRefueling(refueling);
 
             res.status(200);
             res.json({

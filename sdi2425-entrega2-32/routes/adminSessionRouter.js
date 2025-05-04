@@ -21,7 +21,7 @@ adminSessionRouter.use(function (req, res, next) {
     }
 
     if (req.session.user.role === 'admin') {
-        // User has admin role, proceed to next handler
+        // User has an admin role, proceed to the next handler
         next();
     } else {
         console.log("Acceso denegado: no es admin. Mostrando mensaje de acción no permitida.");
