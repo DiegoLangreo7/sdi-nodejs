@@ -122,8 +122,6 @@ $(document).ready(function() {
             });
     });
 
-    $(document).on('click', '#back-to-vehicles', () => loadWidget('widget-vehicles.html', loadVehicles));
-
     // --- C4 Listar Trayectos por Vehículo ---
     function loadTripsByVehicle(plate) {
         const vehiclePlate = plate || window.currentVehicle;

@@ -40,7 +40,7 @@ public class PO_LoginView extends PO_NavView {
 		WebDriverWait wait = new WebDriverWait(driver, 2);
 		WebElement loginNav = wait.until(ExpectedConditions.elementToBeClickable(By.id("btn-login")));
 		loginNav.click();
-		PO_LoginView.fillLoginFormEmail(driver, "empleado1@example.com", "Us3r@1-PASSW");
+		PO_LoginView.fillLoginFormEmail(driver, emailp, passwordo);
 		loginNav = wait.until(ExpectedConditions.elementToBeClickable(By.id("btn-login")));
 		loginNav.click();
 		PO_LoginView.fillLoginFormEmail(driver, emailp, passwordo);

@@ -1477,6 +1477,8 @@ class Sdi2425Entrega2TestApplicationTests {
         // Iniciamos sesión con el usuario 10000001S
         PO_LoginView.inicioSesionClientRest(driver, "empleado1@example.com", "PASSW");
 
+        SeleniumUtils.waitSeconds(driver, 3);
+
         // Comprobamos que seguimos en la vista de login
         SeleniumUtils.textIsPresentOnPage(driver, "Correo electrónico");
     }
@@ -1540,7 +1542,7 @@ class Sdi2425Entrega2TestApplicationTests {
         driver.navigate().to(URL_API);
         PO_PrivateView.checkClick(driver, "//*[@id='btn-login']", 0);
 
-        // Iniciamos sesión con el usuario 10000001S
+        // Iniciamos sesión con el usuario 10000006S
         PO_LoginView.inicioSesionClientRest(driver, "empleado6@example.com", "Us3r@6-PASSW");
 
         // Comprobamos que seguimos en la vista de listado de vehiculos
@@ -1551,5 +1553,9 @@ class Sdi2425Entrega2TestApplicationTests {
 
         // rellenamos el formulario
         PO_AddTrayectoView.addTrayectoClienteRest(driver, "100", "Trayecto cliente rest");
+
+        // Comprobamos que se muestra la vista de trayectos para el vehículo DDD456 y que tiene un trayecto activo (aparece '—' en fin de trayecto)
+        SeleniumUtils.textIsPresentOnPage(driver, "Inicio");
+        SeleniumUtils.textIsPresentOnPage(driver, "—");
     }
 }
