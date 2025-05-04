@@ -138,7 +138,7 @@ module.exports = function(app, usersRepository, vehiclesRepository, trayectosRep
                 observation: req.body.observation,
                 date: new Date().toISOString().split('T')[0],
                 hour: new Date().toISOString().split('T')[1],
-                vehiclePlate: req.body.vehicleId
+                vehiclePlate: req.body.vehiclePlate
             }
 
             let user = await usersRepository.findUser({dni: req.user}, {});
@@ -160,7 +160,7 @@ module.exports = function(app, usersRepository, vehiclesRepository, trayectosRep
             }
 
 
-            let vehicle = await vehiclesRepository.findVehicleById(new ObjectId(refueling.vehiclePlate));
+            let vehicle = await vehiclesRepository.findVehicleByPlate(refueling.vehiclePlate);
 
             let stationNameWrong = refueling.stationName.charAt(0) === ' ' || refueling.stationName.charAt(refueling.stationName.length - 1) === ' ';
             let priceWrong = refueling.price.charAt(0) === ' ' || refueling.price.charAt(refueling.price.length - 1) === ' ' || parseFloat(refueling.price) < 0;
