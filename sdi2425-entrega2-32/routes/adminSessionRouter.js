@@ -10,7 +10,6 @@ const adminSessionRouter = express.Router();
  *
  * @name adminSessionRouter
  * @function
- * @memberof module:middlewares
  * @param {Object} req - Express request object
  * @param {Object} res - Express response object
  * @param {Function} next - Callback to pass control to the next middleware
