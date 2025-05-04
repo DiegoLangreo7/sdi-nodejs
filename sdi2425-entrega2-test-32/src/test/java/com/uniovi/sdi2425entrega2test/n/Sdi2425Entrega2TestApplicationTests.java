@@ -887,7 +887,6 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_EndTrayectoView.endTrayectoWithNoTrayecto(driver);
 
         //Si no tiene ningún trayecto activo se mostrará el siguiente mensaje.
-        String checkText = "No hay ningún trayecto activo en este momento.";
         SeleniumUtils.textIsPresentOnPage(driver, "No hay ningún trayecto activo en este momento.");
 
         PO_HomeView.clickOption(driver, "logout", "class", "btn btn-primary");
@@ -1207,7 +1206,6 @@ class Sdi2425Entrega2TestApplicationTests {
 
     //PRUEBAS API REST
 
-    private static final String BASE = "http://localhost:3000/api/v1.0/users/login";
     private static final String LOGIN_URL       = "http://localhost:3000/api/v1.0/users/login";
     private static final String AVAILABLE_URL   = "http://localhost:3000/api/v1.0/vehicles/available";
     private static final String TRIPS_URL    = "http://localhost:3000/api/v1.0/trayectos/vehicle/1234CCC";
