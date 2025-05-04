@@ -33,7 +33,9 @@
                     {% for vehicle in vehicles %}
                         <tr>
                             <td>
-                                <input type="checkbox" name="selectedVehicles" value="{{ vehicle._id }}">
+                                <label>
+                                    <input type="checkbox" name="selectedVehicles" value="{{ vehicle._id }}">
+                                </label>
                             </td>
                             <td>{{ vehicle.plate }}</td>
                             <td>{{ vehicle.vin }}</td>
@@ -96,14 +98,14 @@
             }
             console.log('IDs seleccionados:', selectedIds);
             try {
-                const response = await fetch('/vehicles/delete', {
+                await fetch('/vehicles/delete', {
                     method: 'DELETE',
                     headers: {
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
                         filter: {
-                            _id: { $in: selectedIds } // Enviar los IDs como strings
+                            _id: { $in: selectedIds } // Enviar los ID's como strings
                         }
                     })
                 });

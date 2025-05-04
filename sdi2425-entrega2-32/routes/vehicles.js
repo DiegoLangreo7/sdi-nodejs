@@ -17,7 +17,7 @@ async function validateVehicle(vehicle, vehiclesRepository) {
     if (!vehicle.vin || vehicle.vin.trim() === '') {
         errors.push('El VIN es obligatorio.');
     } else if (!/^[A-Za-z0-9]{17}$/.test(vehicle.vin.trim())) {
-        errors.push('El VIN no tiene el formato correcto.');
+        errors.push('El VIN no tiene el formato correcto (17 carácteres).');
     } else {
         const existingVin = await vehiclesRepository.findVehicleByVin(vehicle.vin.trim());
         if (existingVin) {
