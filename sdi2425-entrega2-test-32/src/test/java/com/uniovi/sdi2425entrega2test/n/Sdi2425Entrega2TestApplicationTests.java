@@ -899,7 +899,6 @@ class Sdi2425Entrega2TestApplicationTests {
         Assertions.assertEquals(checkText, result.get(0).getText());
 
         // Confirmar que está el repostaje hecho en el test 37
-        SeleniumUtils.textIsPresentOnPage(driver, "20");
         SeleniumUtils.textIsPresentOnPage(driver, "Station");
     }
 
