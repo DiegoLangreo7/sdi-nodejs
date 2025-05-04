@@ -7,7 +7,7 @@ function checkWhitespacesStartEnd(valor, campo) {
     return "";
 }
 
-function validateRefueling(refueling) {
+function validateRefueling(refueling, odometer) {
     const errors = [];
     if (!refueling.stationName || !refueling.price || !refueling.amount || !refueling.tankFull || !refueling.odometer
         || refueling.stationName.trim() === '' || refueling.price.trim() === '' || refueling.amount.trim() === ''
@@ -37,7 +37,7 @@ function validateRefueling(refueling) {
     if (parseFloat(refueling.amount) < 0) {
         errors.push("La cantidad de combustible repostado debe ser positivo.")
     }
-    if (parseInt(refueling.odometer) <= refueling.trayecto.odometer) {
+    if (parseInt(refueling.odometer) <= odometer) {
         errors.push("El odómetro debe ser mayor que el odómetro al inicio del trayecto.")
     }
     return errors;
@@ -74,7 +74,7 @@ module.exports = function (app, refuelingRepository, vehicleRepository, usersRep
             vehiclePlate: vehicle.plate
         };
 
-        const errors = validateRefueling(refueling);
+        const errors = validateRefueling(refueling, trayecto.odometer);
 
         if (errors.length > 0) {
             return res.render("refueling/add.twig", {
