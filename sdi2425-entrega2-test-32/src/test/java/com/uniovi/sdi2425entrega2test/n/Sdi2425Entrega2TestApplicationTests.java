@@ -1894,5 +1894,28 @@ class Sdi2425Entrega2TestApplicationTests {
         SeleniumUtils.textIsPresentOnPage(driver, "—");
     }
 
+    /**
+     * Prueba Cliente ligero JQuery/Ajax
+     * [PR63]
+     * Mostrar listado de trayectos realizados por él mismo
+     */
+    @Test
+    @Order(63)
+    public void PR63() {
+        // vamos a la URL del API
+        driver.navigate().to(URL_API);
+        PO_PrivateView.checkClick(driver, "//*[@id='btn-login']", 0);
 
+        // Iniciamos sesión con el usuario 10000001S
+        PO_LoginView.inicioSesionClientRest(driver, "empleado4@example.com", "Us3r@4-PASSW");
+
+        // Comprobamos que seguimos en la vista de listado de vehículos
+        SeleniumUtils.textIsPresentOnPage(driver, "Matrícula");
+
+        // vamos a vista y comprobamos que la tabla tiene 50 repostajes
+        PO_PrivateView.checkClick(driver, "//*[@id='btn-mytrips']", 0);
+        List<WebElement> filas = driver.findElements(By.cssSelector("#trips-user-body tr"));
+        Assertions.assertEquals(50, filas.size());
+
+    }
 }
