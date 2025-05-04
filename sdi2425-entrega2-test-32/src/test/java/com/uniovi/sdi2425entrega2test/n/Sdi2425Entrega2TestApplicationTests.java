@@ -235,8 +235,6 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 1);
         PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
 
-
-
         String plate = "O2425AA";
         String vin = "VIN99999999999999";
         String brand = "Lamborghini";
@@ -352,8 +350,8 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * [Prueba24]
-     * Se usan los 40 trayectos añadidos a la base de datos para la prueba , estos estaban añadidos al usuario 10000004S,revisando todas las paginas
-     * comprobando que todos los trayectos asignados a Empleado4 Apellido4, por ultimo se suman , sinedo el total 4-.
+     * Se usan los 10 trayectos añadidos a la base de datos para la prueba , estos estaban añadidos al usuario 10000004S, Primero se obtienen el numero de
+     * trayectos en la pagina 1 y luego los de la pagina 2, por ultimo se suman , sinedo el total 10.
      */
     @Test
     @Order(24)
@@ -742,9 +740,9 @@ class Sdi2425Entrega2TestApplicationTests {
     public void PR37() {
         // iniciamos sesion con usuario 10000001S y le creamos un trayecto con el coche CCC123
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -755,6 +753,8 @@ class Sdi2425Entrega2TestApplicationTests {
         String checkText =  "Los repostajes para esa matrícula son:";
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
+
+        PO_EndTrayectoView.endTrayecto(driver, 1);  // finalizamos trayecto correctamente
     }
 
     /**
@@ -767,7 +767,7 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario con un usuario que no tiene trayecto asignado
-        PO_LoginView.fillLoginForm(driver, "10000002S", "Us3r@2-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//a[@id='refuelingDropDown']", 0);
@@ -789,7 +789,9 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
+        // añadimos un trayecto
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//a[@id='refuelingDropDown']", 0);
@@ -802,6 +804,8 @@ class Sdi2425Entrega2TestApplicationTests {
         String checkText = "Nombre de la Estación de Servicio:";
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
+
+        PO_EndTrayectoView.endTrayecto(driver, 2);  // finalizamos trayecto correctamente
     }
 
     /**
@@ -813,7 +817,8 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -846,7 +851,9 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
+
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -862,8 +869,8 @@ class Sdi2425Entrega2TestApplicationTests {
     }
 
     /**
-     * Mostrar el listado de repostajes  y comprobar que se muestran todos los realizados por el vehiculo con matrícula seleccionada.
-     * Vehiculo: CCC123, repostaje con nombre de estacion Station
+     * Mostrar el listado de repostajes y comprobar que se muestran todos los realizados por el vehiculo con matrícula seleccionada.
+     * Vehiculo: DDD456, repostaje con nombre de estacion "Station"
      */
     @Test
     @Order(42)
@@ -871,7 +878,7 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
 
         // Entramos en la opción de ver repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -882,8 +889,8 @@ class Sdi2425Entrega2TestApplicationTests {
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
 
-        // Seleccionamos la matricula del primer coche
-        PO_PrivateView.checkClick(driver, "/html/body/div/div/table/tbody/tr[2]/td[2]/a", 0);
+        // Seleccionamos la matricula del coche DDD456
+        PO_PrivateView.checkClick(driver, "//*[@id=\"plateTable\"]/tbody/tr[5]/td[2]/a", 0);
 
         // Comprobar que nos encontramos en la vista de listado de repostajes
         checkText = "Los repostajes para esa matrícula son:";
@@ -908,14 +915,14 @@ class Sdi2425Entrega2TestApplicationTests {
 
         // Añadimos el trayecto sobre el que se va a hacer el repostaje
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Iniciamos sesion como el usuario 10000001S y guardamos el token
         RequestSpecification request = RestAssured.given();
         JSONObject requestParams = new JSONObject();
-        requestParams.put("email", "empleado1@example.com");
-        requestParams.put("password", "Us3r@1-PASSW");
+        requestParams.put("email", "empleado6@example.com");
+        requestParams.put("password", "Us3r@6-PASSW");
         request.header("Content-Type", "application/json");
         request.body(requestParams.toJSONString());
         Response response = request.post(URLLogin);
@@ -933,7 +940,7 @@ class Sdi2425Entrega2TestApplicationTests {
         requestParams2.put("tankFull", "true");
         requestParams2.put("odometer", "78500");
         requestParams2.put("observation", "Repostaje antes del viaje");
-        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
+        requestParams2.put("vehiclePlate", "DDD456");
         request2.body(requestParams2.toJSONString());
         response = request2.post(URLPostRefueling);
 
@@ -941,7 +948,7 @@ class Sdi2425Entrega2TestApplicationTests {
         Assertions.assertEquals(200, response.getStatusCode());
 
         // finalizamos el trayecto creado
-        PO_EndTrayectoView.endTrayecto(driver, 10000);
+        PO_EndTrayectoView.endTrayecto(driver, 200);
     }
 
     /**
@@ -976,7 +983,7 @@ class Sdi2425Entrega2TestApplicationTests {
         requestParams2.put("tankFull", "true");
         requestParams2.put("odometer", "78500");
         requestParams2.put("observation", "Repostaje antes del viaje");
-        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
+        requestParams2.put("vehiclePlate", "DDD456");
         request2.body(requestParams2.toJSONString());
         response = request2.post(URLPostRefueling);
 
@@ -997,14 +1004,14 @@ class Sdi2425Entrega2TestApplicationTests {
 
         // Añadimos el trayecto sobre el que se va a hacer el repostaje
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Iniciamos sesion como el usuario 10000001S y guardamos el token
         RequestSpecification request = RestAssured.given();
         JSONObject requestParams = new JSONObject();
-        requestParams.put("email", "empleado1@example.com");
-        requestParams.put("password", "Us3r@1-PASSW");
+        requestParams.put("email", "empleado6@example.com");
+        requestParams.put("password", "Us3r@6-PASSW");
         request.header("Content-Type", "application/json");
         request.body(requestParams.toJSONString());
         Response response = request.post(URLLogin);
@@ -1017,7 +1024,7 @@ class Sdi2425Entrega2TestApplicationTests {
         request2.header("Content-Type", "application/json");
         JSONObject requestParams2 = new JSONObject();
         requestParams2.put("tankFull", "true");
-        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
+        requestParams2.put("vehiclePlate", "DDD456");
         request2.body(requestParams2.toJSONString());
         response = request2.post(URLPostRefueling);
 
@@ -1026,7 +1033,7 @@ class Sdi2425Entrega2TestApplicationTests {
         Assertions.assertTrue(response.getBody().asString().contains("Todos los campos son obligatorios, menos las observaciones"));
 
         // finalizamos el trayecto creado
-        PO_EndTrayectoView.endTrayecto(driver, 10000);
+        PO_EndTrayectoView.endTrayecto(driver, 201);
     }
 
     /**
@@ -1041,14 +1048,14 @@ class Sdi2425Entrega2TestApplicationTests {
 
         // Añadimos el trayecto sobre el que se va a hacer el repostaje
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Iniciamos sesion como el usuario 10000001S y guardamos el token
         RequestSpecification request = RestAssured.given();
         JSONObject requestParams = new JSONObject();
-        requestParams.put("email", "empleado1@example.com");
-        requestParams.put("password", "Us3r@1-PASSW");
+        requestParams.put("email", "empleado6@example.com");
+        requestParams.put("password", "Us3r@6-PASSW");
         request.header("Content-Type", "application/json");
         request.body(requestParams.toJSONString());
         Response response = request.post(URLLogin);
@@ -1091,14 +1098,14 @@ class Sdi2425Entrega2TestApplicationTests {
 
         // Añadimos el trayecto sobre el que se va a hacer el repostaje
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Iniciamos sesion como el usuario 10000001S y guardamos el token
         RequestSpecification request = RestAssured.given();
         JSONObject requestParams = new JSONObject();
-        requestParams.put("email", "empleado1@example.com");
-        requestParams.put("password", "Us3r@1-PASSW");
+        requestParams.put("email", "empleado6@example.com");
+        requestParams.put("password", "Us3r@6-PASSW");
         request.header("Content-Type", "application/json");
         request.body(requestParams.toJSONString());
         Response response = request.post(URLLogin);
@@ -1116,7 +1123,7 @@ class Sdi2425Entrega2TestApplicationTests {
         requestParams2.put("tankFull", "true");
         requestParams2.put("odometer", "0");
         requestParams2.put("observation", "Repostaje antes del viaje");
-        requestParams2.put("vehicleId", "681524a62e54da724aebde06");
+        requestParams2.put("vehiclePlate", "DDD456");
         request2.body(requestParams2.toJSONString());
         response = request2.post(URLPostRefueling);
 
@@ -1125,24 +1132,7 @@ class Sdi2425Entrega2TestApplicationTests {
         Assertions.assertTrue(response.getBody().asString().contains("El odómetro debe ser mayor que el odómetro inicial del trayecto"));
 
         // finalizamos el trayecto creado
-        PO_EndTrayectoView.endTrayecto(driver, 10000);
-    }
-
-    @Test
-    @Order(100)
-    public void PR38EjemploREST() {
-        final String RestAssuredURL = "http://localhost:8081/api/v1.0/users/login";
-        //2. Preparamos el parámetro en formato JSON
-        RequestSpecification request = RestAssured.given();
-        JSONObject requestParams = new JSONObject();
-        requestParams.put("email", "delacal@uniovi.es");
-        requestParams.put("password", "1234");
-        request.header("Content-Type", "application/json");
-        request.body(requestParams.toJSONString());
-        //3. Hacemos la petición
-        Response response = request.post(RestAssuredURL);
-        //4. Comprobamos que el servicio ha tenido exito
-        Assertions.assertEquals(200, response.getStatusCode());
+        PO_EndTrayectoView.endTrayecto(driver, 203);
     }
 
 
