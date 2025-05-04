@@ -1,16 +1,27 @@
-<div id="widget-start-trayecto">
-    <h3 id="start-title">Iniciar Trayecto</h3>
-    <div id="start-error"></div>
-    <form class="mt-3">
+<div id="widget-start-trayecto" class="card shadow-sm p-4">
+    <h3 id="start-title" class="mb-4 text-center">Iniciar Trayecto</h3>
+
+    <!-- Contenedor de errores -->
+    <div id="start-error" class="alert alert-danger d-none" role="alert"></div>
+
+    <form id="form-start-trip" novalidate>
         <div class="form-group">
             <label for="inp-odo">Kilometraje actual</label>
-            <input id="inp-odo" class="form-control" type="number" min="0">
+            <input id="inp-odo" class="form-control" type="number" min="0" placeholder="Ej. 54321" required>
         </div>
+
         <div class="form-group">
             <label for="inp-obs">Observaciones (opcional)</label>
-            <textarea id="inp-obs" class="form-control" rows="2"></textarea>
+            <textarea id="inp-obs" class="form-control" rows="2" placeholder="Cualquier detalle relevante..."></textarea>
         </div>
-        <button id="do-start-trip" type="button" class="btn btn-success">Iniciar</button>
-        <button id="back-to-vehicles" type="button" class="btn btn-link">Volver</button>
+
+        <div class="d-flex justify-content-between mt-4">
+            <button id="back-to-vehicles" type="button" class="btn btn-link">
+                ← Volver
+            </button>
+            <button id="do-start-trip" type="submit" class="btn btn-success">
+                <i class="fas fa-play-circle"></i> Iniciar
+            </button>
+        </div>
     </form>
 </div>

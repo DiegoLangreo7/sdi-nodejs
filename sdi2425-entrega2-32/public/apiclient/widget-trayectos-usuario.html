@@ -1,15 +1,30 @@
 <div id="widget-trips-user">
-    <h3>Mis Trayectos</h3>
-    <div id="trips-user-error"></div>
-    <table class="table table-bordered mt-3">
-        <thead>
-        <tr>
-            <th>Vehículo</th>
-            <th>Inicio</th>
-            <th>Fin</th>
-            <th>Distancia</th>
-        </tr>
-        </thead>
-        <tbody id="trips-user-body"></tbody>
-    </table>
+    <h3 class="mb-4 text-primary">Trayectos Realizados</h3>
+
+    <!-- Mensaje de error si no hay trayectos -->
+    <div id="trips-user-error" class="alert alert-danger d-none" role="alert">
+        No se han podido cargar los trayectos. Intenta de nuevo más tarde.
+    </div>
+
+    <!-- Tabla de trayectos -->
+    <div class="table-responsive">
+        <table class="table table-hover table-striped">
+            <thead class="thead-dark">
+            <tr>
+                <th scope="col">Vehículo</th>
+                <th scope="col">Inicio</th>
+                <th scope="col">Fin</th>
+                <th scope="col">Distancia (km)</th>
+            </tr>
+            </thead>
+            <tbody id="trips-user-body">
+            <!-- Se rellenará dinámicamente con jQuery -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Botón para volver -->
+    <button id="back-to-vehicles-from-user" type="button" class="btn btn-link mt-3">
+        &larr; Volver a vehículos
+    </button>
 </div>

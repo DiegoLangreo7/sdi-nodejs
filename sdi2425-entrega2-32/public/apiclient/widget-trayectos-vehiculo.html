@@ -1,16 +1,30 @@
 <div id="widget-trips-vehicle">
-    <h3 id="trips-vehicle-title">Trayectos del Vehículo</h3>
-    <div id="trips-vehicle-error"></div>
-    <table class="table table-striped mt-3">
-        <thead>
-        <tr>
-            <th>Inicio</th>
-            <th>Fin</th>
-            <th>Distancia (km)</th>
-            <th>Conductor</th>
-        </tr>
-        </thead>
-        <tbody id="trips-vehicle-body"></tbody>
-    </table>
-    <button id="back-to-vehicles-2" class="btn btn-link">Volver a Vehículos</button>
+    <h3 id="trips-vehicle-title" class="mb-4 text-primary">Trayectos del Vehículo</h3>
+
+    <!-- Mensaje de error si no se pueden cargar los trayectos -->
+    <div id="trips-vehicle-error" class="alert alert-danger d-none" role="alert">
+        No se han podido recuperar los trayectos del vehículo. Intenta más tarde.
+    </div>
+
+    <!-- Tabla de trayectos -->
+    <div class="table-responsive">
+        <table class="table table-hover table-striped">
+            <thead class="thead-dark">
+            <tr>
+                <th scope="col">Inicio</th>
+                <th scope="col">Fin</th>
+                <th scope="col">Distancia (km)</th>
+                <th scope="col">Conductor</th>
+            </tr>
+            </thead>
+            <tbody id="trips-vehicle-body">
+            <!-- Se rellenará dinámicamente con jQuery -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Botón para volver -->
+    <button id="back-to-vehicles-2" class="btn btn-link mt-3">
+        &larr; Volver a Vehículos
+    </button>
 </div>

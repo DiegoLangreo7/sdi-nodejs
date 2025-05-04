@@ -1,6 +1,6 @@
 $(document).ready(function() {
     const API = '/api/v1.0';
-    let token = getCookie('token') || '';
+    let token = Cookies.get('token') || '';
 
     function showNav(auth) {
         $('#nav-login')[ auth ? 'addClass' : 'removeClass' ]('d-none');
@@ -16,7 +16,7 @@ $(document).ready(function() {
     $('#btn-vehicles').click(() => loadWidget('widget-vehicles.html', loadVehicles));
     $('#btn-mytrips').click(() => loadWidget('widget-trayectos-usuario.html', loadMyTrips));
     $('#btn-logout').click(() => {
-        deleteCookie('token');
+        Cookies.remove('token');
         token = '';
         showNav(false);
         loadWidget('widget-login.html');
@@ -42,16 +42,14 @@ $(document).ready(function() {
         })
             .done(function(res) {
                 token = res.token;
-                setCookie('token', token, 1);
+                Cookies.set('token', token, { expires: 1 });
                 showNav(true);
                 loadWidget('widget-vehicles.html', loadVehicles);
             })
             .fail(function(xhr) {
                 $('#login-error').html(
                     `<div class="alert alert-danger">` +
-                    (xhr.status === 401
-                        ? 'Credenciales incorrectas'
-                        : 'Error de servidor') +
+                    (xhr.status === 401 ? 'Credenciales incorrectas' : 'Error de servidor') +
                     `</div>`
                 );
             });
@@ -63,24 +61,20 @@ $(document).ready(function() {
         $.ajax({
             url: API + '/vehicles/available',
             type: 'GET',
-            headers: { token: token }          // ← aquí
+            headers: { token: token }
         })
             .done(function(list) {
                 const $b = $('#vehicles-body').empty();
                 list.forEach(v => {
                     $b.append(
                         `<tr>
-                     <td>${v.plate}</td>
-                     <td>${v.brand} ${v.model}</td>
-                     <td>
-                       <button class="btn btn-sm btn-success btn-start" data-id="${v._id}">
-                         Iniciar trayecto
-                       </button>
-                       <button class="btn btn-sm btn-info btn-view" data-id="${v._id}">
-                         Ver trayectos
-                       </button>
-                     </td>
-                   </tr>`
+                        <td>${v.plate}</td>
+                        <td>${v.brand} ${v.model}</td>
+                        <td>
+                            <button class="btn btn-sm btn-success btn-start" data-id="${v._id}">Iniciar trayecto</button>
+                            <button class="btn btn-sm btn-info btn-view" data-id="${v._id}">Ver trayectos</button>
+                        </td>
+                    </tr>`
                     );
                 });
             })
@@ -104,6 +98,7 @@ $(document).ready(function() {
         $('#start-error').empty();
         $('#start-title').text(`Iniciar Trayecto (${window.currentVehicle})`);
     }
+
     $(document).on('click', '#do-start-trip', function() {
         const odo = Number($('#inp-odo').val());
         const obs = $('#inp-obs').val();
@@ -111,7 +106,7 @@ $(document).ready(function() {
             url: API + '/trayectos/start',
             type: 'POST',
             contentType: 'application/json',
-            headers: { token: token },       // ← aquí
+            headers: { token: token },
             data: JSON.stringify({
                 plate: window.currentVehicle,
                 odometer: odo,
@@ -125,6 +120,7 @@ $(document).ready(function() {
                 $('#start-error').html(`<div class="alert alert-danger">${xhr.responseJSON.message}</div>`);
             });
     });
+
     $(document).on('click', '#back-to-vehicles', () => loadWidget('widget-vehicles.html', loadVehicles));
 
     // --- C4 Listar Trayectos por Vehículo ---
@@ -134,22 +130,18 @@ $(document).ready(function() {
         $.ajax({
             url: API + `/trayectos/vehicle/${window.currentVehicle}`,
             type: 'GET',
-            headers: { token: token }       // ← aquí
+            headers: { token: token }
         })
             .done(function(list) {
                 const $b = $('#trips-vehicle-body').empty();
                 list.forEach(t => {
                     $b.append(
                         `<tr>
-                     <td>${new Date(t.dateTime).toLocaleString()}</td>
-                     <td>${t.endDateTime
-                            ? new Date(t.endDateTime).toLocaleString()
-                            : '—'}</td>
-                     <td>${t.kilometerCount != null
-                            ? t.kilometerCount
-                            : '—'}</td>
-                     <td>${t.userId}</td>
-                   </tr>`
+                        <td>${new Date(t.dateTime).toLocaleString()}</td>
+                        <td>${t.endDateTime ? new Date(t.endDateTime).toLocaleString() : '—'}</td>
+                        <td>${t.kilometerCount != null ? t.kilometerCount : '—'}</td>
+                        <td>${t.userId}</td>
+                    </tr>`
                     );
                 });
             })
@@ -157,6 +149,7 @@ $(document).ready(function() {
                 $('#trips-vehicle-error').html('<div class="alert alert-danger">No autorizado</div>');
             });
     }
+
     $(document).on('click', '#back-to-vehicles-2', () => loadWidget('widget-vehicles.html', loadVehicles));
 
     // --- C5 Mis Trayectos de Usuario ---
@@ -165,22 +158,18 @@ $(document).ready(function() {
         $.ajax({
             url: API + '/trayectos/user',
             type: 'GET',
-            headers: { token: token }       // ← aquí
+            headers: { token: token }
         })
             .done(function(list) {
                 const $b = $('#trips-user-body').empty();
                 list.forEach(t => {
                     $b.append(
                         `<tr>
-                     <td>${t.vehicleId}</td>
-                     <td>${new Date(t.dateTime).toLocaleString()}</td>
-                     <td>${t.endDateTime
-                            ? new Date(t.endDateTime).toLocaleString()
-                            : '—'}</td>
-                     <td>${t.kilometerCount != null
-                            ? t.kilometerCount + ' km'
-                            : '—'}</td>
-                   </tr>`
+                        <td>${t.vehicleId}</td>
+                        <td>${new Date(t.dateTime).toLocaleString()}</td>
+                        <td>${t.endDateTime ? new Date(t.endDateTime).toLocaleString() : '—'}</td>
+                        <td>${t.kilometerCount != null ? t.kilometerCount + ' km' : '—'}</td>
+                    </tr>`
                     );
                 });
             })
@@ -188,4 +177,7 @@ $(document).ready(function() {
                 $('#trips-user-error').html('<div class="alert alert-danger">No autorizado</div>');
             });
     }
+
+    $(document).on('click', '#back-to-vehicles-from-user', () => loadWidget('widget-vehicles.html', loadVehicles));
+
 });
