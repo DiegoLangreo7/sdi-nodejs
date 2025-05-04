@@ -233,10 +233,8 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
 
         // Acceder al formulario de vehículos
-        PO_PrivateView.checkClick(driver, "//*[@id='userDropDown']", 1);
-        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
-
-
+        PO_PrivateView.checkClick(driver, "//*[@id='vehicleDropDown']", 0);
+        PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/add']", 0);
 
         String plate = "O2425AA";
         String vin = "VIN99999999999999";
@@ -245,6 +243,32 @@ class Sdi2425Entrega2TestApplicationTests {
         String fuel = "Gasolina";
 
         PO_AddVehicleView.fillForm(driver, plate, vin, brand, model, fuel);
+
+        // Ir a la última página de la lista de vehículos
+        WebElement lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[4]/a"));
+        lastPageLink.click();
+
+        // Esperar a que se carguen los elementos de la tabla
+        List<WebElement> vehicleLst = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr", PO_View.getTimeout());
+        Assertions.assertEquals(1, vehicleLst.size());
+
+        List<WebElement> checkboxes = driver.findElements(By.cssSelector("input[type='checkbox'][name='selectedVehicles']"));
+        checkboxes.get(checkboxes.size()-1).click();
+
+        // Borramos el vehículo para que no de colisión con las siguientes pruebas
+        WebElement deleteButton = driver.findElement(By.xpath("//*[@id=\"deleteButton\"]"));
+        deleteButton.click();
+
+        // Ir a la última página de la lista de vehículos
+        lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[1]/a"));
+        lastPageLink.click();
+        lastPageLink = driver.findElement(By.xpath("/html/body/div/div/nav/ul/li[3]/a"));
+        lastPageLink.click();
+
+        // Revisar que se elimino
+        vehicleLst = SeleniumUtils.waitLoadElementsBy(driver, "free", "//tbody/tr", PO_View.getTimeout());
+        Assertions.assertEquals(5, vehicleLst.size());
+
     }
 
     @Test
