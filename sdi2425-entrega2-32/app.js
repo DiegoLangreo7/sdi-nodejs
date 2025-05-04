@@ -65,11 +65,7 @@ app.use(function (req, res, next) {
 const connectionString = "mongodb://localhost:27017";
 const dbClient = new MongoClient(connectionString);
 
-usersRepository.init(app, dbClient);
-vehiclesRepository.init(app, dbClient);
-trayectosRepository.init(app, dbClient,usersRepository,vehiclesRepository);
-refuelingRepository.init(app, dbClient);
-logsRepository.init(app, dbClient);
+
 
 // Middleware para registrar todas las peticiones
 const logPetMiddleware = require("./routes/logPetRouter");

@@ -141,5 +141,19 @@ module.exports = {
             console.error("❌ Error buscando vehículo por _id:", error);
             throw error;
         }
+    },
+
+    update: async function (filter, updateFields) {
+        try {
+            const db = this.dbClient.db(this.database);
+            const col = db.collection(this.collectionName);
+            return await col.updateMany(
+                filter,
+                { $set: updateFields }
+            );
+        } catch (error) {
+            console.error("❌ Error actualizando vehículo:", error);
+            throw error;
+        }
     }
 }

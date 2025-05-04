@@ -746,9 +746,9 @@ class Sdi2425Entrega2TestApplicationTests {
     public void PR37() {
         // iniciamos sesion con usuario 10000001S y le creamos un trayecto con el coche CCC123
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
 
-        PO_AddTrayectoView.addTrayecto(driver, "CCC123");
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -759,6 +759,8 @@ class Sdi2425Entrega2TestApplicationTests {
         String checkText =  "Los repostajes para esa matrícula son:";
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
+
+        PO_EndTrayectoView.endTrayecto(driver, 1);  // finalizamos trayecto correctamente
     }
 
     /**
@@ -771,9 +773,7 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario con un usuario que no tiene trayecto asignado
-        PO_LoginView.fillLoginForm(driver, "10000002S", "Us3r@2-PASSW");
-
-
+        PO_LoginView.fillLoginForm(driver, "10000006S", "Us3r@6-PASSW");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//a[@id='refuelingDropDown']", 0);
@@ -795,7 +795,9 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
+        // añadimos un trayecto
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//a[@id='refuelingDropDown']", 0);
@@ -808,6 +810,8 @@ class Sdi2425Entrega2TestApplicationTests {
         String checkText = "Nombre de la Estación de Servicio:";
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
+
+        PO_EndTrayectoView.endTrayecto(driver, 2);  // finalizamos trayecto correctamente
     }
 
     /**
@@ -819,7 +823,8 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -841,6 +846,8 @@ class Sdi2425Entrega2TestApplicationTests {
         checkText = "El precio del combustible debe ser positivo.";
         result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
+
+        PO_EndTrayectoView.endTrayecto(driver, 3);  // finalizamos trayecto correctamente
     }
 
     /**
@@ -852,7 +859,9 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
+
+        PO_AddTrayectoView.addTrayecto(driver, "DDD456");
 
         // Entramos en la opción de añadir repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -865,11 +874,13 @@ class Sdi2425Entrega2TestApplicationTests {
         String checkText = "Nombre de la Estación de Servicio:";
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
         Assertions.assertEquals(checkText, result.get(0).getText());
+
+        PO_EndTrayectoView.endTrayecto(driver, 4);  // finalizamos trayecto correctamente
     }
 
     /**
-     * Mostrar el listado de repostajes  y comprobar que se muestran todos los realizados por el vehiculo con matrícula seleccionada.
-     * Vehiculo: CCC123, repostaje con nombre de estacion Station
+     * Mostrar el listado de repostajes y comprobar que se muestran todos los realizados por el vehiculo con matrícula seleccionada.
+     * Vehiculo: DDD456, repostaje con nombre de estacion "Station"
      */
     @Test
     @Order(42)
@@ -877,9 +888,7 @@ class Sdi2425Entrega2TestApplicationTests {
         //Vamos al formulario de logueo.
         PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
         //Rellenamos el formulario
-        PO_LoginView.fillLoginForm(driver, "10000001S", "Us3r@1-PASSW");
-
-        PO_EndTrayectoView.endTrayecto(driver,1000);
+        PO_LoginView.fillLoginForm(driver, "10000005S", "Us3r@5-PASSW");
 
         // Entramos en la opción de ver repostaje
         PO_PrivateView.checkClick(driver, "//*[@id='refuelingDropDown']", 0);
@@ -1367,7 +1376,7 @@ class Sdi2425Entrega2TestApplicationTests {
         Assertions.assertTrue(response.getBody().asString().contains("La cantidad de combustible no puede contener espacios en blanco al principio o al final o ser negativa"));
 
         // finalizamos el trayecto creado
-        PO_EndTrayectoView.endTrayecto(driver, 10000);
+        PO_EndTrayectoView.endTrayecto(driver, 202);
     }
 
     /**
@@ -1416,7 +1425,7 @@ class Sdi2425Entrega2TestApplicationTests {
         Assertions.assertTrue(response.getBody().asString().contains("El odómetro debe ser mayor que el odómetro inicial del trayecto"));
 
         // finalizamos el trayecto creado
-        PO_EndTrayectoView.endTrayecto(driver, 1000);
+        PO_EndTrayectoView.endTrayecto(driver, 203);
     }
 
     /**
