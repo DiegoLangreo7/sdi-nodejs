@@ -1896,6 +1896,31 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * Prueba Cliente ligero JQuery/Ajax
+     * [PR62]
+     * Acceder a la lista de trayectos de un vehículo, la lista debe contener al menos tres trayectos.
+     */
+    @Test
+    @Order(62)
+    public void PR62() {
+        // vamos a la URL del API
+        driver.navigate().to(URL_API);
+        PO_PrivateView.checkClick(driver, "//*[@id='btn-login']", 0);
+
+        // Iniciamos sesión con el usuario 10000004S
+        PO_LoginView.inicioSesionClientRest(driver, "empleado4@example.com", "Us3r@4-PASSW");
+
+        // Comprobamos que seguimos en la vista de listado de vehículos y seleccionamos ver los trayectos del segundo vehículo (9999KKK)
+        SeleniumUtils.textIsPresentOnPage(driver, "Matrícula");
+        PO_PrivateView.checkClick(driver, "//*[@id='vehicles-body']/tr[2]/td[3]/button[2]", 0);
+
+        // Comprobamos que tiene más de 3 repostajes
+        List<WebElement> filas = driver.findElements(By.cssSelector("#trips-vehicle-body tr"));
+        Assertions.assertEquals(10, filas.size());
+
+    }
+
+    /**
+     * Prueba Cliente ligero JQuery/Ajax
      * [PR63]
      * Mostrar listado de trayectos realizados por él mismo
      */
