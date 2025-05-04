@@ -71,8 +71,8 @@ $(document).ready(function() {
                         <td>${v.plate}</td>
                         <td>${v.brand} ${v.model}</td>
                         <td>
-                            <button class="btn btn-sm btn-success btn-start" data-id="${v._id}">Iniciar trayecto</button>
-                            <button class="btn btn-sm btn-info btn-view" data-id="${v._id}">Ver trayectos</button>
+                            <button class="btn btn-sm btn-success btn-start" data-id="${v.plate}">Iniciar trayecto</button>
+                            <button class="btn btn-sm btn-info btn-view" data-id="${v.plate}">Ver trayectos</button>
                         </td>
                     </tr>`
                     );
@@ -114,7 +114,8 @@ $(document).ready(function() {
             })
         })
             .done(() => {
-                loadWidget('widget-trayectos-vehiculo.html', loadTripsByVehicle);
+                const plate = window.currentVehicle;
+                loadWidget('widget-trayectos-vehiculo.html', () => loadTripsByVehicle(plate));
             })
             .fail(xhr => {
                 $('#start-error').html(`<div class="alert alert-danger">${xhr.responseJSON.message}</div>`);
@@ -124,11 +125,17 @@ $(document).ready(function() {
     $(document).on('click', '#back-to-vehicles', () => loadWidget('widget-vehicles.html', loadVehicles));
 
     // --- C4 Listar Trayectos por Vehículo ---
-    function loadTripsByVehicle() {
+    function loadTripsByVehicle(plate) {
+        const vehiclePlate = plate || window.currentVehicle;
+        if (!vehiclePlate) {
+            console.error("No se ha especificado un vehículo.");
+            return;
+        }
+
         $('#trips-vehicle-error').empty();
-        $('#trips-vehicle-title').text(`Trayectos de Vehículo ${window.currentVehicle}`);
+        $('#trips-vehicle-title').text(`Trayectos de Vehículo ${vehiclePlate}`);
         $.ajax({
-            url: API + `/trayectos/vehicle/${window.currentVehicle}`,
+            url: API + `/trayectos/vehicle/${vehiclePlate}`,
             type: 'GET',
             headers: { token: token }
         })

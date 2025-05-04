@@ -11,8 +11,11 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -1451,14 +1454,9 @@ class Sdi2425Entrega2TestApplicationTests {
     public void PR57() {
         // vamos a la URL del API
         driver.navigate().to(URL_API);
-        PO_PrivateView.checkClick(driver, "//*[@id='btn-login']", 0);
-
-        SeleniumUtils.waitSeconds(driver, 2);
 
         // Iniciamos sesión con el usuario 10000001S
-        PO_LoginView.fillLoginFormEmail(driver, "empleado1@example.com", "Us3r@1-PASSW");
-
-        SeleniumUtils.waitSeconds(driver, 2);
+        PO_LoginView.inicioSesionClientRest(driver, "empleado1@example.com", "Us3r@1-PASSW");
 
         // Comprobamos que se inició sesión correctamente
         SeleniumUtils.textIsPresentOnPage(driver, "Matrícula");
@@ -1477,7 +1475,7 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_PrivateView.checkClick(driver, "//*[@id='btn-login']", 0);
 
         // Iniciamos sesión con el usuario 10000001S
-        PO_LoginView.fillLoginFormEmail(driver, "empleado1@example.com", "PASSW");
+        PO_LoginView.inicioSesionClientRest(driver, "empleado1@example.com", "PASSW");
 
         // Comprobamos que seguimos en la vista de login
         SeleniumUtils.textIsPresentOnPage(driver, "Correo electrónico");
@@ -1485,7 +1483,7 @@ class Sdi2425Entrega2TestApplicationTests {
 
     /**
      * Prueba Cliente ligero JQuery/Ajax
-     * [PR58]
+     * [PR59]
      * Inicio de sesión con datos inválidos, email existente pero contraseña vacía.
      */
     @Test
@@ -1496,9 +1494,62 @@ class Sdi2425Entrega2TestApplicationTests {
         PO_PrivateView.checkClick(driver, "//*[@id='btn-login']", 0);
 
         // Iniciamos sesión con el usuario 10000001S
-        PO_LoginView.fillLoginFormEmail(driver, "empleado1@example.com", "");
+        PO_LoginView.inicioSesionClientRest(driver, "empleado1@example.com", "");
 
         // Comprobamos que seguimos en la vista de login
         SeleniumUtils.textIsPresentOnPage(driver, "Correo electrónico");
+    }
+
+    /**
+     * Prueba Cliente ligero JQuery/Ajax
+     * [PR60]
+     * Mostrar listado de vehículos disponibles y comprobar que se muestran los que no están siendo utilizados.
+     * presencia de todas las matrículas semilla y ausencia de duplicados.
+     */
+    @Test
+    @Order(60)
+    public void PR60() {
+        // vamos a la URL del API
+        driver.navigate().to(URL_API);
+        PO_PrivateView.checkClick(driver, "//*[@id='btn-login']", 0);
+
+        // Iniciamos sesión con el usuario 10000001S
+        PO_LoginView.inicioSesionClientRest(driver, "empleado1@example.com", "Us3r@1-PASSW");
+
+        // Comprobamos que seguimos en la vista de listado de vehiculos
+        SeleniumUtils.textIsPresentOnPage(driver, "Matrícula");
+
+        // Comprobamos que las matrículas de los vehiculos semilla están (ninguno tiene trayecto activo)
+        String[] expectedPlates = { "CCC123", "HHH098", "KKK999", "ABC123", "DDD456" };
+
+        for (String expected : expectedPlates) {
+            SeleniumUtils.textIsPresentOnPage(driver, expected);
+        }
+    }
+
+    /**
+     * Prueba Cliente ligero JQuery/Ajax
+     * [PR61]
+     * Sobre el listado de vehículos, iniciar un trayecto en el vehículo DDD456. Se mostrará el listado de trayectos
+     * para ese vehículo y aparecerá el vehículo con el trayecto en curso que acabamos de registrar.
+     */
+    @Test
+    @Order(61)
+    public void PR61() {
+        // vamos a la URL del API
+        driver.navigate().to(URL_API);
+        PO_PrivateView.checkClick(driver, "//*[@id='btn-login']", 0);
+
+        // Iniciamos sesión con el usuario 10000001S
+        PO_LoginView.inicioSesionClientRest(driver, "empleado6@example.com", "Us3r@6-PASSW");
+
+        // Comprobamos que seguimos en la vista de listado de vehiculos
+        SeleniumUtils.textIsPresentOnPage(driver, "Matrícula");
+
+        // hacemos clic en iniciar trayecto del vehículo DDD456
+        PO_PrivateView.checkClick(driver, "//*[@id='vehicles-body']/tr[5]/td[3]/button[1]", 0);
+
+        // rellenamos el formulario
+        PO_AddTrayectoView.addTrayectoClienteRest(driver, "100", "Trayecto cliente rest");
     }
 }

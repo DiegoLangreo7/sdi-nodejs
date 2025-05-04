@@ -3,6 +3,8 @@ package com.uniovi.sdi2425entrega2test.n.pageobjects;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class PO_LoginView extends PO_NavView {
 
@@ -32,6 +34,16 @@ public class PO_LoginView extends PO_NavView {
 		//Pulsar el boton de Alta.
 		By boton = By.className("btn-primary");
 		driver.findElement(boton).click();
+	}
+
+	static public void inicioSesionClientRest(WebDriver driver, String emailp, String passwordo) {
+		WebDriverWait wait = new WebDriverWait(driver, 2);
+		WebElement loginNav = wait.until(ExpectedConditions.elementToBeClickable(By.id("btn-login")));
+		loginNav.click();
+		PO_LoginView.fillLoginFormEmail(driver, "empleado1@example.com", "Us3r@1-PASSW");
+		loginNav = wait.until(ExpectedConditions.elementToBeClickable(By.id("btn-login")));
+		loginNav.click();
+		PO_LoginView.fillLoginFormEmail(driver, emailp, passwordo);
 	}
 
 	static public void login(WebDriver driver,String user, String password, String checkText) {
