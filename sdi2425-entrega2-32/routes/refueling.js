@@ -1,3 +1,49 @@
+function checkWhitespacesStartEnd(valor, campo) {
+    if (valor.charAt(0) === ' ') {
+        return "El campo '" + campo + "' no puede comenzar con espacio en blanco.";
+    } else if (valor.charAt(valor.length - 1 ) === ' ') {
+        return "El campo '" + campo + "' no puede acabar en espacio en blanco.";
+    }
+    return "";
+}
+
+function validateRefueling(refueling) {
+    const errors = [];
+    if (!refueling.stationName || !refueling.price || !refueling.amount || !refueling.tankFull || !refueling.odometer
+        || refueling.stationName.trim() === '' || refueling.price.trim() === '' || refueling.amount.trim() === ''
+        || refueling.tankFull.trim() === '' || refueling.odometer.trim() === '') {
+        errors.push("Todos los campos, menos las observaciones, son obligatorios.");
+    }
+
+    let mensaje = checkWhitespacesStartEnd(refueling.stationName, "Nombre de la estación");
+    if (mensaje.length > 1) {
+        errors.push(mensaje);
+    }
+    mensaje = checkWhitespacesStartEnd(refueling.price, "Precio del combustible");
+    if (mensaje.length > 1) {
+        errors.push(mensaje);
+    }
+    mensaje = checkWhitespacesStartEnd(refueling.amount, "Cantidad de combustible repostado");
+    if (mensaje.length > 1) {
+        errors.push(mensaje);
+    }
+    mensaje = checkWhitespacesStartEnd(refueling.odometer, "Odómetro");
+    if (mensaje.length > 1) {
+        errors.push(mensaje);
+    }
+    if (parseFloat(refueling.price) < 0) {
+        errors.push("El precio del combustible debe ser positivo.")
+    }
+    if (parseFloat(refueling.amount) < 0) {
+        errors.push("La cantidad de combustible repostado debe ser positivo.")
+    }
+    if (parseInt(refueling.odometer) <= refueling.trayecto.odometer) {
+        errors.push("El odómetro debe ser mayor que el odómetro al inicio del trayecto.")
+    }
+    return errors;
+}
+
+
 module.exports = function (app, refuelingRepository, vehicleRepository, usersRepository, trayectoRepository) {
     app.get('/refueling/add', async function (req, res) {
         let user = await usersRepository.findUser({ dni: req.session.user.dni }, {});
@@ -11,53 +57,10 @@ module.exports = function (app, refuelingRepository, vehicleRepository, usersRep
 
     app.post("/refueling/add", async function (req, res) {
         const { stationName, price, amount, tankFull, odometer, observation } = req.body;
-        const errors = [];
 
         let user = await usersRepository.findUser({ dni: req.session.user.dni }, {});
         let trayecto = await trayectoRepository.findOne({userId: user._id, active: true});
         let vehicle = await vehicleRepository.findOne({ _id: trayecto.vehicleId });
-
-        if (!stationName || !price || !amount || !tankFull || !odometer || stationName.trim() === '' || price.trim() === '' || amount.trim() === '' || tankFull.trim() === '' || odometer.trim() === '') {
-            errors.push("Todos los campos, menos las observaciones, son obligatorios.");
-        }
-
-        let mensaje = checkWhitespacesStartEnd(stationName, "Nombre de la estación");
-        if (mensaje.length > 1) {
-            errors.push(mensaje);
-        }
-        mensaje = checkWhitespacesStartEnd(price, "Precio del combustible");
-        if (mensaje.length > 1) {
-            errors.push(mensaje);
-        }
-        mensaje = checkWhitespacesStartEnd(amount, "Cantidad de combustible repostado");
-        if (mensaje.length > 1) {
-            errors.push(mensaje);
-        }
-        mensaje = checkWhitespacesStartEnd(odometer, "Odómetro");
-        if (mensaje.length > 1) {
-            errors.push(mensaje);
-        }
-        if (parseFloat(price) < 0) {
-            errors.push("El precio del combustible debe ser positivo.")
-        }
-        if (parseFloat(amount) < 0) {
-            errors.push("La cantidad de combustible repostado debe ser positivo.")
-        }
-        if (parseInt(odometer) <= trayecto.odometer) {
-            errors.push("El odómetro debe ser mayor que el odómetro al inicio del trayecto.")
-        }
-
-        if (errors.length > 0) {
-            return res.render("refueling/add.twig", {
-                errors,
-                stationName,
-                price,
-                amount,
-                tankFull,
-                odometer,
-                observation
-            });
-        }
 
         const refueling = {
             stationName,
@@ -71,8 +74,22 @@ module.exports = function (app, refuelingRepository, vehicleRepository, usersRep
             vehiclePlate: vehicle.plate
         };
 
+        const errors = validateRefueling(refueling);
+
+        if (errors.length > 0) {
+            return res.render("refueling/add.twig", {
+                errors,
+                stationName,
+                price,
+                amount,
+                tankFull,
+                odometer,
+                observation
+            });
+        }
+
         try {
-            let idRepostaje = await refuelingRepository.insertRefueling(refueling);
+            await refuelingRepository.insertRefueling(refueling);
             res.redirect("/refueling/list/" + refueling.vehiclePlate);
         } catch (error) {
             console.error("Error insertando repostaje:", error);
@@ -117,14 +134,4 @@ module.exports = function (app, refuelingRepository, vehicleRepository, usersRep
             res.render("refueling/list.twig", { refuelings: [], currentPage: 1, totalPages: 1, errors: ["No se pudo cargar la lista."] });
         }
     });
-
-
-    function checkWhitespacesStartEnd(valor, campo) {
-        if (valor.charAt(0) === ' ') {
-            return "El campo '" + campo + "' no puede comenzar con espacio en blanco.";
-        } else if (valor.charAt(valor.length - 1 ) === ' ') {
-            return "El campo '" + campo + "' no puede acabar en espacio en blanco.";
-        }
-        return "";
-    }
 };
