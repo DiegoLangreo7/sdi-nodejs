@@ -1,3 +1,9 @@
+/**
+ * Generates a strong 12-character password including:
+ * at least one uppercase letter, one lowercase letter, one digit,
+ * and one special character.
+ * @returns {string} A secure random password
+ */
 function generateStrongPassword() {
     const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     const lower = "abcdefghijklmnopqrstuvwxyz";
@@ -14,19 +20,38 @@ function generateStrongPassword() {
     for (let i = 4; i < 12; i++) {
         password += all[Math.floor(Math.random() * all.length)];
     }
+
+    // Shuffle characters to avoid predictable patterns
     return password.split('').sort(() => 0.5 - Math.random()).join('');
 }
 
+/**
+ * Configures employee-related routes in the Express app.
+ *
+ * @param {Express.Application} app - The Express application instance.
+ * @param {Object} usersRepository - Data access layer for user-related operations.
+ * @param {Object} logsRepository - Repository used to log events (e.g., user creation).
+ */
 module.exports = function (app, usersRepository, logsRepository) {
 
+    /**
+     * GET /employees/add
+     * Renders the form to add a new employee.
+     */
     app.get("/employees/add", function (req, res) {
         res.render("employees/add.twig", { errors: [] });
     });
 
+    /**
+     * POST /employees/add
+     * Processes the employee creation form. Validates input,
+     * generates a password, encrypts it, stores the employee, and logs the action.
+     */
     app.post("/employees/add", async function (req, res) {
         const { dni, name, lastName, email } = req.body;
         const errors = [];
 
+        // Basic field validations
         if (!dni || !name || !lastName || !email ||
             dni.trim() === '' || name.trim() === '' || lastName.trim() === '' || email.trim() === '') {
             errors.push("Todos los campos son obligatorios.");
@@ -44,6 +69,7 @@ module.exports = function (app, usersRepository, logsRepository) {
             errors.push("Formato de email incorrecto.");
         }
 
+        // Check for duplicate DNI
         try {
             const existingUser = await usersRepository.findUser({ dni });
             if (existingUser) {
@@ -58,11 +84,13 @@ module.exports = function (app, usersRepository, logsRepository) {
             return res.render("employees/add.twig", { errors, dni, name, lastName, email });
         }
 
+        // Generate and encrypt password
         const passwordRaw = generateStrongPassword();
         const securePassword = app.get("crypto").createHmac('sha256', app.get('clave'))
             .update(passwordRaw)
             .digest("hex");
 
+        // Build user object
         const user = {
             dni,
             name,
@@ -72,6 +100,7 @@ module.exports = function (app, usersRepository, logsRepository) {
             role: "standard"
         };
 
+        // Save to database and log the event
         try {
             await usersRepository.insertUser(user);
             await logsRepository.insertLog({
@@ -96,6 +125,10 @@ module.exports = function (app, usersRepository, logsRepository) {
         }
     });
 
+    /**
+     * GET /employees/list
+     * Displays a paginated list of employees.
+     */
     app.get("/employees/list", async function (req, res) {
         const page = parseInt(req.query.page) || 1;
         const limit = 5;
@@ -118,6 +151,10 @@ module.exports = function (app, usersRepository, logsRepository) {
         }
     });
 
+    /**
+     * GET /employees/edit/:dni
+     * Loads the form to edit an employee's details.
+     */
     app.get("/employees/edit/:dni", async function (req, res) {
         try {
             const employee = await usersRepository.findUser({ dni: req.params.dni });
@@ -129,11 +166,16 @@ module.exports = function (app, usersRepository, logsRepository) {
         }
     });
 
+    /**
+     * POST /employees/edit/:dni
+     * Processes the submitted form to update an employee's data.
+     */
     app.post("/employees/edit/:dni", async function (req, res) {
         const { dni, name, lastName, email, role } = req.body;
         const dniOriginal = req.params.dni;
         const errors = [];
 
+        // Validations
         if (!dni || !name || !lastName || !email ||
             dni.trim() === '' || name.trim() === '' || lastName.trim() === '' || email.trim() === '') {
             errors.push("Todos los campos son obligatorios.");
@@ -177,7 +219,6 @@ module.exports = function (app, usersRepository, logsRepository) {
 
         try {
             await usersRepository.update({ dni: dniOriginal }, updateFields);
-
             const updatedEmployee = { ...updateFields };
             if (req.session.user.role === 'admin') {
                 updatedEmployee.role = role;
@@ -197,7 +238,10 @@ module.exports = function (app, usersRepository, logsRepository) {
         }
     });
 
-
+    /**
+     * GET /employees/delete/:dni
+     * Deletes an employee based on DNI.
+     */
     app.get("/employees/delete/:dni", async function (req, res) {
         const dni = req.params.dni;
 
@@ -210,7 +254,10 @@ module.exports = function (app, usersRepository, logsRepository) {
         }
     });
 
-    // Mostrar detalles de un empleado
+    /**
+     * GET /employees/details/:dni
+     * Displays the detailed view of an employee.
+     */
     app.get("/employees/details/:dni", async function (req, res) {
         try {
             const employee = await usersRepository.findUser({ dni: req.params.dni });
