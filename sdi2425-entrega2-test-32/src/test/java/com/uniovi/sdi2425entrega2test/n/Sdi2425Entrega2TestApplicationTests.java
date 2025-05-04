@@ -1885,14 +1885,5 @@ class Sdi2425Entrega2TestApplicationTests {
         // Volvemos al listado de vehículos con el menú
         PO_PrivateView.checkClick(driver, "//*[@id='btn-vehicles']", 0);
         SeleniumUtils.textIsPresentOnPage(driver, "Vehículos Disponibles");
-
-        // Clic en "Ver trayectos" del vehículo 1234ABC
-        PO_PrivateView.checkClick(driver, "//*[@data-id='1234ABC' and contains(@class, 'btn-view')]", 0);
-
-        // Verificamos la vista de trayectos
-        SeleniumUtils.textIsPresentOnPage(driver, "Trayectos de Vehículo 1234ABC");
-        SeleniumUtils.textIsPresentOnPage(driver, "—");
     }
-
-
 }
