@@ -6,8 +6,7 @@ module.exports = function(
     usersRepository,
     logsRepository
 ) {
-    // --- Validadores declarados en este archivo ---
-    // Valida al iniciar un trayecto
+
     async function validateAddTrayecto(data) {
         const errors = [];
         if (await trayectosRepository.findOne({userId:data.userId,active:true})) {
@@ -24,7 +23,7 @@ module.exports = function(
         const ogTrayecto = await trayectosRepository.findOne({ _id: new ObjectId(data.id) });
         const user = await usersRepository.findUser({dni:currentUserDni});
 
-        // 2) Solo el propietario y si está activo
+
         if (ogTrayecto.userId.toString() !== user._id.toString() || ogTrayecto.active !== true) {
             errors.push({
                 field: '_global',
@@ -51,7 +50,7 @@ module.exports = function(
         return errors;
     }
 
-    // Formulario para iniciar un trayecto
+
     app.get('/trayectos/add', async (req, res, next) => {
         try {
             const { docs: vehicles } = await vehiclesRepository.getAllVehicles();
@@ -66,7 +65,7 @@ module.exports = function(
     });
 
 
-    // Procesar inicio de trayecto
+
     app.post('/trayectos/add', async (req, res, next) => {
         try {
             const dni = req.session.user.dni || req.session.user;
@@ -116,7 +115,7 @@ module.exports = function(
         }
     });
 
-    // Listado de trayectos de usuario
+
     app.get('/trayectos/user/list', async (req, res, next) => {
         try {
             // 1) Paginación: página actual y tamaño de página
@@ -128,7 +127,7 @@ module.exports = function(
             const user = await usersRepository.findUser({dni:dni});
             const filter = { userId:user._id };
 
-            // 3) Opciones de consulta (ordena por fecha de inicio)
+
             const options = {
                 sort: { dateTime: -1 }   // o el campo que corresponda
             };
@@ -193,7 +192,7 @@ module.exports = function(
     });
 
 
-    // Formulario para finalizar el trayecto activo
+
     app.get('/trayectos/end', async (req, res, next) => {
         try {
 
@@ -212,17 +211,17 @@ module.exports = function(
         }
     });
 
-    // Procesar fin de trayecto
+
     app.post('/trayectos/end/:id', async (req, res, next) => {
         try {
             const id              = req.params.id;
             const currentUserDni  = req.session.user.dni;
             const data            = { id, odometer: req.body.odometer };
 
-            // Lanzamos validaciones
+
             const errors = await validateEndTrayecto(data, currentUserDni);
             if (errors.length) {
-                // Si hay errores, recargamos el formulario con datos y mensajes
+
                 const ogTrayecto = await trayectosRepository.findOne({ _id: new ObjectId(id) });
                 const vehicle    = ogTrayecto
                     ? await vehiclesRepository.findOne({ _id: ogTrayecto.vehicleId })
@@ -239,12 +238,12 @@ module.exports = function(
                 });
             }
 
-            // Si pasa validación, calculamos kilómetros recorridos
+
             const og           = await trayectosRepository.findOne({ _id: new ObjectId(id) });
             const newOdo       = Number(data.odometer);
             const kilometerCount = newOdo - og.odometer;
 
-            // Actualizamos en BD
+
             await trayectosRepository.update(
                 { _id: new ObjectId(id) },
                 {
@@ -256,20 +255,20 @@ module.exports = function(
                 }
             );
 
-            // Actualizamos el odómetro del vehículo en la base de datos
+
             await vehiclesRepository.update(
                 { _id: og.vehicleId },
                 { kilometerCount: newOdo }
             );
 
-            // Redirigimos al historial de ese vehículo
+
             res.redirect(`/trayectos/history/${og.vehicleId}`);
         } catch (err) {
             next(err);
         }
     });
 
-    // Historial de trayectos de un vehículo
+
     app.get("/trayectos/history/:vehicleId", async (req, res, next) => {
         try {
 
