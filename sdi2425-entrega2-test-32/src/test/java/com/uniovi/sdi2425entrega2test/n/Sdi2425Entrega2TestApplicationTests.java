@@ -1869,24 +1869,30 @@ class Sdi2425Entrega2TestApplicationTests {
     @Test
     @Order(61)
     public void PR61() {
-        // vamos a la URL del API
         driver.navigate().to(URL_API);
         PO_PrivateView.checkClick(driver, "//*[@id='btn-login']", 0);
 
-        // Iniciamos sesión con el usuario 10000006S
         PO_LoginView.inicioSesionClientRest(driver, "empleado6@example.com", "Us3r@6-PASSW");
 
-        // Comprobamos que seguimos en la vista de listado de vehículos
-        SeleniumUtils.textIsPresentOnPage(driver, "Matrícula");
+        SeleniumUtils.textIsPresentOnPage(driver, "Vehículos Disponibles");
 
-        // hacemos clic en iniciar trayecto del vehículo 1234CCC
-        PO_PrivateView.checkClick(driver, "//*[@id='vehicles-body']/tr[5]/td[3]/button[1]", 0);
+        // Hacemos clic en "Iniciar trayecto" del vehículo 1234ABC
+        PO_PrivateView.checkClick(driver, "//*[@data-id='1234ABC' and contains(@class, 'btn-start')]", 0);
 
-        // rellenamos el formulario
+        // Rellenamos el formulario
         PO_AddTrayectoView.addTrayectoClienteRest(driver, "100", "Trayecto cliente rest");
 
-        // Comprobamos que se muestra la vista de trayectos para el vehículo 1234CCC y que tiene un trayecto activo (aparece '—' en fin de trayecto).
-        SeleniumUtils.textIsPresentOnPage(driver, "Inicio");
+        // Volvemos al listado de vehículos con el menú
+        PO_PrivateView.checkClick(driver, "//*[@id='btn-vehicles']", 0);
+        SeleniumUtils.textIsPresentOnPage(driver, "Vehículos Disponibles");
+
+        // Clic en "Ver trayectos" del vehículo 1234ABC
+        PO_PrivateView.checkClick(driver, "//*[@data-id='1234ABC' and contains(@class, 'btn-view')]", 0);
+
+        // Verificamos la vista de trayectos
+        SeleniumUtils.textIsPresentOnPage(driver, "Trayectos de Vehículo 1234ABC");
         SeleniumUtils.textIsPresentOnPage(driver, "—");
     }
+
+
 }

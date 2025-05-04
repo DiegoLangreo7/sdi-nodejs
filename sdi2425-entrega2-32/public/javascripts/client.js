@@ -1,14 +1,21 @@
-$(document).ready(function() {
+$(document).ready(function () {
     const API = '/api/v1.0';
     let token = Cookies.get('token') || '';
 
     function showNav(auth) {
-        $('#nav-login')[ auth ? 'addClass' : 'removeClass' ]('d-none');
-        $('#nav-vehicles, #nav-mytrips, #nav-logout')[ auth ? 'removeClass' : 'addClass' ]('d-none');
+        $('#nav-login')[auth ? 'addClass' : 'removeClass']('d-none');
+        $('#nav-vehicles, #nav-mytrips, #nav-logout')[auth ? 'removeClass' : 'addClass']('d-none');
     }
 
     function loadWidget(file, callback) {
-        $('#widget-container').load(file, callback);
+        $('#widget-container').load(`${file}`, function (response, status, xhr) {
+            if (status === 'error') {
+                console.error(`❌ Error cargando ${file}:`, xhr.status, xhr.statusText);
+                $('#widget-container').html(`<div class="alert alert-danger">Error cargando widget: ${file}</div>`);
+            } else {
+                if (callback) callback();
+            }
+        });
     }
 
     // --- Navegación ---
@@ -32,7 +39,7 @@ $(document).ready(function() {
     }
 
     // --- C1 Login ---
-    $(document).on('click', '#do-login', function() {
+    $(document).on('click', '#do-login', function () {
         const email = $('#inp-email').val(), pwd = $('#inp-pass').val();
         $.ajax({
             url: API + '/users/login',
@@ -40,13 +47,13 @@ $(document).ready(function() {
             contentType: 'application/json',
             data: JSON.stringify({ email, password: pwd })
         })
-            .done(function(res) {
+            .done(function (res) {
                 token = res.token;
                 Cookies.set('token', token, { expires: 1 });
                 showNav(true);
                 loadWidget('widget-vehicles.html', loadVehicles);
             })
-            .fail(function(xhr) {
+            .fail(function (xhr) {
                 $('#login-error').html(
                     `<div class="alert alert-danger">` +
                     (xhr.status === 401 ? 'Credenciales incorrectas' : 'Error de servidor') +
@@ -63,7 +70,7 @@ $(document).ready(function() {
             type: 'GET',
             headers: { token: token }
         })
-            .done(function(list) {
+            .done(function (list) {
                 const $b = $('#vehicles-body').empty();
                 list.forEach(v => {
                     $b.append(
@@ -84,13 +91,14 @@ $(document).ready(function() {
     }
 
     // Acciones de fila Vehículos
-    $(document).on('click', '.btn-start', function() {
+    $(document).on('click', '.btn-start', function () {
         window.currentVehicle = $(this).data('id');
         loadWidget('widget-start-trayecto.html', initStartForm);
     });
-    $(document).on('click', '.btn-view', function() {
+
+    $(document).on('click', '.btn-view', function () {
         window.currentVehicle = $(this).data('id');
-        loadWidget('widget-trayectos-vehiculo.html', loadTripsByVehicle);
+        loadWidget('widget-trayectos-vehiculo.html', () => loadTripsByVehicle(window.currentVehicle));
     });
 
     // --- C3 Iniciar Trayecto ---
@@ -99,7 +107,7 @@ $(document).ready(function() {
         $('#start-title').text(`Iniciar Trayecto (${window.currentVehicle})`);
     }
 
-    $(document).on('click', '#do-start-trip', function() {
+    $(document).on('click', '#do-start-trip', function () {
         const odo = Number($('#inp-odo').val());
         const obs = $('#inp-obs').val();
         $.ajax({
@@ -130,6 +138,11 @@ $(document).ready(function() {
             return;
         }
 
+        if ($('#trips-vehicle-body').length === 0) {
+            console.warn("⚠️ El widget no se ha cargado correctamente: #trips-vehicle-body no existe.");
+            return;
+        }
+
         $('#trips-vehicle-error').empty();
         $('#trips-vehicle-title').text(`Trayectos de Vehículo ${vehiclePlate}`);
         $.ajax({
@@ -137,7 +150,7 @@ $(document).ready(function() {
             type: 'GET',
             headers: { token: token }
         })
-            .done(function(list) {
+            .done(function (list) {
                 const $b = $('#trips-vehicle-body').empty();
                 list.forEach(t => {
                     $b.append(
@@ -165,7 +178,7 @@ $(document).ready(function() {
             type: 'GET',
             headers: { token: token }
         })
-            .done(function(list) {
+            .done(function (list) {
                 const $b = $('#trips-user-body').empty();
                 list.forEach(t => {
                     $b.append(
@@ -184,5 +197,4 @@ $(document).ready(function() {
     }
 
     $(document).on('click', '#back-to-vehicles-from-user', () => loadWidget('widget-vehicles.html', loadVehicles));
-
 });
