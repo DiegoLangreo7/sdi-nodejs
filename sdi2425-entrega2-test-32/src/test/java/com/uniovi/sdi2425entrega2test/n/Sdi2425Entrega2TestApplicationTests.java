@@ -619,7 +619,7 @@ class Sdi2425Entrega2TestApplicationTests {
         // Rellenamos el formulario con datos válidos
         PO_AddVehicleView.fillForm(driver,"5567KJT", "76543210987654321", "Seat", "Ibiza", "Gasolina");
 
-        // Ir a la lista de vehiculos
+        // Ir a la lista de vehículos
         PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
         PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/list']", 0);
 
@@ -654,7 +654,7 @@ class Sdi2425Entrega2TestApplicationTests {
         //Rellenamos el formulario
         PO_LoginView.fillLoginForm(driver, "12345678Z", "@Dm1n1str@D0r");
 
-        // Añadimos 3 vehiculos que vamos a borrar
+        // Añadimos 3 vehículos que vamos a borrar
         PO_PrivateView.checkClick(driver, "//a[@id='vehicleDropDown']", 0);
         PO_PrivateView.checkClick(driver, "//a[@href='/vehicles/add']", 0);
         PO_AddVehicleView.fillForm(driver,"5567KJT", "76543210987654321", "Seat", "Ibiza", "Gasolina");
@@ -1837,7 +1837,7 @@ class Sdi2425Entrega2TestApplicationTests {
      * Prueba Cliente ligero JQuery/Ajax
      * [PR60]
      * Mostrar listado de vehículos disponibles y comprobar que se muestran los que no están siendo utilizados.
-     * presencia de todas las matrículas semilla y ausencia de duplicados.
+     * Presencia de todas las matrículas semilla y ausencia de duplicados.
      */
     @Test
     @Order(60)
@@ -1849,10 +1849,10 @@ class Sdi2425Entrega2TestApplicationTests {
         // Iniciamos sesión con el usuario 10000001S
         PO_LoginView.inicioSesionClientRest(driver, "empleado1@example.com", "Us3r@1-PASSW");
 
-        // Comprobamos que seguimos en la vista de listado de vehiculos
+        // Comprobamos que seguimos en la vista de listado de vehículos
         SeleniumUtils.textIsPresentOnPage(driver, "Matrícula");
 
-        // Comprobamos que las matrículas de los vehiculos semilla están (ninguno tiene trayecto activo)
+        // Comprobamos que las matrículas de los vehículos semilla están (ninguno tiene trayecto activo)
         String[] expectedPlates = { "1234CCC", "0987HHH", "9999KKK", "1234ABC", "4567DDD" };
 
         for (String expected : expectedPlates) {
@@ -1876,7 +1876,7 @@ class Sdi2425Entrega2TestApplicationTests {
         // Iniciamos sesión con el usuario 10000006S
         PO_LoginView.inicioSesionClientRest(driver, "empleado6@example.com", "Us3r@6-PASSW");
 
-        // Comprobamos que seguimos en la vista de listado de vehiculos
+        // Comprobamos que seguimos en la vista de listado de vehículos
         SeleniumUtils.textIsPresentOnPage(driver, "Matrícula");
 
         // hacemos clic en iniciar trayecto del vehículo 1234CCC
@@ -1885,7 +1885,7 @@ class Sdi2425Entrega2TestApplicationTests {
         // rellenamos el formulario
         PO_AddTrayectoView.addTrayectoClienteRest(driver, "100", "Trayecto cliente rest");
 
-        // Comprobamos que se muestra la vista de trayectos para el vehículo 1234CCC y que tiene un trayecto activo (aparece '—' en fin de trayecto)
+        // Comprobamos que se muestra la vista de trayectos para el vehículo 1234CCC y que tiene un trayecto activo (aparece '—' en fin de trayecto).
         SeleniumUtils.textIsPresentOnPage(driver, "Inicio");
         SeleniumUtils.textIsPresentOnPage(driver, "—");
     }
