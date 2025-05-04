@@ -11,12 +11,11 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.*;
 
+@SuppressWarnings("unchecked")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class Sdi2425Entrega2TestApplicationTests {
 
@@ -914,8 +913,8 @@ class Sdi2425Entrega2TestApplicationTests {
 
         SeleniumUtils.textIsPresentOnPage(driver, "Listado de Vehículos");
 
-        String matrícula =  "9999KKK";
-        List<WebElement> result = PO_View.checkElementBy(driver, "text", matrícula);
+        String plate =  "9999KKK";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", plate);
         result.get(0).click();
 
         SeleniumUtils.textIsPresentOnPage(driver, "Historial de Trayectos");
